@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "dev.satherov"
-version = "2.0.0"
+version = "2.0.1"
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -38,4 +38,8 @@ publishing {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+tasks.javadoc {
+    (options as StandardJavadocDocletOptions).addBooleanOption("Xdoclint:-missing", true)
 }
