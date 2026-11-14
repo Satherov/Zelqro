@@ -140,6 +140,18 @@ public class SplittingUtilsTest {
     }
     
     @Test
+    public void atDigitBoundaryBreaksAtSupplementaryDigit() {
+        String[] expected = { "a", SplittingUtilsTest.MATHEMATICAL_BOLD_ONE, "b" };
+        Assertions.assertArrayEquals(expected, SplittingUtils.atDigitBoundary("a" + SplittingUtilsTest.MATHEMATICAL_BOLD_ONE + "b"));
+    }
+    
+    @Test
+    public void atDigitBoundaryKeepsEmojiWhole() {
+        String[] expected = { "12", SplittingUtilsTest.GRINNING_FACE, "3" };
+        Assertions.assertArrayEquals(expected, SplittingUtils.atDigitBoundary("12" + SplittingUtilsTest.GRINNING_FACE + "3"));
+    }
+    
+    @Test
     public void intoWordsSplitsAnyConvention() {
         Assertions.assertArrayEquals(new String[]{ "parse", "HTTP", "Response", "v", "2" }, SplittingUtils.intoWords("parseHTTPResponse_v2"));
     }

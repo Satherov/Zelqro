@@ -69,11 +69,19 @@ public class SplittingUtils {
     }
     
     ///
+    /// If a digit boundary falls before the code point at the given index.
+    ///
+    @Contract(pure = true)
+    private static boolean isDigitBoundary(int[] codePoints, int index) {
+        return Character.isDigit(codePoints[index - 1]) != Character.isDigit(codePoints[index]);
+    }
+    
+    ///
     /// If a digit or case boundary falls before the code point at the given index of a run of letters and digits.
     ///
     @Contract(pure = true)
     private static boolean isWordBoundary(int[] codePoints, int index) {
-        return Character.isDigit(codePoints[index - 1]) != Character.isDigit(codePoints[index]) || SplittingUtils.isCaseBoundary(codePoints, index);
+        return SplittingUtils.isDigitBoundary(codePoints, index) || SplittingUtils.isCaseBoundary(codePoints, index);
     }
     
     ///
@@ -330,7 +338,7 @@ public class SplittingUtils {
     }
     
     ///
-    /// Splits the given string at every boundary between a digit and a character that is not one.
+    /// Splits the given string at every boundary between a digit and a code point that is not one.
     ///
     /// ```
     /// SplittingUtils.atDigitBoundary("abc123def") -> ["abc", "123", "def"]
@@ -345,7 +353,8 @@ public class SplittingUtils {
     ///
     @Contract(pure = true)
     public static String[] atDigitBoundary(String value) {
-        return SplittingUtils.atBoundary(value, (previous, current) -> Character.isDigit(previous) != Character.isDigit(current));
+        int[] codePoints = value.codePoints().toArray();
+        return SplittingUtils.atCodePointBoundary(codePoints, index -> SplittingUtils.isDigitBoundary(codePoints, index));
     }
     
     ///
