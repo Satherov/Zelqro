@@ -20,7 +20,7 @@ public interface IntPredicate {
     ///
     /// @param other The predicate to combine with this one.
     ///
-    /// @return A composed predicate that matches only when both this predicate and the `other` predicate match.
+    /// @return A composed predicate that matches only if both this predicate and the `other` predicate match.
     ///
     default IntPredicate and(IntPredicate other) {
         return value -> this.test(value) && other.test(value);
@@ -31,14 +31,14 @@ public interface IntPredicate {
     ///
     /// @param other The predicate to combine with this one.
     ///
-    /// @return A composed predicate that matches when either this predicate or the `other` predicate matches.
+    /// @return A composed predicate that matches if either this predicate or the `other` predicate matches.
     ///
     default IntPredicate or(IntPredicate other) {
         return value -> this.test(value) || other.test(value);
     }
     
     ///
-    /// @return A predicate that matches exactly when this predicate does not.
+    /// @return A predicate that matches exactly if this predicate does not.
     ///
     default IntPredicate negate() {
         return value -> !this.test(value);

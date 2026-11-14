@@ -20,7 +20,7 @@ public interface FloatPredicate {
     ///
     /// @param other The predicate to combine with this one.
     ///
-    /// @return A composed predicate that matches only when both this predicate and the `other` predicate match.
+    /// @return A composed predicate that matches only if both this predicate and the `other` predicate match.
     ///
     default FloatPredicate and(FloatPredicate other) {
         return value -> this.test(value) && other.test(value);
@@ -31,14 +31,14 @@ public interface FloatPredicate {
     ///
     /// @param other The predicate to combine with this one.
     ///
-    /// @return A composed predicate that matches when either this predicate or the `other` predicate matches.
+    /// @return A composed predicate that matches if either this predicate or the `other` predicate matches.
     ///
     default FloatPredicate or(FloatPredicate other) {
         return value -> this.test(value) || other.test(value);
     }
     
     ///
-    /// @return A predicate that matches exactly when this predicate does not.
+    /// @return A predicate that matches exactly if this predicate does not.
     ///
     default FloatPredicate negate() {
         return value -> !this.test(value);

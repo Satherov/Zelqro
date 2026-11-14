@@ -21,7 +21,7 @@ public interface CharBiPredicate {
     ///
     /// @param other The predicate to combine with this one.
     ///
-    /// @return A composed predicate that matches only when both this predicate and the `other` predicate match.
+    /// @return A composed predicate that matches only if both this predicate and the `other` predicate match.
     ///
     default CharBiPredicate and(CharBiPredicate other) {
         return (left, right) -> this.test(left, right) && other.test(left, right);
@@ -32,14 +32,14 @@ public interface CharBiPredicate {
     ///
     /// @param other The predicate to combine with this one.
     ///
-    /// @return A composed predicate that matches when either this predicate or the `other` predicate matches.
+    /// @return A composed predicate that matches if either this predicate or the `other` predicate matches.
     ///
     default CharBiPredicate or(CharBiPredicate other) {
         return (left, right) -> this.test(left, right) || other.test(left, right);
     }
     
     ///
-    /// @return A predicate that matches exactly when this predicate does not.
+    /// @return A predicate that matches exactly if this predicate does not.
     ///
     default CharBiPredicate negate() {
         return (left, right) -> !this.test(left, right);
