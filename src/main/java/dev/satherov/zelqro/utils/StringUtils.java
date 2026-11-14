@@ -2,74 +2,128 @@ package dev.satherov.zelqro.utils;
 
 import lombok.experimental.UtilityClass;
 
+import com.google.errorprone.annotations.FormatMethod;
+import com.google.errorprone.annotations.FormatString;
+
 import org.intellij.lang.annotations.PrintFormat;
+import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
+import java.util.stream.Collectors;
 
+///
+/// Changes the case of strings, formats them and checks them for content.
+///
 @UtilityClass
 public class StringUtils {
     
     ///
-    /// Formats the given string to uppercase with [Locale#ROOT] applied.
+    /// Strips every given word of its leading and trailing whitespace and drops the blank ones.
     ///
-    /// @param value The string to format.
+    private static List<String> strip(String... words) {
+        return Arrays.stream(words)
+                .filter(word -> !word.isBlank())
+                .map(String::strip)
+                .toList();
+    }
+    
     ///
-    /// @return The formatted string.
+    /// Capitalizes every given word and then joins them with the given delimiter.
     ///
+    private static String capitalizeAll(List<String> words, String delimiter) {
+        return words.stream()
+                .map(StringUtils::capitalize)
+                .collect(Collectors.joining(delimiter));
+    }
+    
+    ///
+    /// Converts the given string to upper case using [Locale#ROOT].
+    ///
+    /// @param value The string to convert.
+    ///
+    /// @return The string in upper case.
+    ///
+    @Contract(pure = true)
     public static String upper(String value) {
         return value.toUpperCase(Locale.ROOT);
     }
     
     ///
-    /// Formats the given string to lowercase with [Locale#ROOT] applied.
+    /// Converts the given string to lower case using [Locale#ROOT].
     ///
-    /// @param value The string to format.
+    /// @param value The string to convert.
     ///
-    /// @return The formatted string.
+    /// @return The string in lower case.
     ///
+    @Contract(pure = true)
     public static String lower(String value) {
         return value.toLowerCase(Locale.ROOT);
     }
     
     ///
-    /// Formats the given string using the given arguments with [Locale#ROOT] applied.
+    /// Formats the given format string with the given arguments using [Locale#ROOT].
     ///
-    /// @param value The string to format.
-    /// @param args  The arguments to format the string with.
+    /// @param format The format string.
+    /// @param args   The arguments to format the string with.
     ///
     /// @return The formatted string.
     ///
-    public static String format(@PrintFormat String value, Object... args) {
-        return String.format(Locale.ROOT, value, args);
+    @FormatMethod
+    public static String format(@PrintFormat @FormatString String format, @Nullable Object... args) {
+        return String.format(Locale.ROOT, format, args);
     }
     
     ///
-    /// Capitalizes the given string by capitalizing the first letter and lowercasing the rest.
+    /// Capitalizes the given string by converting its first code point to title case and
+    /// the rest to lower case using [Locale#ROOT].
+    ///
+    /// If the string is empty, it will be returned as is.
     ///
     /// @param value The string to capitalize.
     ///
     /// @return The capitalized string.
     ///
+    @Contract(pure = true)
     public static String capitalize(String value) {
-        return StringUtils.upper(value.substring(0, 1)) + StringUtils.lower(value.substring(1));
+        if (value.isEmpty()) {
+            return value;
+        }
+        
+        int first = value.codePointAt(0);
+        return Character.toString(Character.toTitleCase(first)) + StringUtils.lower(value.substring(Character.charCount(first)));
     }
     
     ///
-    /// Checks if the given string is `null`, empty all whitespaces.
+    /// @param value The string to check.
+    ///
+    /// @return `true` if the string is `null` or empty.
+    ///
+    /// @see #isNullOrBlank(String)
+    ///
+    @Contract(value = "null -> true", pure = true)
+    public static boolean isNullOrEmpty(@Nullable String value) {
+        return value == null || value.isEmpty();
+    }
+    
     ///
     /// @param value The string to check.
     ///
-    /// @return `true` if the string is `null`, empty or all whitespaces, `false` otherwise.
+    /// @return `true` if the string is `null`, empty, or only whitespace.
     ///
+    /// @see #isNullOrEmpty(String)
+    ///
+    @Contract(value = "null -> true", pure = true)
     public static boolean isNullOrBlank(@Nullable String value) {
         return value == null || value.isBlank();
     }
     
     ///
     /// Converts the given sentence to one camel-case string.
-    /// Splits words by spaces only.
+    ///
+    /// Words are separated by any whitespace.
     ///
     /// ```
     /// StringUtils.toCamelCase("This is a sentence") -> "thisIsASentence"
@@ -77,17 +131,20 @@ public class StringUtils {
     ///
     /// @param sentence The sentence to convert.
     ///
-    /// @return The camel-case string.
+    /// @return The camel-case string, or an empty string if the sentence is blank.
     ///
     /// @see #toCamelCase(String...)
     ///
+    @Contract(pure = true)
     public static String toCamelCase(String sentence) {
-        String[] words = sentence.split("\\s+");
-        return StringUtils.toCamelCase(words);
+        return StringUtils.toCamelCase(SplittingUtils.onWhitespace(sentence));
     }
     
     ///
-    /// Converts the given array of words to one camel-case string.
+    /// Converts the given words to one camel-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// Whitespace inside a word stays as it is.
     ///
     /// ```
     /// StringUtils.toCamelCase("This", "is", "a", "sentence") -> "thisIsASentence"
@@ -95,21 +152,24 @@ public class StringUtils {
     ///
     /// @param words The words to convert.
     ///
-    /// @return The camel-case string.
+    /// @return The camel-case string, or an empty string if all words are blank.
     ///
     /// @see #toCamelCase(String)
     ///
+    @Contract(pure = true)
     public static String toCamelCase(String... words) {
-        StringBuilder builder = new StringBuilder(StringUtils.lower(words[0].trim()));
-        for (int i = 1; i < words.length; i++) {
-            builder.append(StringUtils.capitalize(words[i].trim()));
+        List<String> stripped = StringUtils.strip(words);
+        if (stripped.isEmpty()) {
+            return "";
         }
-        return builder.toString();
+        
+        return StringUtils.lower(stripped.getFirst()) + StringUtils.capitalizeAll(stripped.subList(1, stripped.size()), "");
     }
     
     ///
     /// Converts the given sentence to one pascal-case string.
-    /// Splits words by spaces only.
+    ///
+    /// Words are separated by any whitespace.
     ///
     /// ```
     /// StringUtils.toPascalCase("This is a sentence") -> "ThisIsASentence"
@@ -117,17 +177,20 @@ public class StringUtils {
     ///
     /// @param sentence The sentence to convert.
     ///
-    /// @return The pascal-case string.
+    /// @return The pascal-case string, or an empty string if the sentence is blank.
     ///
     /// @see #toPascalCase(String...)
     ///
+    @Contract(pure = true)
     public static String toPascalCase(String sentence) {
-        String[] words = sentence.split("\\s+");
-        return StringUtils.toPascalCase(words);
+        return StringUtils.toPascalCase(SplittingUtils.onWhitespace(sentence));
     }
     
     ///
-    /// Converts the given array of words to one pascal-case string.
+    /// Converts the given words to one pascal-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// Whitespace inside a word stays as it is.
     ///
     /// ```
     /// StringUtils.toPascalCase("This", "is", "a", "sentence") -> "ThisIsASentence"
@@ -135,21 +198,19 @@ public class StringUtils {
     ///
     /// @param words The words to convert.
     ///
-    /// @return The pascal-case string.
+    /// @return The pascal-case string, or an empty string if all words are blank.
     ///
     /// @see #toPascalCase(String)
     ///
+    @Contract(pure = true)
     public static String toPascalCase(String... words) {
-        StringBuilder builder = new StringBuilder();
-        for (String word : words) {
-            builder.append(StringUtils.capitalize(word.trim()));
-        }
-        return builder.toString();
+        return StringUtils.capitalizeAll(StringUtils.strip(words), "");
     }
     
     ///
     /// Converts the given sentence to one snake-case string.
-    /// Splits words by spaces only.
+    ///
+    /// Words are separated by any whitespace.
     ///
     /// ```
     /// StringUtils.toSnakeCase("This is a sentence") -> "this_is_a_sentence"
@@ -157,17 +218,20 @@ public class StringUtils {
     ///
     /// @param sentence The sentence to convert.
     ///
-    /// @return The snake-case string.
+    /// @return The snake-case string, or an empty string if the sentence is blank.
     ///
     /// @see #toSnakeCase(String...)
     ///
+    @Contract(pure = true)
     public static String toSnakeCase(String sentence) {
-        String[] words = sentence.split("\\s+");
-        return StringUtils.toSnakeCase(words);
+        return StringUtils.toSnakeCase(SplittingUtils.onWhitespace(sentence));
     }
     
     ///
-    /// Converts the given array of words to one snake-case string.
+    /// Converts the given words to one snake-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// Whitespace inside a word stays as it is.
     ///
     /// ```
     /// StringUtils.toSnakeCase("This", "is", "a", "sentence") -> "this_is_a_sentence"
@@ -175,23 +239,19 @@ public class StringUtils {
     ///
     /// @param words The words to convert.
     ///
-    /// @return The snake-case string.
+    /// @return The snake-case string, or an empty string if all words are blank.
     ///
     /// @see #toSnakeCase(String)
     ///
+    @Contract(pure = true)
     public static String toSnakeCase(String... words) {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < words.length; i++) {
-            String word = words[i];
-            builder.append(StringUtils.lower(word.trim()));
-            if (i < words.length - 1) builder.append("_");
-        }
-        return builder.toString();
+        return StringUtils.lower(String.join("_", StringUtils.strip(words)));
     }
     
     ///
     /// Converts the given sentence to one kebab-case string.
-    /// Splits words by spaces only.
+    ///
+    /// Words are separated by any whitespace.
     ///
     /// ```
     /// StringUtils.toKebabCase("This is a sentence") -> "this-is-a-sentence"
@@ -199,41 +259,40 @@ public class StringUtils {
     ///
     /// @param sentence The sentence to convert.
     ///
-    /// @return The kebab-case string.
+    /// @return The kebab-case string, or an empty string if the sentence is blank.
     ///
     /// @see #toKebabCase(String...)
     ///
+    @Contract(pure = true)
     public static String toKebabCase(String sentence) {
-        String[] words = sentence.split("\\s+");
-        return StringUtils.toKebabCase(words);
+        return StringUtils.toKebabCase(SplittingUtils.onWhitespace(sentence));
     }
     
     ///
-    /// Converts the given sentence to one kebab-case string.
+    /// Converts the given words to one kebab-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// Whitespace inside a word stays as it is.
     ///
     /// ```
-    /// StringUtils.toKebabCase("This is a sentence") -> "this-is-a-sentence"
+    /// StringUtils.toKebabCase("This", "is", "a", "sentence") -> "this-is-a-sentence"
     /// ```
     ///
     /// @param words The words to convert.
     ///
-    /// @return The kebab-case string.
+    /// @return The kebab-case string, or an empty string if all words are blank.
     ///
     /// @see #toKebabCase(String)
     ///
+    @Contract(pure = true)
     public static String toKebabCase(String... words) {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < words.length; i++) {
-            String word = words[i];
-            builder.append(StringUtils.lower(word.trim()));
-            if (i < words.length - 1) builder.append("-");
-        }
-        return builder.toString();
+        return StringUtils.lower(String.join("-", StringUtils.strip(words)));
     }
     
     ///
     /// Converts the given sentence to one train-case string.
-    /// Splits words by spaces only.
+    ///
+    /// Words are separated by any whitespace.
     ///
     /// ```
     /// StringUtils.toTrainCase("This is a sentence") -> "This-Is-A-Sentence"
@@ -241,41 +300,40 @@ public class StringUtils {
     ///
     /// @param sentence The sentence to convert.
     ///
-    /// @return The train-case string.
+    /// @return The train-case string, or an empty string if the sentence is blank.
     ///
     /// @see #toTrainCase(String...)
     ///
+    @Contract(pure = true)
     public static String toTrainCase(String sentence) {
-        String[] words = sentence.split("\\s+");
-        return StringUtils.toTrainCase(words);
+        return StringUtils.toTrainCase(SplittingUtils.onWhitespace(sentence));
     }
     
     ///
-    /// Converts the given sentence to one train-case string.
+    /// Converts the given words to one train-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// Whitespace inside a word stays as it is.
     ///
     /// ```
-    /// StringUtils.toTrainCase("This is a sentence") -> "This-Is-A-Sentence"
+    /// StringUtils.toTrainCase("This", "is", "a", "sentence") -> "This-Is-A-Sentence"
     /// ```
     ///
     /// @param words The words to convert.
     ///
-    /// @return The train-case string.
+    /// @return The train-case string, or an empty string if all words are blank.
     ///
     /// @see #toTrainCase(String)
     ///
+    @Contract(pure = true)
     public static String toTrainCase(String... words) {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < words.length; i++) {
-            String word = words[i];
-            builder.append(StringUtils.capitalize(word.trim()));
-            if (i < words.length - 1) builder.append("-");
-        }
-        return builder.toString();
+        return StringUtils.capitalizeAll(StringUtils.strip(words), "-");
     }
     
     ///
     /// Converts the given sentence to one title-case string.
-    /// Splits words by spaces only.
+    ///
+    /// Words are separated by any whitespace.
     ///
     /// ```
     /// StringUtils.toTitleCase("This is a sentence") -> "This Is A Sentence"
@@ -283,40 +341,40 @@ public class StringUtils {
     ///
     /// @param sentence The sentence to convert.
     ///
-    /// @return The title-case string.
+    /// @return The title-case string, or an empty string if the sentence is blank.
     ///
     /// @see #toTitleCase(String...)
     ///
+    @Contract(pure = true)
     public static String toTitleCase(String sentence) {
-        String[] words = sentence.split("\\s+");
-        return StringUtils.toTitleCase(words);
+        return StringUtils.toTitleCase(SplittingUtils.onWhitespace(sentence));
     }
     
     ///
-    /// Converts the given sentence to one title-case string.
+    /// Converts the given words to one title-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// Whitespace inside a word stays as it is.
     ///
     /// ```
-    /// StringUtils.toTitleCase("This is a sentence") -> "This Is A Sentence"
+    /// StringUtils.toTitleCase("This", "is", "a", "sentence") -> "This Is A Sentence"
     /// ```
     ///
     /// @param words The words to convert.
     ///
-    /// @return The title-case string.
+    /// @return The title-case string, or an empty string if all words are blank.
     ///
     /// @see #toTitleCase(String)
     ///
+    @Contract(pure = true)
     public static String toTitleCase(String... words) {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < words.length; i++) {
-            String word = words[i];
-            builder.append(StringUtils.capitalize(word.trim()));
-            if (i < words.length - 1) builder.append(" ");
-        }
-        return builder.toString();
+        return StringUtils.capitalizeAll(StringUtils.strip(words), " ");
     }
     
     ///
     /// Converts the given sentence to one sentence-case string.
+    ///
+    /// Words are separated by any whitespace.
     ///
     /// ```
     /// StringUtils.toSentenceCase("This is a sentence") -> "This is a sentence"
@@ -324,17 +382,20 @@ public class StringUtils {
     ///
     /// @param sentence The sentence to convert.
     ///
-    /// @return The sentence-case string.
+    /// @return The sentence-case string, or an empty string if the sentence is blank.
     ///
     /// @see #toSentenceCase(String...)
     ///
+    @Contract(pure = true)
     public static String toSentenceCase(String sentence) {
-        String[] words = sentence.split("\\s+");
-        return StringUtils.toSentenceCase(words);
+        return StringUtils.toSentenceCase(SplittingUtils.onWhitespace(sentence));
     }
     
     ///
-    /// Converts the given sentence to one sentence-case string.
+    /// Converts the given words to one sentence-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// Whitespace inside a word stays as it is.
     ///
     /// ```
     /// StringUtils.toSentenceCase("This", "is", "a", "sentence") -> "This is a sentence"
@@ -342,15 +403,12 @@ public class StringUtils {
     ///
     /// @param words The words to convert.
     ///
-    /// @return The sentence-case string.
+    /// @return The sentence-case string, or an empty string if all words are blank.
     ///
     /// @see #toSentenceCase(String)
     ///
+    @Contract(pure = true)
     public static String toSentenceCase(String... words) {
-        StringBuilder builder = new StringBuilder(StringUtils.lower(words[0].trim()));
-        for (int i = 1; i < words.length; i++) {
-            builder.append(StringUtils.lower(words[i].trim()));
-        }
-        return builder.toString();
+        return StringUtils.capitalize(String.join(" ", StringUtils.strip(words)));
     }
 }

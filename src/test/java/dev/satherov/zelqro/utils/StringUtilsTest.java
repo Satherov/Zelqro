@@ -1,0 +1,133 @@
+package dev.satherov.zelqro.utils;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+///
+/// Checks the case conversions, the formatting and the content checks of [StringUtils].
+///
+public class StringUtilsTest {
+    
+    @Test
+    public void capitalizeTitlecasesFirstAndLowercasesRest() {
+        Assertions.assertEquals("Hello", StringUtils.capitalize("hELLO"));
+    }
+    
+    @Test
+    public void capitalizeOfEmptyStringIsEmpty() {
+        Assertions.assertEquals("", StringUtils.capitalize(""));
+    }
+    
+    @Test
+    public void capitalizeOfSupplementaryLetter() {
+        Assertions.assertEquals("𐐀𐐨", StringUtils.capitalize("𐐨𐐀"));
+    }
+    
+    @Test
+    public void capitalizeOfTitlecaseDigraph() {
+        Assertions.assertEquals("ǅemal", StringUtils.capitalize("ǆEMAL"));
+        Assertions.assertEquals("ǅemal", StringUtils.capitalize("Ǆemal"));
+    }
+    
+    @Test
+    public void sentenceFormsMatchDocExamples() {
+        Assertions.assertEquals("thisIsASentence", StringUtils.toCamelCase("This is a sentence"));
+        Assertions.assertEquals("ThisIsASentence", StringUtils.toPascalCase("This is a sentence"));
+        Assertions.assertEquals("this_is_a_sentence", StringUtils.toSnakeCase("This is a sentence"));
+        Assertions.assertEquals("this-is-a-sentence", StringUtils.toKebabCase("This is a sentence"));
+        Assertions.assertEquals("This-Is-A-Sentence", StringUtils.toTrainCase("This is a sentence"));
+        Assertions.assertEquals("This Is A Sentence", StringUtils.toTitleCase("This is a sentence"));
+        Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("This is a sentence"));
+    }
+    
+    @Test
+    public void wordFormsMatchDocExamples() {
+        Assertions.assertEquals("thisIsASentence", StringUtils.toCamelCase("This", "is", "a", "sentence"));
+        Assertions.assertEquals("ThisIsASentence", StringUtils.toPascalCase("This", "is", "a", "sentence"));
+        Assertions.assertEquals("this_is_a_sentence", StringUtils.toSnakeCase("This", "is", "a", "sentence"));
+        Assertions.assertEquals("this-is-a-sentence", StringUtils.toKebabCase("This", "is", "a", "sentence"));
+        Assertions.assertEquals("This-Is-A-Sentence", StringUtils.toTrainCase("This", "is", "a", "sentence"));
+        Assertions.assertEquals("This Is A Sentence", StringUtils.toTitleCase("This", "is", "a", "sentence"));
+        Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("This", "is", "a", "sentence"));
+    }
+    
+    @Test
+    public void emptyWordsGiveEmptyString() {
+        Assertions.assertEquals("", StringUtils.toCamelCase());
+        Assertions.assertEquals("", StringUtils.toPascalCase());
+        Assertions.assertEquals("", StringUtils.toSnakeCase());
+        Assertions.assertEquals("", StringUtils.toKebabCase());
+        Assertions.assertEquals("", StringUtils.toTrainCase());
+        Assertions.assertEquals("", StringUtils.toTitleCase());
+        Assertions.assertEquals("", StringUtils.toSentenceCase());
+    }
+    
+    @Test
+    public void blankWordsAreDropped() {
+        Assertions.assertEquals("", StringUtils.toCamelCase(" ", "", "\t"));
+        Assertions.assertEquals("", StringUtils.toSentenceCase(" ", "", "\t"));
+        Assertions.assertEquals("thisIs", StringUtils.toCamelCase(" ", " This ", "", "\tis"));
+        Assertions.assertEquals("ThisIs", StringUtils.toPascalCase(" ", " This ", "", "\tis"));
+        Assertions.assertEquals("this_is", StringUtils.toSnakeCase(" ", " This ", "", "\tis"));
+        Assertions.assertEquals("this-is", StringUtils.toKebabCase(" ", " This ", "", "\tis"));
+        Assertions.assertEquals("This-Is", StringUtils.toTrainCase(" ", " This ", "", "\tis"));
+        Assertions.assertEquals("This Is", StringUtils.toTitleCase(" ", " This ", "", "\tis"));
+        Assertions.assertEquals("This is", StringUtils.toSentenceCase(" ", " This ", "", "\tis"));
+    }
+    
+    @Test
+    public void wordIsNeverSplitFurther() {
+        Assertions.assertEquals("Hello worldFoo", StringUtils.toPascalCase("hello world", "foo"));
+        Assertions.assertEquals("hello world_foo", StringUtils.toSnakeCase("hello world", "foo"));
+    }
+    
+    @Test
+    public void blankSentenceGivesEmptyString() {
+        Assertions.assertEquals("", StringUtils.toCamelCase(" \t "));
+        Assertions.assertEquals("", StringUtils.toPascalCase(" \t "));
+        Assertions.assertEquals("", StringUtils.toSnakeCase(" \t "));
+        Assertions.assertEquals("", StringUtils.toKebabCase(" \t "));
+        Assertions.assertEquals("", StringUtils.toTrainCase(" \t "));
+        Assertions.assertEquals("", StringUtils.toTitleCase(" \t "));
+        Assertions.assertEquals("", StringUtils.toSentenceCase(" \t "));
+    }
+    
+    @Test
+    public void sentenceSplitsOnAnyWhitespace() {
+        String sentence = "  This is\ta sentence ";
+        Assertions.assertEquals("thisIsASentence", StringUtils.toCamelCase(sentence));
+        Assertions.assertEquals("ThisIsASentence", StringUtils.toPascalCase(sentence));
+        Assertions.assertEquals("this_is_a_sentence", StringUtils.toSnakeCase(sentence));
+        Assertions.assertEquals("this-is-a-sentence", StringUtils.toKebabCase(sentence));
+        Assertions.assertEquals("This-Is-A-Sentence", StringUtils.toTrainCase(sentence));
+        Assertions.assertEquals("This Is A Sentence", StringUtils.toTitleCase(sentence));
+        Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase(sentence));
+    }
+    
+    @Test
+    public void sentenceCaseCapitalizesFirstWordAndLowercasesRest() {
+        Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("tHIS IS a Sentence"));
+        Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("tHIS", "IS", "a", "Sentence"));
+    }
+    
+    @Test
+    public void isNullOrEmpty() {
+        Assertions.assertTrue(StringUtils.isNullOrEmpty(null));
+        Assertions.assertTrue(StringUtils.isNullOrEmpty(""));
+        Assertions.assertFalse(StringUtils.isNullOrEmpty(" "));
+        Assertions.assertFalse(StringUtils.isNullOrEmpty("a"));
+    }
+    
+    @Test
+    public void isNullOrBlank() {
+        Assertions.assertTrue(StringUtils.isNullOrBlank(null));
+        Assertions.assertTrue(StringUtils.isNullOrBlank(""));
+        Assertions.assertTrue(StringUtils.isNullOrBlank(" "));
+        Assertions.assertFalse(StringUtils.isNullOrBlank("a"));
+    }
+    
+    @Test
+    public void formatWithNullArgument() {
+        Assertions.assertEquals("value is null", StringUtils.format("value is %s", (Object) null));
+    }
+}

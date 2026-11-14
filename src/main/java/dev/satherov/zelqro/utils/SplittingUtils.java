@@ -4,24 +4,77 @@ import lombok.experimental.UtilityClass;
 
 import dev.satherov.zelqro.predicate.CharBiPredicate;
 import dev.satherov.zelqro.predicate.CharPredicate;
+import dev.satherov.zelqro.predicate.IntPredicate;
 
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Range;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 
 ///
-/// Splits strings on delimiter characters and at boundaries between neighboring characters.
+/// Utility for splitting strings on delimiters and at boundaries between neighboring characters.
 ///
-/// A delimiter split drops the delimiters together with every empty segment they would produce, so repeated,
-/// leading and trailing delimiters collapse away. A boundary split keeps every character and only decides
-/// where one segment ends and the next one begins.
+/// A split on delimiters drops the delimiters and every empty segment between them.
+/// A split at boundaries keeps every character.
 ///
 @UtilityClass
 public class SplittingUtils {
     
+    ///
+    /// The empty array of segments that an empty string splits into.
+    ///
     private static final String[] EMPTY = new String[0];
+    
+    ///
+    /// The pattern of a run of code points that are neither letters nor digits.
+    ///
+    private static final Pattern SEPARATOR = Pattern.compile("[^\\p{javaLetterOrDigit}]+");
+    
+    ///
+    /// Splits the given code points before every index that the given boundary test matches.
+    ///
+    private static String[] atCodePointBoundary(int[] codePoints, IntPredicate boundary) {
+        if (codePoints.length == 0) {
+            return SplittingUtils.EMPTY;
+        }
+        
+        List<String> parts = new ArrayList<>();
+        int start = 0;
+        for (int i = 1; i < codePoints.length; i++) {
+            if (!boundary.test(i)) {
+                continue;
+            }
+            
+            parts.add(new String(codePoints, start, i - start));
+            start = i;
+        }
+        
+        parts.add(new String(codePoints, start, codePoints.length - start));
+        return parts.toArray(String[]::new);
+    }
+    
+    ///
+    /// If a case boundary falls before the code point at the given index.
+    ///
+    @Contract(pure = true)
+    private static boolean isCaseBoundary(int[] codePoints, int index) {
+        int previous = codePoints[index - 1];
+        int current = codePoints[index];
+        boolean hump = Character.isLowerCase(previous) && Character.isUpperCase(current);
+        boolean acronym = Character.isUpperCase(previous) && Character.isUpperCase(current) && index + 1 < codePoints.length && Character.isLowerCase(codePoints[index + 1]);
+        return hump || acronym;
+    }
+    
+    ///
+    /// If a digit or case boundary falls before the code point at the given index of a run of letters and digits.
+    ///
+    @Contract(pure = true)
+    private static boolean isWordBoundary(int[] codePoints, int index) {
+        return Character.isDigit(codePoints[index - 1]) != Character.isDigit(codePoints[index]) || SplittingUtils.isCaseBoundary(codePoints, index);
+    }
     
     ///
     /// Splits the given string on every occurrence of the given delimiter.
@@ -39,13 +92,15 @@ public class SplittingUtils {
     /// @see #on(String, CharPredicate)
     /// @see #onAny(String, char[])
     ///
+    @Contract(pure = true)
     public static String[] on(String value, char delimiter) {
         return SplittingUtils.on(value, character -> character == delimiter);
     }
     
     ///
     /// Splits the given string on every occurrence of the given delimiter.
-    /// The delimiter is matched literally, it is not a regular expression, use [String#split(String)] for that instead
+    ///
+    /// The delimiter is matched as plain text.
     ///
     /// ```
     /// SplittingUtils.on("a::b::c", "::") -> ["a", "b", "c"]
@@ -56,14 +111,15 @@ public class SplittingUtils {
     ///
     /// @return The segments between the delimiters.
     ///
-    /// @throws IllegalArgumentException When the delimiter is empty.
+    /// @throws IllegalArgumentException If the delimiter is empty.
     ///
     /// @see #on(String, char)
     /// @see #on(String, CharPredicate)
     /// @see #onAny(String, char[])
     ///
+    @Contract(pure = true)
     public static String[] on(String value, String delimiter) {
-        if (delimiter.isEmpty()) throw new IllegalArgumentException("Delimiter must not be empty");
+        if (delimiter.isEmpty()) throw new IllegalArgumentException("Delimiter is empty");
         
         List<String> parts = new ArrayList<>();
         int start = 0;
@@ -102,7 +158,9 @@ public class SplittingUtils {
         List<String> parts = new ArrayList<>();
         int start = 0;
         for (int i = 0; i < value.length(); i++) {
-            if (!delimiter.test(value.charAt(i))) continue;
+            if (!delimiter.test(value.charAt(i))) {
+                continue;
+            }
             
             if (i > start) {
                 parts.add(value.substring(start, i));
@@ -134,6 +192,7 @@ public class SplittingUtils {
     /// @see #on(String, String)
     /// @see #on(String, CharPredicate)
     ///
+    @Contract(pure = true)
     public static String[] onAny(String value, char... delimiters) {
         String set = String.valueOf(delimiters);
         return SplittingUtils.on(value, character -> set.indexOf(character) >= 0);
@@ -150,24 +209,34 @@ public class SplittingUtils {
     ///
     /// @return The words of the string.
     ///
+    @Contract(pure = true)
     public static String[] onWhitespace(String value) {
         return SplittingUtils.on(value, Character::isWhitespace);
     }
     
     ///
-    /// Splits the given string into its lines, recognizing `\n`, `\r` and `\r\n` as terminators.
-    /// Empty lines are kept, unlike with the delimiter splits.
+    /// Splits the given string into its lines.
+    ///
+    /// A line ends at `\n`, `\r`, or `\r\n`.
+    /// Empty lines are kept, but a trailing terminator gives no final empty line, as with [String#lines()].
+    ///
+    /// ```
+    /// SplittingUtils.onLines("a\n\nb\n") -> ["a", "", "b"]
+    /// ```
     ///
     /// @param value The string to split.
     ///
     /// @return The lines of the string.
     ///
+    @Contract(pure = true)
     public static String[] onLines(String value) {
         return value.lines().toArray(String[]::new);
     }
     
     ///
-    /// Splits the given string into chunks of the given length, the last one holding whatever is left over.
+    /// Splits the given string into chunks of the given length.
+    ///
+    /// The last chunk holds what is left over and may be shorter.
     ///
     /// ```
     /// SplittingUtils.onLength("abcdefg", 3) -> ["abc", "def", "g"]
@@ -178,26 +247,34 @@ public class SplittingUtils {
     ///
     /// @return The chunks of the string.
     ///
-    /// @throws IllegalArgumentException When the length is smaller than one.
+    /// @throws IllegalArgumentException If the length is below one.
     ///
+    @Contract(pure = true)
     public static String[] onLength(String value, @Range(from = 1, to = Integer.MAX_VALUE) int length) {
-        String[] chunks = new String[(value.length() + length - 1) / length];
-        for (int i = 0; i < chunks.length; i++) {
-            chunks[i] = value.substring(i * length, Math.min((i + 1) * length, value.length()));
+        if (length < 1) {
+            throw new IllegalArgumentException("Length '" + length + "' is below one");
         }
+        
+        String[] chunks = new String[Math.ceilDiv(value.length(), length)];
+        for (int i = 0; i < chunks.length; i++) {
+            int start = i * length;
+            chunks[i] = value.substring(start, start + Math.min(length, value.length() - start));
+        }
+        
         return chunks;
     }
     
     ///
-    /// Splits the given string wherever the predicate matches a pair of neighboring characters.
-    /// The break falls between the two, no character is dropped.
+    /// Splits the given string between every two neighboring characters that the given predicate matches.
+    ///
+    /// The two halves of a surrogate pair always stay in one segment.
     ///
     /// ```
     /// SplittingUtils.atBoundary("aabba", (previous, current) -> previous != current) -> ["aa", "bb", "a"]
     /// ```
     ///
     /// @param value    The string to split.
-    /// @param boundary The predicate that decides whether two neighboring characters belong to different segments.
+    /// @param boundary The predicate that decides if two neighboring characters belong to different segments.
     ///
     /// @return The segments of the string.
     ///
@@ -205,12 +282,18 @@ public class SplittingUtils {
     /// @see #atDigitBoundary(String)
     ///
     public static String[] atBoundary(String value, CharBiPredicate boundary) {
-        if (value.isEmpty()) return SplittingUtils.EMPTY;
+        if (value.isEmpty()) {
+            return SplittingUtils.EMPTY;
+        }
         
         List<String> parts = new ArrayList<>();
         int start = 0;
         for (int i = 1; i < value.length(); i++) {
-            if (!boundary.test(value.charAt(i - 1), value.charAt(i))) continue;
+            char previous = value.charAt(i - 1);
+            char current = value.charAt(i);
+            if (Character.isSurrogatePair(previous, current) || !boundary.test(previous, current)) {
+                continue;
+            }
             
             parts.add(value.substring(start, i));
             start = i;
@@ -222,8 +305,11 @@ public class SplittingUtils {
     
     ///
     /// Splits the given string at every boundary between a lowercase and an uppercase character.
-    /// A run of uppercase characters stays together, the break falls before its last character when a
-    /// lowercase one follows.
+    ///
+    /// A run of uppercase characters stays in one segment.
+    /// If a lowercase character follows the run, the last character of the run will start the next segment.
+    ///
+    /// Characters are tested as code points.
     ///
     /// ```
     /// SplittingUtils.atCaseBoundary("helloWorld") -> ["hello", "World"]
@@ -237,25 +323,10 @@ public class SplittingUtils {
     /// @see #atBoundary(String, CharBiPredicate)
     /// @see #atDigitBoundary(String)
     ///
+    @Contract(pure = true)
     public static String[] atCaseBoundary(String value) {
-        if (value.isEmpty()) return SplittingUtils.EMPTY;
-        
-        List<String> parts = new ArrayList<>();
-        int start = 0;
-        for (int i = 1; i < value.length(); i++) {
-            char previous = value.charAt(i - 1);
-            char current = value.charAt(i);
-            boolean hump = Character.isLowerCase(previous) && Character.isUpperCase(current);
-            boolean acronym = Character.isUpperCase(previous) && Character.isUpperCase(current) && i + 1 < value.length() && Character.isLowerCase(value.charAt(i + 1));
-            
-            if (!hump && !acronym) continue;
-            
-            parts.add(value.substring(start, i));
-            start = i;
-        }
-        
-        parts.add(value.substring(start));
-        return parts.toArray(String[]::new);
+        int[] codePoints = value.codePoints().toArray();
+        return SplittingUtils.atCodePointBoundary(codePoints, index -> SplittingUtils.isCaseBoundary(codePoints, index));
     }
     
     ///
@@ -272,13 +343,18 @@ public class SplittingUtils {
     /// @see #atBoundary(String, CharBiPredicate)
     /// @see #atCaseBoundary(String)
     ///
+    @Contract(pure = true)
     public static String[] atDigitBoundary(String value) {
-        return SplittingUtils.atBoundary(value, (prev, cur) -> Character.isDigit(prev) != Character.isDigit(cur));
+        return SplittingUtils.atBoundary(value, (previous, current) -> Character.isDigit(previous) != Character.isDigit(current));
     }
     
     ///
-    /// Splits the given string into the words it is built from, whichever convention wrote it.
-    /// Everything that is not a letter or a digit separates two words, and so does a case or a digit boundary.
+    /// Splits the given string into its words.
+    ///
+    /// Anything other than a letter or a digit separates two words and is dropped.
+    /// Every case boundary and every digit boundary separates two words as well.
+    ///
+    /// Characters are tested as code points.
     ///
     /// ```
     /// SplittingUtils.intoWords("parseHTTPResponse_v2") -> ["parse", "HTTP", "Response", "v", "2"]
@@ -290,10 +366,12 @@ public class SplittingUtils {
     ///
     /// @see StringUtils
     ///
+    @Contract(pure = true)
     public static String[] intoWords(String value) {
-        return Arrays.stream(SplittingUtils.on(value, character -> !Character.isLetterOrDigit(character)))
-                .flatMap(part -> Arrays.stream(SplittingUtils.atDigitBoundary(part)))
-                .flatMap(part -> Arrays.stream(SplittingUtils.atCaseBoundary(part)))
+        return SplittingUtils.SEPARATOR.splitAsStream(value)
+                .filter(part -> !part.isEmpty())
+                .map(part -> part.codePoints().toArray())
+                .flatMap(codePoints -> Arrays.stream(SplittingUtils.atCodePointBoundary(codePoints, index -> SplittingUtils.isWordBoundary(codePoints, index))))
                 .toArray(String[]::new);
     }
 }
