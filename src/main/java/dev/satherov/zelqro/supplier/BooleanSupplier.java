@@ -1,10 +1,15 @@
 package dev.satherov.zelqro.supplier;
 
+///
+/// Represents a supplier of `boolean` results.
+///
 @FunctionalInterface
 public interface BooleanSupplier {
     
     ///
     /// Returns a `boolean` value.
     ///
-    boolean getAsByte();
+    /// @return The `boolean` result.
+    ///
+    boolean getAsBoolean();
 }

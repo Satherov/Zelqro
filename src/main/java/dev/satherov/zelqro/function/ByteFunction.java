@@ -7,10 +7,10 @@ import java.util.function.Function;
 ///
 /// Represents a function that accepts a `byte` argument and produces a result.
 ///
-/// @param <R> The type of the result of the function.
+/// @param <RESULT> The type of the result of the function.
 ///
 @FunctionalInterface
-public interface ByteFunction<R extends @Nullable Object> {
+public interface ByteFunction<RESULT extends @Nullable Object> {
     
     ///
     /// Applies this function to the given value.
@@ -19,7 +19,7 @@ public interface ByteFunction<R extends @Nullable Object> {
     ///
     /// @return The function result.
     ///
-    R apply(byte value);
+    RESULT apply(byte value);
     
     ///
     /// @return A function that always returns its input argument.
@@ -29,26 +29,24 @@ public interface ByteFunction<R extends @Nullable Object> {
     }
     
     ///
-    /// Returns a composed function that first applies this function to its input, and then applies the `after` function to the result.
+    /// Returns a function that applies this function and then `after`.
     ///
-    /// @param after The function to apply after this function has been applied.
-    /// @param <V>   The type of output of the `after` function and of the composed function's return value.
+    /// @param after The function to apply to the result of this function.
     ///
-    /// @return A composed function that first applies this function and then applies the `after` function.
+    /// @return The function that applies this function and then `after`.
     ///
-    default <V> ByteFunction<V> andThen(Function<? super R, ? extends V> after) {
+    default <NEXT extends @Nullable Object> ByteFunction<NEXT> andThen(Function<? super RESULT, ? extends NEXT> after) {
         return value -> after.apply(this.apply(value));
     }
     
     ///
-    /// Returns a composed function that first applies the `before` function to its input, and then applies this function to the result.
+    /// Returns a function that applies `before` and then this function.
     ///
-    /// @param before The function to apply before this function is applied.
-    /// @param <V>    The type of input to the `before` function and to the composed function's supplied value.
+    /// @param before The function to apply to the argument before this function.
     ///
-    /// @return A composed function that first applies the `before` function and then applies this function.
+    /// @return The function that applies `before` and then this function.
     ///
-    default <V> Function<V, R> compose(ToByteFunction<? super V> before) {
+    default <SOURCE extends @Nullable Object> Function<SOURCE, RESULT> compose(ToByteFunction<? super SOURCE> before) {
         return value -> this.apply(before.applyAsByte(value));
     }
 }
