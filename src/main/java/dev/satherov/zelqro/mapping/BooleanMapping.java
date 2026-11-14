@@ -13,9 +13,9 @@ import java.util.function.Supplier;
 ///
 @UtilityClass
 public class BooleanMapping {
-
+    
     // ========== CONVERSION ==========
-
+    
     ///
     /// Converts the given `boolean` value to a binary representation.
     ///
@@ -29,7 +29,7 @@ public class BooleanMapping {
     public static int toBinary(boolean value) {
         return value ? 1 : 0;
     }
-
+    
     ///
     /// Converts the given `boolean` value to a bipolar representation.
     ///
@@ -43,9 +43,9 @@ public class BooleanMapping {
     public static int toBipolar(boolean value) {
         return value ? 1 : -1;
     }
-
+    
     // ========== TRUE ==========
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -68,7 +68,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapIfTrue(boolean value, Supplier<@Nullable RESULT> mapper) {
         return value ? mapper.get() : null;
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -93,7 +93,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfTrue(boolean value, Supplier<RESULT> mapper) {
         return value ? Objects.requireNonNull(mapper.get(), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -119,7 +119,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapIfTrueOrElse(boolean value, Supplier<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value ? mapper.get() : orElse;
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -149,7 +149,7 @@ public class BooleanMapping {
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -174,7 +174,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapIfTrueOrElseGet(boolean value, Supplier<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value ? mapper.get() : orElse.get();
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -203,7 +203,7 @@ public class BooleanMapping {
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -236,10 +236,10 @@ public class BooleanMapping {
         if (!value) {
             throw exception.get();
         }
-
+        
         return mapper.get();
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `true`.
     ///
@@ -273,12 +273,12 @@ public class BooleanMapping {
         if (!value) {
             throw exception.get();
         }
-
+        
         return Objects.requireNonNull(mapper.get(), "Mapper function must not return null");
     }
-
+    
     // ========== FALSE ==========
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -301,7 +301,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapIfFalse(boolean value, Supplier<@Nullable RESULT> mapper) {
         return !value ? mapper.get() : null;
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -326,7 +326,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfFalse(boolean value, Supplier<RESULT> mapper) {
         return !value ? Objects.requireNonNull(mapper.get(), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -352,7 +352,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapIfFalseOrElse(boolean value, Supplier<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return !value ? mapper.get() : orElse;
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -382,7 +382,7 @@ public class BooleanMapping {
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -407,7 +407,7 @@ public class BooleanMapping {
     public static <RESULT> @Nullable RESULT mapIfFalseOrElseGet(boolean value, Supplier<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return !value ? mapper.get() : orElse.get();
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -436,7 +436,7 @@ public class BooleanMapping {
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -469,10 +469,10 @@ public class BooleanMapping {
         if (value) {
             throw exception.get();
         }
-
+        
         return mapper.get();
     }
-
+    
     ///
     /// Maps the given `boolean` value to a new value using the given mapper function if the value is `false`.
     ///
@@ -506,7 +506,7 @@ public class BooleanMapping {
         if (value) {
             throw exception.get();
         }
-
+        
         return Objects.requireNonNull(mapper.get(), "Mapper function must not return null");
     }
 }

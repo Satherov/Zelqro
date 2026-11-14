@@ -19,9 +19,9 @@ import java.util.function.Supplier;
 ///
 @UtilityClass
 public class CharMapping {
-
+    
     // ========== PREDICATE ==========
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -42,7 +42,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIf(char value, CharPredicate predicate, CharFunction<@Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -65,7 +65,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIf(char value, CharPredicate predicate, CharFunction<RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -89,7 +89,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfOrElse(char value, CharPredicate predicate, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -117,7 +117,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -141,7 +141,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfOrElseGet(char value, CharPredicate predicate, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -169,7 +169,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -201,10 +201,10 @@ public class CharMapping {
         if (!predicate.test(value)) {
             throw exception.get();
         }
-
+        
         return mapper.apply(value);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -237,12 +237,12 @@ public class CharMapping {
         if (!predicate.test(value)) {
             throw exception.get();
         }
-
+        
         return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
     }
-
+    
     // ========== ZERO ==========
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -262,7 +262,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfZero(char value, CharFunction<@Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -284,7 +284,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfZero(char value, CharFunction<RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -307,7 +307,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfZeroOrElse(char value, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -334,7 +334,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -357,7 +357,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(char value, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -384,7 +384,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -414,10 +414,10 @@ public class CharMapping {
         if (value != 0) {
             throw exception.get();
         }
-
+        
         return mapper.apply(value);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is zero.
     ///
@@ -448,12 +448,12 @@ public class CharMapping {
         if (value != 0) {
             throw exception.get();
         }
-
+        
         return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
     }
-
+    
     // ========== NOT ZERO ==========
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -473,7 +473,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZero(char value, CharFunction<@Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -495,7 +495,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(char value, CharFunction<RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -518,7 +518,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(char value, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -545,7 +545,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -568,7 +568,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(char value, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -595,7 +595,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -625,10 +625,10 @@ public class CharMapping {
         if (value == 0) {
             throw exception.get();
         }
-
+        
         return mapper.apply(value);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -659,12 +659,12 @@ public class CharMapping {
         if (value == 0) {
             throw exception.get();
         }
-
+        
         return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
     }
-
+    
     // ========== IN RANGE ==========
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -686,7 +686,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfInRange(char value, char min, char max, CharFunction<@Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -710,7 +710,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfInRange(char value, char min, char max, CharFunction<RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -735,7 +735,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(char value, char min, char max, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -764,7 +764,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -789,7 +789,7 @@ public class CharMapping {
     public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(char value, char min, char max, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -818,7 +818,7 @@ public class CharMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -852,10 +852,10 @@ public class CharMapping {
         if (value < min || value > max) {
             throw exception.get();
         }
-
+        
         return mapper.apply(value);
     }
-
+    
     ///
     /// Maps the given `char` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -890,7 +890,7 @@ public class CharMapping {
         if (value < min || value > max) {
             throw exception.get();
         }
-
+        
         return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
     }
 }

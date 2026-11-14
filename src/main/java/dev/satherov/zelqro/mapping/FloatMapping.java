@@ -19,9 +19,9 @@ import java.util.function.Supplier;
 ///
 @UtilityClass
 public class FloatMapping {
-
+    
     // ========== PREDICATE ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -42,7 +42,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIf(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -65,7 +65,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIf(float value, FloatPredicate predicate, FloatFunction<RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -89,7 +89,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfOrElse(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -117,7 +117,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -141,7 +141,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -169,7 +169,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -201,10 +201,10 @@ public class FloatMapping {
         if (predicate.test(value)) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -237,12 +237,12 @@ public class FloatMapping {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== POSITIVE ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -262,7 +262,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfPositive(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -284,7 +284,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfPositive(float value, FloatFunction<RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -307,7 +307,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -334,7 +334,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -357,7 +357,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -384,7 +384,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -414,10 +414,10 @@ public class FloatMapping {
         if (value > 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
@@ -448,12 +448,12 @@ public class FloatMapping {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NEGATIVE ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -473,7 +473,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNegative(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -495,7 +495,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNegative(float value, FloatFunction<RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -518,7 +518,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -545,7 +545,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -568,7 +568,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -595,7 +595,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -625,10 +625,10 @@ public class FloatMapping {
         if (value < 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
@@ -659,12 +659,12 @@ public class FloatMapping {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NOT POSITIVE ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -684,7 +684,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotPositive(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -706,7 +706,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(float value, FloatFunction<RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -729,7 +729,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -756,7 +756,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -779,7 +779,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -806,7 +806,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -836,10 +836,10 @@ public class FloatMapping {
         if (value <= 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -870,12 +870,12 @@ public class FloatMapping {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NOT NEGATIVE ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -895,7 +895,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotNegative(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -917,7 +917,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(float value, FloatFunction<RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -940,7 +940,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -967,7 +967,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -990,7 +990,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -1017,7 +1017,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -1047,10 +1047,10 @@ public class FloatMapping {
         if (value >= 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -1081,12 +1081,12 @@ public class FloatMapping {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== ZERO ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1106,7 +1106,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfZero(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1128,7 +1128,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfZero(float value, FloatFunction<RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1151,7 +1151,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfZeroOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1178,7 +1178,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1201,7 +1201,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1228,7 +1228,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1258,10 +1258,10 @@ public class FloatMapping {
         if (value == 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1292,12 +1292,12 @@ public class FloatMapping {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NOT ZERO ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1317,7 +1317,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZero(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1339,7 +1339,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(float value, FloatFunction<RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1362,7 +1362,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1389,7 +1389,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1412,7 +1412,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1439,7 +1439,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1469,10 +1469,10 @@ public class FloatMapping {
         if (value != 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1503,12 +1503,12 @@ public class FloatMapping {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== IN RANGE ==========
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1530,7 +1530,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfInRange(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1554,7 +1554,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfInRange(float value, float min, float max, FloatFunction<RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1579,7 +1579,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1608,7 +1608,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1633,7 +1633,7 @@ public class FloatMapping {
     public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1662,7 +1662,7 @@ public class FloatMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1696,10 +1696,10 @@ public class FloatMapping {
         if (value >= min && value <= max) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1734,7 +1734,7 @@ public class FloatMapping {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
 }

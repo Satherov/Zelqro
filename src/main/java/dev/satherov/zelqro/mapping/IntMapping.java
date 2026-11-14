@@ -15,9 +15,9 @@ import java.util.function.Supplier;
 ///
 @UtilityClass
 public class IntMapping {
-
+    
     // ========== PREDICATE ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -38,7 +38,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIf(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -61,7 +61,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIf(int value, IntPredicate predicate, IntFunction<RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -85,7 +85,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfOrElse(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -113,7 +113,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -137,7 +137,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfOrElseGet(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -165,7 +165,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -197,10 +197,10 @@ public class IntMapping {
         if (predicate.test(value)) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
@@ -233,12 +233,12 @@ public class IntMapping {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== POSITIVE ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -258,7 +258,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfPositive(int value, IntFunction<@Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -280,7 +280,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfPositive(int value, IntFunction<RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -303,7 +303,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -330,7 +330,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -353,7 +353,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -380,7 +380,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -410,10 +410,10 @@ public class IntMapping {
         if (value > 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
@@ -444,12 +444,12 @@ public class IntMapping {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NEGATIVE ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -469,7 +469,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNegative(int value, IntFunction<@Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -491,7 +491,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNegative(int value, IntFunction<RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -514,7 +514,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -541,7 +541,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -564,7 +564,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -591,7 +591,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -621,10 +621,10 @@ public class IntMapping {
         if (value < 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
@@ -655,12 +655,12 @@ public class IntMapping {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NOT POSITIVE ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -680,7 +680,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotPositive(int value, IntFunction<@Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -702,7 +702,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(int value, IntFunction<RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -725,7 +725,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -752,7 +752,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -775,7 +775,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -802,7 +802,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -832,10 +832,10 @@ public class IntMapping {
         if (value <= 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
@@ -866,12 +866,12 @@ public class IntMapping {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NOT NEGATIVE ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -891,7 +891,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotNegative(int value, IntFunction<@Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -913,7 +913,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(int value, IntFunction<RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -936,7 +936,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -963,7 +963,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -986,7 +986,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -1013,7 +1013,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -1043,10 +1043,10 @@ public class IntMapping {
         if (value >= 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
@@ -1077,12 +1077,12 @@ public class IntMapping {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== ZERO ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1102,7 +1102,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfZero(int value, IntFunction<@Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1124,7 +1124,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfZero(int value, IntFunction<RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1147,7 +1147,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfZeroOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1174,7 +1174,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1197,7 +1197,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1224,7 +1224,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1254,10 +1254,10 @@ public class IntMapping {
         if (value == 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
@@ -1288,12 +1288,12 @@ public class IntMapping {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== NOT ZERO ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1313,7 +1313,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZero(int value, IntFunction<@Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1335,7 +1335,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(int value, IntFunction<RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1358,7 +1358,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1385,7 +1385,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1408,7 +1408,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1435,7 +1435,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1465,10 +1465,10 @@ public class IntMapping {
         if (value != 0) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
@@ -1499,12 +1499,12 @@ public class IntMapping {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
-
+    
     // ========== IN RANGE ==========
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1526,7 +1526,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfInRange(int value, int min, int max, IntFunction<@Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1550,7 +1550,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapNonNullIfInRange(int value, int min, int max, IntFunction<RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1575,7 +1575,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(int value, int min, int max, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1604,7 +1604,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1629,7 +1629,7 @@ public class IntMapping {
     public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(int value, int min, int max, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1658,7 +1658,7 @@ public class IntMapping {
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1692,10 +1692,10 @@ public class IntMapping {
         if (value >= min && value <= max) {
             return mapper.apply(value);
         }
-
+        
         throw exception.get();
     }
-
+    
     ///
     /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
@@ -1730,7 +1730,7 @@ public class IntMapping {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
-
+        
         throw exception.get();
     }
 }
