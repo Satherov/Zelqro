@@ -11,22 +11,21 @@ import java.util.Objects;
 import java.util.function.Supplier;
 
 ///
-/// Every ordered comparison against `NaN` is `false`, so a `NaN` value satisfies none of these conditions
-/// except the `NotZero` family, which it always satisfies.
+/// Maps `double` values to new values if a condition on the value holds.
+///
+/// A `NaN` value fails every sign, zero, and range condition except not zero.
 ///
 /// Both `0.0D` and `-0.0D` count as zero.
 ///
 @UtilityClass
 public class DoubleMapping {
-    
+
     // ========== PREDICATE ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the predicate returns `true`.
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value     The double value to map.
+    /// @param value     The `double` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     ///
@@ -37,40 +36,42 @@ public class DoubleMapping {
     /// @see #mapNonNullIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIf(double value, DoublePredicate predicate, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(double value, DoublePredicate predicate, DoubleFunction<@Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the predicate returns `true`.
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value     The double value to map.
+    /// @param value     The `double` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     ///
     /// @return The mapped value, or `null` if the predicate returns `false`.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIf(double, DoublePredicate, DoubleFunction)
     /// @see #mapIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapNonNullIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIf(double value, DoublePredicate predicate, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(double value, DoublePredicate predicate, DoubleFunction<RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the predicate returns `false`, `orElse` will be returned instead.
     ///
-    /// @param value     The double value to map.
+    /// @param value     The `double` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The value to return if the predicate returns `false`.
@@ -82,1054 +83,1658 @@ public class DoubleMapping {
     /// @see #mapNonNullIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfOrElse(double value, DoublePredicate predicate, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(double value, DoublePredicate predicate, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the predicate returns `false`, `orElse` will be returned instead.
     ///
-    /// @param value     The double value to map.
+    /// @param value     The `double` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The value to return if the predicate returns `false`.
     ///
     /// @return The mapped value, or `orElse` if the predicate returns `false`.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIf(double, DoublePredicate, DoubleFunction)
     /// @see #mapNonNullIf(double, DoublePredicate, DoubleFunction)
     /// @see #mapIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfOrElse(double value, DoublePredicate predicate, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(double value, DoublePredicate predicate, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the predicate returns `false`, the value of `orElse` will be returned instead.
     ///
-    /// @param value     The double value to map.
+    /// @param value     The `double` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The supplier of the value to return if the predicate returns `false`.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the predicate returns `false`.
+    /// @return The mapped value, or the value of `orElse` if the predicate returns `false`.
     ///
     /// @see #mapIf(double, DoublePredicate, DoubleFunction)
     /// @see #mapNonNullIf(double, DoublePredicate, DoubleFunction)
     /// @see #mapIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapNonNullIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapNonNullIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the predicate returns `false`, the value of `orElse` will be returned instead.
     ///
-    /// @param value     The double value to map.
+    /// @param value     The `double` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The supplier of the value to return if the predicate returns `false`.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the predicate returns `false`.
+    /// @return The mapped value, or the value of `orElse` if the predicate returns `false`.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIf(double, DoublePredicate, DoubleFunction)
     /// @see #mapNonNullIf(double, DoublePredicate, DoubleFunction)
     /// @see #mapIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapNonNullIfOrElse(double, DoublePredicate, DoubleFunction, Object)
     /// @see #mapIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
+    ///
+    /// If the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the predicate returns `false`.
+    ///
+    /// @see #mapIf(double, DoublePredicate, DoubleFunction)
+    /// @see #mapNonNullIf(double, DoublePredicate, DoubleFunction)
+    /// @see #mapIfOrElse(double, DoublePredicate, DoubleFunction, Object)
+    /// @see #mapNonNullIfOrElse(double, DoublePredicate, DoubleFunction, Object)
+    /// @see #mapIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
+            double value,
+            DoublePredicate predicate,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (predicate.test(value)) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the predicate returns `true`.
+    ///
+    /// If the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the predicate returns `false`.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIf(double, DoublePredicate, DoubleFunction)
+    /// @see #mapNonNullIf(double, DoublePredicate, DoubleFunction)
+    /// @see #mapIfOrElse(double, DoublePredicate, DoubleFunction, Object)
+    /// @see #mapNonNullIfOrElse(double, DoublePredicate, DoubleFunction, Object)
+    /// @see #mapIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfOrElseGet(double, DoublePredicate, DoubleFunction, Supplier)
+    /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
+            double value,
+            DoublePredicate predicate,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (predicate.test(value)) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== POSITIVE ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is positive.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not positive.
+    /// @return The mapped value, or `null` if the value is not positive.
     ///
     /// @see #mapNonNullIfPositive(double, DoubleFunction)
     /// @see #mapIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositive(double value, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(double value, DoubleFunction<@Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is positive.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not positive.
+    /// @return The mapped value, or `null` if the value is not positive.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfPositive(double, DoubleFunction)
     /// @see #mapIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfPositive(double value, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(double value, DoubleFunction<RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not positive, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not positive.
+    /// @param orElse The value to return if the value is not positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not positive.
+    /// @return The mapped value, or `orElse` if the value is not positive.
     ///
     /// @see #mapIfPositive(double, DoubleFunction)
     /// @see #mapNonNullIfPositive(double, DoubleFunction)
     /// @see #mapNonNullIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositiveOrElse(double value, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not positive, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not positive.
+    /// @param orElse The value to return if the value is not positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not positive.
+    /// @return The mapped value, or `orElse` if the value is not positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfPositive(double, DoubleFunction)
     /// @see #mapNonNullIfPositive(double, DoubleFunction)
     /// @see #mapIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfPositiveOrElse(double value, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not positive.
+    /// @param orElse The supplier of the value to return if the value is not positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not positive.
+    /// @return The mapped value, or the value of `orElse` if the value is not positive.
     ///
     /// @see #mapIfPositive(double, DoubleFunction)
     /// @see #mapNonNullIfPositive(double, DoubleFunction)
     /// @see #mapIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositiveOrElseGet(double value, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not positive.
+    /// @param orElse The supplier of the value to return if the value is not positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not positive.
+    /// @return The mapped value, or the value of `orElse` if the value is not positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfPositive(double, DoubleFunction)
     /// @see #mapNonNullIfPositive(double, DoubleFunction)
     /// @see #mapIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfPositiveOrElseGet(double value, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
+    ///
+    /// If the value is not positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not positive.
+    ///
+    /// @see #mapIfPositive(double, DoubleFunction)
+    /// @see #mapNonNullIfPositive(double, DoubleFunction)
+    /// @see #mapIfPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
+            double value,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value > 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is positive.
+    ///
+    /// If the value is not positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not positive.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfPositive(double, DoubleFunction)
+    /// @see #mapNonNullIfPositive(double, DoubleFunction)
+    /// @see #mapIfPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
+            double value,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value > 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NEGATIVE ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is negative.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not negative.
+    /// @return The mapped value, or `null` if the value is not negative.
     ///
     /// @see #mapNonNullIfNegative(double, DoubleFunction)
     /// @see #mapIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegative(double value, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(double value, DoubleFunction<@Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is negative.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not negative.
+    /// @return The mapped value, or `null` if the value is not negative.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNegative(double, DoubleFunction)
     /// @see #mapIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNegative(double value, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(double value, DoubleFunction<RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not negative, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not negative.
+    /// @param orElse The value to return if the value is not negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not negative.
+    /// @return The mapped value, or `orElse` if the value is not negative.
     ///
     /// @see #mapIfNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegativeOrElse(double value, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not negative, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not negative.
+    /// @param orElse The value to return if the value is not negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not negative.
+    /// @return The mapped value, or `orElse` if the value is not negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNegative(double, DoubleFunction)
     /// @see #mapIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNegativeOrElse(double value, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not negative.
+    /// @param orElse The supplier of the value to return if the value is not negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not negative.
+    /// @return The mapped value, or the value of `orElse` if the value is not negative.
     ///
     /// @see #mapIfNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNegative(double, DoubleFunction)
     /// @see #mapIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegativeOrElseGet(double value, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not negative.
+    /// @param orElse The supplier of the value to return if the value is not negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not negative.
+    /// @return The mapped value, or the value of `orElse` if the value is not negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNegative(double, DoubleFunction)
     /// @see #mapIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNegativeOrElseGet(double value, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
+    ///
+    /// If the value is not negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not negative.
+    ///
+    /// @see #mapIfNegative(double, DoubleFunction)
+    /// @see #mapNonNullIfNegative(double, DoubleFunction)
+    /// @see #mapIfNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
+            double value,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value < 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is negative.
+    ///
+    /// If the value is not negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not negative.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNegative(double, DoubleFunction)
+    /// @see #mapNonNullIfNegative(double, DoubleFunction)
+    /// @see #mapIfNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
+            double value,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value < 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT POSITIVE ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not positive.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is positive.
+    /// @return The mapped value, or `null` if the value is positive.
     ///
     /// @see #mapNonNullIfNotPositive(double, DoubleFunction)
     /// @see #mapIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositive(double value, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(double value, DoubleFunction<@Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not positive.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is positive.
+    /// @return The mapped value, or `null` if the value is positive.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotPositive(double, DoubleFunction)
     /// @see #mapIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotPositive(double value, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(double value, DoubleFunction<RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is positive, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is positive.
+    /// @param orElse The value to return if the value is positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is positive.
+    /// @return The mapped value, or `orElse` if the value is positive.
     ///
     /// @see #mapIfNotPositive(double, DoubleFunction)
     /// @see #mapNonNullIfNotPositive(double, DoubleFunction)
     /// @see #mapNonNullIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositiveOrElse(double value, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is positive, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is positive.
+    /// @param orElse The value to return if the value is positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is positive.
+    /// @return The mapped value, or `orElse` if the value is positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotPositive(double, DoubleFunction)
     /// @see #mapNonNullIfNotPositive(double, DoubleFunction)
     /// @see #mapIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotPositiveOrElse(double value, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is positive.
+    /// @param orElse The supplier of the value to return if the value is positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is positive.
+    /// @return The mapped value, or the value of `orElse` if the value is positive.
     ///
     /// @see #mapIfNotPositive(double, DoubleFunction)
     /// @see #mapNonNullIfNotPositive(double, DoubleFunction)
     /// @see #mapIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositiveOrElseGet(double value, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is positive.
+    /// @param orElse The supplier of the value to return if the value is positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is positive.
+    /// @return The mapped value, or the value of `orElse` if the value is positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotPositive(double, DoubleFunction)
     /// @see #mapNonNullIfNotPositive(double, DoubleFunction)
     /// @see #mapIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotPositiveOrElseGet(double value, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
+    ///
+    /// If the value is positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is positive.
+    ///
+    /// @see #mapIfNotPositive(double, DoubleFunction)
+    /// @see #mapNonNullIfNotPositive(double, DoubleFunction)
+    /// @see #mapIfNotPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNotPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
+            double value,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value <= 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not positive.
+    ///
+    /// If the value is positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is positive.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotPositive(double, DoubleFunction)
+    /// @see #mapNonNullIfNotPositive(double, DoubleFunction)
+    /// @see #mapIfNotPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNotPositiveOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
+            double value,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value <= 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT NEGATIVE ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not negative.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is negative.
+    /// @return The mapped value, or `null` if the value is negative.
     ///
     /// @see #mapNonNullIfNotNegative(double, DoubleFunction)
     /// @see #mapIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegative(double value, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(double value, DoubleFunction<@Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not negative.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is negative.
+    /// @return The mapped value, or `null` if the value is negative.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotNegative(double, DoubleFunction)
     /// @see #mapIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotNegative(double value, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(double value, DoubleFunction<RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is negative, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is negative.
+    /// @param orElse The value to return if the value is negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is negative.
+    /// @return The mapped value, or `orElse` if the value is negative.
     ///
     /// @see #mapIfNotNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNotNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegativeOrElse(double value, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is negative, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is negative.
+    /// @param orElse The value to return if the value is negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is negative.
+    /// @return The mapped value, or `orElse` if the value is negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNotNegative(double, DoubleFunction)
     /// @see #mapIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotNegativeOrElse(double value, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is negative.
+    /// @param orElse The supplier of the value to return if the value is negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is negative.
+    /// @return The mapped value, or the value of `orElse` if the value is negative.
     ///
     /// @see #mapIfNotNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNotNegative(double, DoubleFunction)
     /// @see #mapIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegativeOrElseGet(double value, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is negative.
+    /// @param orElse The supplier of the value to return if the value is negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is negative.
+    /// @return The mapped value, or the value of `orElse` if the value is negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotNegative(double, DoubleFunction)
     /// @see #mapNonNullIfNotNegative(double, DoubleFunction)
     /// @see #mapIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotNegativeOrElseGet(double value, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
+    ///
+    /// If the value is negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is negative.
+    ///
+    /// @see #mapIfNotNegative(double, DoubleFunction)
+    /// @see #mapNonNullIfNotNegative(double, DoubleFunction)
+    /// @see #mapIfNotNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNotNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
+            double value,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not negative.
+    ///
+    /// If the value is negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is negative.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotNegative(double, DoubleFunction)
+    /// @see #mapNonNullIfNotNegative(double, DoubleFunction)
+    /// @see #mapIfNotNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNotNegativeOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
+            double value,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== ZERO ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is zero.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not zero.
+    /// @return The mapped value, or `null` if the value is not zero.
     ///
     /// @see #mapNonNullIfZero(double, DoubleFunction)
     /// @see #mapIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZero(double value, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(double value, DoubleFunction<@Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is zero.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not zero.
+    /// @return The mapped value, or `null` if the value is not zero.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfZero(double, DoubleFunction)
     /// @see #mapIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfZero(double value, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(double value, DoubleFunction<RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not zero, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not zero.
+    /// @param orElse The value to return if the value is not zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not zero.
+    /// @return The mapped value, or `orElse` if the value is not zero.
     ///
     /// @see #mapIfZero(double, DoubleFunction)
     /// @see #mapNonNullIfZero(double, DoubleFunction)
     /// @see #mapNonNullIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZeroOrElse(double value, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not zero, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not zero.
+    /// @param orElse The value to return if the value is not zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not zero.
+    /// @return The mapped value, or `orElse` if the value is not zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfZero(double, DoubleFunction)
     /// @see #mapNonNullIfZero(double, DoubleFunction)
     /// @see #mapIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfZeroOrElse(double value, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not zero.
+    /// @param orElse The supplier of the value to return if the value is not zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not zero.
+    /// @return The mapped value, or the value of `orElse` if the value is not zero.
     ///
     /// @see #mapIfZero(double, DoubleFunction)
     /// @see #mapNonNullIfZero(double, DoubleFunction)
     /// @see #mapIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZeroOrElseGet(double value, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not zero.
+    /// @param orElse The supplier of the value to return if the value is not zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not zero.
+    /// @return The mapped value, or the value of `orElse` if the value is not zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfZero(double, DoubleFunction)
     /// @see #mapNonNullIfZero(double, DoubleFunction)
     /// @see #mapIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfZeroOrElseGet(double value, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
+    ///
+    /// If the value is not zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not zero.
+    ///
+    /// @see #mapIfZero(double, DoubleFunction)
+    /// @see #mapNonNullIfZero(double, DoubleFunction)
+    /// @see #mapIfZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
+            double value,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value == 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is zero.
+    ///
+    /// If the value is not zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not zero.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfZero(double, DoubleFunction)
+    /// @see #mapNonNullIfZero(double, DoubleFunction)
+    /// @see #mapIfZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
+            double value,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value == 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT ZERO ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not zero.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is zero.
+    /// @return The mapped value, or `null` if the value is zero.
     ///
     /// @see #mapNonNullIfNotZero(double, DoubleFunction)
     /// @see #mapIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZero(double value, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(double value, DoubleFunction<@Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not zero.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is zero.
+    /// @return The mapped value, or `null` if the value is zero.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotZero(double, DoubleFunction)
     /// @see #mapIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotZero(double value, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(double value, DoubleFunction<RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is zero, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is zero.
+    /// @param orElse The value to return if the value is zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is zero.
+    /// @return The mapped value, or `orElse` if the value is zero.
     ///
     /// @see #mapIfNotZero(double, DoubleFunction)
     /// @see #mapNonNullIfNotZero(double, DoubleFunction)
     /// @see #mapNonNullIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZeroOrElse(double value, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is zero, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is zero.
+    /// @param orElse The value to return if the value is zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is zero.
+    /// @return The mapped value, or `orElse` if the value is zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotZero(double, DoubleFunction)
     /// @see #mapNonNullIfNotZero(double, DoubleFunction)
     /// @see #mapIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotZeroOrElse(double value, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is zero.
+    /// @param orElse The supplier of the value to return if the value is zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is zero.
+    /// @return The mapped value, or the value of `orElse` if the value is zero.
     ///
     /// @see #mapIfNotZero(double, DoubleFunction)
     /// @see #mapNonNullIfNotZero(double, DoubleFunction)
     /// @see #mapIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZeroOrElseGet(double value, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is zero.
+    /// @param orElse The supplier of the value to return if the value is zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is zero.
+    /// @return The mapped value, or the value of `orElse` if the value is zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotZero(double, DoubleFunction)
     /// @see #mapNonNullIfNotZero(double, DoubleFunction)
     /// @see #mapIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(double, DoubleFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotZeroOrElseGet(double value, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
+    ///
+    /// If the value is zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is zero.
+    ///
+    /// @see #mapIfNotZero(double, DoubleFunction)
+    /// @see #mapNonNullIfNotZero(double, DoubleFunction)
+    /// @see #mapIfNotZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNotZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
+            double value,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is not zero.
+    ///
+    /// If the value is zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is zero.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotZero(double, DoubleFunction)
+    /// @see #mapNonNullIfNotZero(double, DoubleFunction)
+    /// @see #mapIfNotZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapNonNullIfNotZeroOrElse(double, DoubleFunction, Object)
+    /// @see #mapIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrElseGet(double, DoubleFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
+            double value,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== IN RANGE ==========
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is within the given range.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is outside the given range.
+    /// @return The mapped value, or `null` if the value is outside the given range.
     ///
     /// @see #mapNonNullIfInRange(double, double, double, DoubleFunction)
     /// @see #mapIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRange(double value, double min, double max, DoubleFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(double value, double min, double max, DoubleFunction<@Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is within the given range.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is outside the given range.
+    /// @return The mapped value, or `null` if the value is outside the given range.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfInRange(double, double, double, DoubleFunction)
     /// @see #mapIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfInRange(double value, double min, double max, DoubleFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(double value, double min, double max, DoubleFunction<RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is outside the given range, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is outside the given range.
+    /// @param orElse The value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is outside the given range.
+    /// @return The mapped value, or `orElse` if the value is outside the given range.
     ///
     /// @see #mapIfInRange(double, double, double, DoubleFunction)
     /// @see #mapNonNullIfInRange(double, double, double, DoubleFunction)
     /// @see #mapNonNullIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRangeOrElse(double value, double min, double max, DoubleFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(double value, double min, double max, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is outside the given range, `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is outside the given range.
+    /// @param orElse The value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is outside the given range.
+    /// @return The mapped value, or `orElse` if the value is outside the given range.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfInRange(double, double, double, DoubleFunction)
     /// @see #mapNonNullIfInRange(double, double, double, DoubleFunction)
     /// @see #mapIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfInRangeOrElse(double value, double min, double max, DoubleFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(double value, double min, double max, DoubleFunction<RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is outside the given range, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is outside the given range.
+    /// @param orElse The supplier of the value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is outside the given range.
+    /// @return The mapped value, or the value of `orElse` if the value is outside the given range.
     ///
     /// @see #mapIfInRange(double, double, double, DoubleFunction)
     /// @see #mapNonNullIfInRange(double, double, double, DoubleFunction)
     /// @see #mapIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapNonNullIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given double value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` supplier's value is returned.
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is outside the given range, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The double value to map.
+    /// @param value  The `double` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is outside the given range.
+    /// @param orElse The supplier of the value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is outside the given range.
+    /// @return The mapped value, or the value of `orElse` if the value is outside the given range.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfInRange(double, double, double, DoubleFunction)
     /// @see #mapNonNullIfInRange(double, double, double, DoubleFunction)
     /// @see #mapIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(double, double, double, DoubleFunction, Object)
     /// @see #mapIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
+    ///
+    /// If the value is outside the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is outside the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is outside the given range.
+    ///
+    /// @see #mapIfInRange(double, double, double, DoubleFunction)
+    /// @see #mapNonNullIfInRange(double, double, double, DoubleFunction)
+    /// @see #mapIfInRangeOrElse(double, double, double, DoubleFunction, Object)
+    /// @see #mapNonNullIfInRangeOrElse(double, double, double, DoubleFunction, Object)
+    /// @see #mapIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfInRangeOrThrow(
+            double value,
+            double min,
+            double max,
+            DoubleFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `double` value to a new value using the given mapper function if the value is within the given range.
+    ///
+    /// If the value is outside the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `double` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is outside the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is outside the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfInRange(double, double, double, DoubleFunction)
+    /// @see #mapNonNullIfInRange(double, double, double, DoubleFunction)
+    /// @see #mapIfInRangeOrElse(double, double, double, DoubleFunction, Object)
+    /// @see #mapNonNullIfInRangeOrElse(double, double, double, DoubleFunction, Object)
+    /// @see #mapIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrElseGet(double, double, double, DoubleFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfInRangeOrThrow(
+            double value,
+            double min,
+            double max,
+            DoubleFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
     }
 }

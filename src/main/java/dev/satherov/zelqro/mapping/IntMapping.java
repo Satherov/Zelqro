@@ -10,17 +10,18 @@ import org.jspecify.annotations.Nullable;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+///
+/// Maps `int` values to new values if a condition on the value holds.
+///
 @UtilityClass
 public class IntMapping {
-    
+
     // ========== PREDICATE ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the predicate returns `true`.
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value     The int value to map.
+    /// @param value     The `int` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     ///
@@ -31,40 +32,42 @@ public class IntMapping {
     /// @see #mapNonNullIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIf(int value, IntPredicate predicate, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the predicate returns `true`.
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value     The int value to map.
+    /// @param value     The `int` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     ///
     /// @return The mapped value, or `null` if the predicate returns `false`.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIf(int, IntPredicate, IntFunction)
     /// @see #mapIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapNonNullIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIf(int value, IntPredicate predicate, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(int value, IntPredicate predicate, IntFunction<RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the predicate returns `false`, `orElse` will be returned instead.
     ///
-    /// @param value     The int value to map.
+    /// @param value     The `int` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The value to return if the predicate returns `false`.
@@ -76,1054 +79,1658 @@ public class IntMapping {
     /// @see #mapNonNullIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfOrElse(int value, IntPredicate predicate, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the predicate returns `false`, `orElse` will be returned instead.
     ///
-    /// @param value     The int value to map.
+    /// @param value     The `int` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The value to return if the predicate returns `false`.
     ///
     /// @return The mapped value, or `orElse` if the predicate returns `false`.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIf(int, IntPredicate, IntFunction)
     /// @see #mapNonNullIf(int, IntPredicate, IntFunction)
     /// @see #mapIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfOrElse(int value, IntPredicate predicate, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(int value, IntPredicate predicate, IntFunction<RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the predicate returns `false`, the value of `orElse` will be returned instead.
     ///
-    /// @param value     The int value to map.
+    /// @param value     The `int` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The supplier of the value to return if the predicate returns `false`.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the predicate returns `false`.
+    /// @return The mapped value, or the value of `orElse` if the predicate returns `false`.
     ///
     /// @see #mapIf(int, IntPredicate, IntFunction)
     /// @see #mapNonNullIf(int, IntPredicate, IntFunction)
     /// @see #mapIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapNonNullIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapNonNullIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfOrElseGet(int value, IntPredicate predicate, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the predicate returns `false`, the value of `orElse` will be returned instead.
     ///
-    /// @param value     The int value to map.
+    /// @param value     The `int` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The supplier of the value to return if the predicate returns `false`.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the predicate returns `false`.
+    /// @return The mapped value, or the value of `orElse` if the predicate returns `false`.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIf(int, IntPredicate, IntFunction)
     /// @see #mapNonNullIf(int, IntPredicate, IntFunction)
     /// @see #mapIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapNonNullIfOrElse(int, IntPredicate, IntFunction, Object)
     /// @see #mapIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfOrElseGet(int value, IntPredicate predicate, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(int value, IntPredicate predicate, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
+    ///
+    /// If the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the predicate returns `false`.
+    ///
+    /// @see #mapIf(int, IntPredicate, IntFunction)
+    /// @see #mapNonNullIf(int, IntPredicate, IntFunction)
+    /// @see #mapIfOrElse(int, IntPredicate, IntFunction, Object)
+    /// @see #mapNonNullIfOrElse(int, IntPredicate, IntFunction, Object)
+    /// @see #mapIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
+            int value,
+            IntPredicate predicate,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (predicate.test(value)) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the predicate returns `true`.
+    ///
+    /// If the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the predicate returns `false`.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIf(int, IntPredicate, IntFunction)
+    /// @see #mapNonNullIf(int, IntPredicate, IntFunction)
+    /// @see #mapIfOrElse(int, IntPredicate, IntFunction, Object)
+    /// @see #mapNonNullIfOrElse(int, IntPredicate, IntFunction, Object)
+    /// @see #mapIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapNonNullIfOrElseGet(int, IntPredicate, IntFunction, Supplier)
+    /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
+            int value,
+            IntPredicate predicate,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (predicate.test(value)) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== POSITIVE ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is positive.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not positive.
+    /// @return The mapped value, or `null` if the value is not positive.
     ///
     /// @see #mapNonNullIfPositive(int, IntFunction)
     /// @see #mapIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositive(int value, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(int value, IntFunction<@Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is positive.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not positive.
+    /// @return The mapped value, or `null` if the value is not positive.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfPositive(int, IntFunction)
     /// @see #mapIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfPositive(int value, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(int value, IntFunction<RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not positive, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not positive.
+    /// @param orElse The value to return if the value is not positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not positive.
+    /// @return The mapped value, or `orElse` if the value is not positive.
     ///
     /// @see #mapIfPositive(int, IntFunction)
     /// @see #mapNonNullIfPositive(int, IntFunction)
     /// @see #mapNonNullIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositiveOrElse(int value, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not positive, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not positive.
+    /// @param orElse The value to return if the value is not positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not positive.
+    /// @return The mapped value, or `orElse` if the value is not positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfPositive(int, IntFunction)
     /// @see #mapNonNullIfPositive(int, IntFunction)
     /// @see #mapIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfPositiveOrElse(int value, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not positive.
+    /// @param orElse The supplier of the value to return if the value is not positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not positive.
+    /// @return The mapped value, or the value of `orElse` if the value is not positive.
     ///
     /// @see #mapIfPositive(int, IntFunction)
     /// @see #mapNonNullIfPositive(int, IntFunction)
     /// @see #mapIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositiveOrElseGet(int value, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not positive.
+    /// @param orElse The supplier of the value to return if the value is not positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not positive.
+    /// @return The mapped value, or the value of `orElse` if the value is not positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfPositive(int, IntFunction)
     /// @see #mapNonNullIfPositive(int, IntFunction)
     /// @see #mapIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfPositiveOrElseGet(int value, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
+    ///
+    /// If the value is not positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not positive.
+    ///
+    /// @see #mapIfPositive(int, IntFunction)
+    /// @see #mapNonNullIfPositive(int, IntFunction)
+    /// @see #mapIfPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
+            int value,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value > 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is positive.
+    ///
+    /// If the value is not positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not positive.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfPositive(int, IntFunction)
+    /// @see #mapNonNullIfPositive(int, IntFunction)
+    /// @see #mapIfPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
+            int value,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value > 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NEGATIVE ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is negative.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not negative.
+    /// @return The mapped value, or `null` if the value is not negative.
     ///
     /// @see #mapNonNullIfNegative(int, IntFunction)
     /// @see #mapIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegative(int value, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(int value, IntFunction<@Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is negative.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not negative.
+    /// @return The mapped value, or `null` if the value is not negative.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNegative(int, IntFunction)
     /// @see #mapIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNegative(int value, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(int value, IntFunction<RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not negative, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not negative.
+    /// @param orElse The value to return if the value is not negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not negative.
+    /// @return The mapped value, or `orElse` if the value is not negative.
     ///
     /// @see #mapIfNegative(int, IntFunction)
     /// @see #mapNonNullIfNegative(int, IntFunction)
     /// @see #mapNonNullIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegativeOrElse(int value, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not negative, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not negative.
+    /// @param orElse The value to return if the value is not negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not negative.
+    /// @return The mapped value, or `orElse` if the value is not negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNegative(int, IntFunction)
     /// @see #mapNonNullIfNegative(int, IntFunction)
     /// @see #mapIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNegativeOrElse(int value, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not negative.
+    /// @param orElse The supplier of the value to return if the value is not negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not negative.
+    /// @return The mapped value, or the value of `orElse` if the value is not negative.
     ///
     /// @see #mapIfNegative(int, IntFunction)
     /// @see #mapNonNullIfNegative(int, IntFunction)
     /// @see #mapIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegativeOrElseGet(int value, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not negative.
+    /// @param orElse The supplier of the value to return if the value is not negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not negative.
+    /// @return The mapped value, or the value of `orElse` if the value is not negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNegative(int, IntFunction)
     /// @see #mapNonNullIfNegative(int, IntFunction)
     /// @see #mapIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNegativeOrElseGet(int value, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
+    ///
+    /// If the value is not negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not negative.
+    ///
+    /// @see #mapIfNegative(int, IntFunction)
+    /// @see #mapNonNullIfNegative(int, IntFunction)
+    /// @see #mapIfNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
+            int value,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value < 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is negative.
+    ///
+    /// If the value is not negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not negative.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNegative(int, IntFunction)
+    /// @see #mapNonNullIfNegative(int, IntFunction)
+    /// @see #mapIfNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
+            int value,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value < 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT POSITIVE ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not positive.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is positive.
+    /// @return The mapped value, or `null` if the value is positive.
     ///
     /// @see #mapNonNullIfNotPositive(int, IntFunction)
     /// @see #mapIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositive(int value, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(int value, IntFunction<@Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not positive.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is positive.
+    /// @return The mapped value, or `null` if the value is positive.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotPositive(int, IntFunction)
     /// @see #mapIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotPositive(int value, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(int value, IntFunction<RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is positive, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is positive.
+    /// @param orElse The value to return if the value is positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is positive.
+    /// @return The mapped value, or `orElse` if the value is positive.
     ///
     /// @see #mapIfNotPositive(int, IntFunction)
     /// @see #mapNonNullIfNotPositive(int, IntFunction)
     /// @see #mapNonNullIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositiveOrElse(int value, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is positive, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is positive.
+    /// @param orElse The value to return if the value is positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is positive.
+    /// @return The mapped value, or `orElse` if the value is positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotPositive(int, IntFunction)
     /// @see #mapNonNullIfNotPositive(int, IntFunction)
     /// @see #mapIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotPositiveOrElse(int value, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is positive.
+    /// @param orElse The supplier of the value to return if the value is positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is positive.
+    /// @return The mapped value, or the value of `orElse` if the value is positive.
     ///
     /// @see #mapIfNotPositive(int, IntFunction)
     /// @see #mapNonNullIfNotPositive(int, IntFunction)
     /// @see #mapIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositiveOrElseGet(int value, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is positive.
+    /// @param orElse The supplier of the value to return if the value is positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is positive.
+    /// @return The mapped value, or the value of `orElse` if the value is positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotPositive(int, IntFunction)
     /// @see #mapNonNullIfNotPositive(int, IntFunction)
     /// @see #mapIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(int, IntFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotPositiveOrElseGet(int value, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
+    ///
+    /// If the value is positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is positive.
+    ///
+    /// @see #mapIfNotPositive(int, IntFunction)
+    /// @see #mapNonNullIfNotPositive(int, IntFunction)
+    /// @see #mapIfNotPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNotPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
+            int value,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value <= 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not positive.
+    ///
+    /// If the value is positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is positive.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotPositive(int, IntFunction)
+    /// @see #mapNonNullIfNotPositive(int, IntFunction)
+    /// @see #mapIfNotPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNotPositiveOrElse(int, IntFunction, Object)
+    /// @see #mapIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
+            int value,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value <= 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT NEGATIVE ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not negative.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is negative.
+    /// @return The mapped value, or `null` if the value is negative.
     ///
     /// @see #mapNonNullIfNotNegative(int, IntFunction)
     /// @see #mapIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegative(int value, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(int value, IntFunction<@Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not negative.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is negative.
+    /// @return The mapped value, or `null` if the value is negative.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotNegative(int, IntFunction)
     /// @see #mapIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotNegative(int value, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(int value, IntFunction<RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is negative, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is negative.
+    /// @param orElse The value to return if the value is negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is negative.
+    /// @return The mapped value, or `orElse` if the value is negative.
     ///
     /// @see #mapIfNotNegative(int, IntFunction)
     /// @see #mapNonNullIfNotNegative(int, IntFunction)
     /// @see #mapNonNullIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegativeOrElse(int value, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is negative, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is negative.
+    /// @param orElse The value to return if the value is negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is negative.
+    /// @return The mapped value, or `orElse` if the value is negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotNegative(int, IntFunction)
     /// @see #mapNonNullIfNotNegative(int, IntFunction)
     /// @see #mapIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotNegativeOrElse(int value, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is negative.
+    /// @param orElse The supplier of the value to return if the value is negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is negative.
+    /// @return The mapped value, or the value of `orElse` if the value is negative.
     ///
     /// @see #mapIfNotNegative(int, IntFunction)
     /// @see #mapNonNullIfNotNegative(int, IntFunction)
     /// @see #mapIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegativeOrElseGet(int value, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is negative.
+    /// @param orElse The supplier of the value to return if the value is negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is negative.
+    /// @return The mapped value, or the value of `orElse` if the value is negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotNegative(int, IntFunction)
     /// @see #mapNonNullIfNotNegative(int, IntFunction)
     /// @see #mapIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(int, IntFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotNegativeOrElseGet(int value, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
+    ///
+    /// If the value is negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is negative.
+    ///
+    /// @see #mapIfNotNegative(int, IntFunction)
+    /// @see #mapNonNullIfNotNegative(int, IntFunction)
+    /// @see #mapIfNotNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNotNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
+            int value,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not negative.
+    ///
+    /// If the value is negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is negative.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotNegative(int, IntFunction)
+    /// @see #mapNonNullIfNotNegative(int, IntFunction)
+    /// @see #mapIfNotNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNotNegativeOrElse(int, IntFunction, Object)
+    /// @see #mapIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
+            int value,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== ZERO ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is zero.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not zero.
+    /// @return The mapped value, or `null` if the value is not zero.
     ///
     /// @see #mapNonNullIfZero(int, IntFunction)
     /// @see #mapIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZero(int value, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(int value, IntFunction<@Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is zero.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not zero.
+    /// @return The mapped value, or `null` if the value is not zero.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfZero(int, IntFunction)
     /// @see #mapIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfZero(int value, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(int value, IntFunction<RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not zero, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not zero.
+    /// @param orElse The value to return if the value is not zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not zero.
+    /// @return The mapped value, or `orElse` if the value is not zero.
     ///
     /// @see #mapIfZero(int, IntFunction)
     /// @see #mapNonNullIfZero(int, IntFunction)
     /// @see #mapNonNullIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZeroOrElse(int value, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not zero, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not zero.
+    /// @param orElse The value to return if the value is not zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not zero.
+    /// @return The mapped value, or `orElse` if the value is not zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfZero(int, IntFunction)
     /// @see #mapNonNullIfZero(int, IntFunction)
     /// @see #mapIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfZeroOrElse(int value, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not zero.
+    /// @param orElse The supplier of the value to return if the value is not zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not zero.
+    /// @return The mapped value, or the value of `orElse` if the value is not zero.
     ///
     /// @see #mapIfZero(int, IntFunction)
     /// @see #mapNonNullIfZero(int, IntFunction)
     /// @see #mapIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZeroOrElseGet(int value, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not zero.
+    /// @param orElse The supplier of the value to return if the value is not zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not zero.
+    /// @return The mapped value, or the value of `orElse` if the value is not zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfZero(int, IntFunction)
     /// @see #mapNonNullIfZero(int, IntFunction)
     /// @see #mapIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfZeroOrElseGet(int value, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
+    ///
+    /// If the value is not zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not zero.
+    ///
+    /// @see #mapIfZero(int, IntFunction)
+    /// @see #mapNonNullIfZero(int, IntFunction)
+    /// @see #mapIfZeroOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfZeroOrElse(int, IntFunction, Object)
+    /// @see #mapIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
+            int value,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value == 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is zero.
+    ///
+    /// If the value is not zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not zero.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfZero(int, IntFunction)
+    /// @see #mapNonNullIfZero(int, IntFunction)
+    /// @see #mapIfZeroOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfZeroOrElse(int, IntFunction, Object)
+    /// @see #mapIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
+            int value,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value == 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT ZERO ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not zero.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is zero.
+    /// @return The mapped value, or `null` if the value is zero.
     ///
     /// @see #mapNonNullIfNotZero(int, IntFunction)
     /// @see #mapIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZero(int value, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(int value, IntFunction<@Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not zero.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is zero.
+    /// @return The mapped value, or `null` if the value is zero.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotZero(int, IntFunction)
     /// @see #mapIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotZero(int value, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(int value, IntFunction<RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is zero, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is zero.
+    /// @param orElse The value to return if the value is zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is zero.
+    /// @return The mapped value, or `orElse` if the value is zero.
     ///
     /// @see #mapIfNotZero(int, IntFunction)
     /// @see #mapNonNullIfNotZero(int, IntFunction)
     /// @see #mapNonNullIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZeroOrElse(int value, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is zero, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is zero.
+    /// @param orElse The value to return if the value is zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is zero.
+    /// @return The mapped value, or `orElse` if the value is zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotZero(int, IntFunction)
     /// @see #mapNonNullIfNotZero(int, IntFunction)
     /// @see #mapIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotZeroOrElse(int value, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is zero.
+    /// @param orElse The supplier of the value to return if the value is zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is zero.
+    /// @return The mapped value, or the value of `orElse` if the value is zero.
     ///
     /// @see #mapIfNotZero(int, IntFunction)
     /// @see #mapNonNullIfNotZero(int, IntFunction)
     /// @see #mapIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZeroOrElseGet(int value, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is zero.
+    /// @param orElse The supplier of the value to return if the value is zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is zero.
+    /// @return The mapped value, or the value of `orElse` if the value is zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotZero(int, IntFunction)
     /// @see #mapNonNullIfNotZero(int, IntFunction)
     /// @see #mapIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(int, IntFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotZeroOrElseGet(int value, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
+    ///
+    /// If the value is zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is zero.
+    ///
+    /// @see #mapIfNotZero(int, IntFunction)
+    /// @see #mapNonNullIfNotZero(int, IntFunction)
+    /// @see #mapIfNotZeroOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNotZeroOrElse(int, IntFunction, Object)
+    /// @see #mapIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
+            int value,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is not zero.
+    ///
+    /// If the value is zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is zero.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotZero(int, IntFunction)
+    /// @see #mapNonNullIfNotZero(int, IntFunction)
+    /// @see #mapIfNotZeroOrElse(int, IntFunction, Object)
+    /// @see #mapNonNullIfNotZeroOrElse(int, IntFunction, Object)
+    /// @see #mapIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrElseGet(int, IntFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
+            int value,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== IN RANGE ==========
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is within the given range.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is outside the given range.
+    /// @return The mapped value, or `null` if the value is outside the given range.
     ///
     /// @see #mapNonNullIfInRange(int, int, int, IntFunction)
     /// @see #mapIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRange(int value, int min, int max, IntFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(int value, int min, int max, IntFunction<@Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is within the given range.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is outside the given range.
+    /// @return The mapped value, or `null` if the value is outside the given range.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfInRange(int, int, int, IntFunction)
     /// @see #mapIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfInRange(int value, int min, int max, IntFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(int value, int min, int max, IntFunction<RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is outside the given range, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is outside the given range.
+    /// @param orElse The value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is outside the given range.
+    /// @return The mapped value, or `orElse` if the value is outside the given range.
     ///
     /// @see #mapIfInRange(int, int, int, IntFunction)
     /// @see #mapNonNullIfInRange(int, int, int, IntFunction)
     /// @see #mapNonNullIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRangeOrElse(int value, int min, int max, IntFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(int value, int min, int max, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is outside the given range, `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is outside the given range.
+    /// @param orElse The value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is outside the given range.
+    /// @return The mapped value, or `orElse` if the value is outside the given range.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfInRange(int, int, int, IntFunction)
     /// @see #mapNonNullIfInRange(int, int, int, IntFunction)
     /// @see #mapIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfInRangeOrElse(int value, int min, int max, IntFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(int value, int min, int max, IntFunction<RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is outside the given range, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is outside the given range.
+    /// @param orElse The supplier of the value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is outside the given range.
+    /// @return The mapped value, or the value of `orElse` if the value is outside the given range.
     ///
     /// @see #mapIfInRange(int, int, int, IntFunction)
     /// @see #mapNonNullIfInRange(int, int, int, IntFunction)
     /// @see #mapIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapNonNullIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRangeOrElseGet(int value, int min, int max, IntFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(int value, int min, int max, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given int value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` supplier's value is returned.
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is outside the given range, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The int value to map.
+    /// @param value  The `int` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is outside the given range.
+    /// @param orElse The supplier of the value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is outside the given range.
+    /// @return The mapped value, or the value of `orElse` if the value is outside the given range.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfInRange(int, int, int, IntFunction)
     /// @see #mapNonNullIfInRange(int, int, int, IntFunction)
     /// @see #mapIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(int, int, int, IntFunction, Object)
     /// @see #mapIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfInRangeOrElseGet(int value, int min, int max, IntFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(int value, int min, int max, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
+    ///
+    /// If the value is outside the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is outside the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is outside the given range.
+    ///
+    /// @see #mapIfInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfInRange(int, int, int, IntFunction)
+    /// @see #mapIfInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfInRangeOrThrow(
+            int value,
+            int min,
+            int max,
+            IntFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is within the given range.
+    ///
+    /// If the value is outside the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is outside the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is outside the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfInRange(int, int, int, IntFunction)
+    /// @see #mapIfInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfInRangeOrThrow(
+            int value,
+            int min,
+            int max,
+            IntFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
     }
 }

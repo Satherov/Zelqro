@@ -11,22 +11,21 @@ import java.util.Objects;
 import java.util.function.Supplier;
 
 ///
-/// Every ordered comparison against `NaN` is `false`, so a `NaN` value satisfies none of these conditions
-/// except the `NotZero` family, which it always satisfies.
+/// Maps `float` values to new values if a condition on the value holds.
+///
+/// A `NaN` value fails every sign, zero, and range condition except not zero.
 ///
 /// Both `0.0F` and `-0.0F` count as zero.
 ///
 @UtilityClass
 public class FloatMapping {
-    
+
     // ========== PREDICATE ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the predicate returns `true`.
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value     The float value to map.
+    /// @param value     The `float` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     ///
@@ -37,40 +36,42 @@ public class FloatMapping {
     /// @see #mapNonNullIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIf(float value, FloatPredicate predicate, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the predicate returns `true`.
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value     The float value to map.
+    /// @param value     The `float` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     ///
     /// @return The mapped value, or `null` if the predicate returns `false`.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIf(float, FloatPredicate, FloatFunction)
     /// @see #mapIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapNonNullIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIf(float value, FloatPredicate predicate, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(float value, FloatPredicate predicate, FloatFunction<RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the predicate returns `false`, `orElse` will be returned instead.
     ///
-    /// @param value     The float value to map.
+    /// @param value     The `float` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The value to return if the predicate returns `false`.
@@ -82,1054 +83,1658 @@ public class FloatMapping {
     /// @see #mapNonNullIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfOrElse(float value, FloatPredicate predicate, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the predicate returns `false`, `orElse` will be returned instead.
     ///
-    /// @param value     The float value to map.
+    /// @param value     The `float` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The value to return if the predicate returns `false`.
     ///
     /// @return The mapped value, or `orElse` if the predicate returns `false`.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIf(float, FloatPredicate, FloatFunction)
     /// @see #mapNonNullIf(float, FloatPredicate, FloatFunction)
     /// @see #mapIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfOrElse(float value, FloatPredicate predicate, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(float value, FloatPredicate predicate, FloatFunction<RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the predicate returns `false`, the value of `orElse` will be returned instead.
     ///
-    /// @param value     The float value to map.
+    /// @param value     The `float` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The supplier of the value to return if the predicate returns `false`.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the predicate returns `false`.
+    /// @return The mapped value, or the value of `orElse` if the predicate returns `false`.
     ///
     /// @see #mapIf(float, FloatPredicate, FloatFunction)
     /// @see #mapNonNullIf(float, FloatPredicate, FloatFunction)
     /// @see #mapIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapNonNullIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapNonNullIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the predicate returns `true`.
-    /// If the predicate returns `false`, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the predicate returns `false`, the value of `orElse` will be returned instead.
     ///
-    /// @param value     The float value to map.
+    /// @param value     The `float` value to map.
     /// @param predicate The predicate to check against.
     /// @param mapper    The mapper function.
     /// @param orElse    The supplier of the value to return if the predicate returns `false`.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the predicate returns `false`.
+    /// @return The mapped value, or the value of `orElse` if the predicate returns `false`.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIf(float, FloatPredicate, FloatFunction)
     /// @see #mapNonNullIf(float, FloatPredicate, FloatFunction)
     /// @see #mapIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapNonNullIfOrElse(float, FloatPredicate, FloatFunction, Object)
     /// @see #mapIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
+    ///
+    /// If the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the predicate returns `false`.
+    ///
+    /// @see #mapIf(float, FloatPredicate, FloatFunction)
+    /// @see #mapNonNullIf(float, FloatPredicate, FloatFunction)
+    /// @see #mapIfOrElse(float, FloatPredicate, FloatFunction, Object)
+    /// @see #mapNonNullIfOrElse(float, FloatPredicate, FloatFunction, Object)
+    /// @see #mapIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
+            float value,
+            FloatPredicate predicate,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (predicate.test(value)) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the predicate returns `true`.
+    ///
+    /// If the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the predicate returns `false`.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIf(float, FloatPredicate, FloatFunction)
+    /// @see #mapNonNullIf(float, FloatPredicate, FloatFunction)
+    /// @see #mapIfOrElse(float, FloatPredicate, FloatFunction, Object)
+    /// @see #mapNonNullIfOrElse(float, FloatPredicate, FloatFunction, Object)
+    /// @see #mapIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapNonNullIfOrElseGet(float, FloatPredicate, FloatFunction, Supplier)
+    /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
+            float value,
+            FloatPredicate predicate,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (predicate.test(value)) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== POSITIVE ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is positive.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not positive.
+    /// @return The mapped value, or `null` if the value is not positive.
     ///
     /// @see #mapNonNullIfPositive(float, FloatFunction)
     /// @see #mapIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositive(float value, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is positive.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not positive.
+    /// @return The mapped value, or `null` if the value is not positive.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfPositive(float, FloatFunction)
     /// @see #mapIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfPositive(float value, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(float value, FloatFunction<RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not positive, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not positive.
+    /// @param orElse The value to return if the value is not positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not positive.
+    /// @return The mapped value, or `orElse` if the value is not positive.
     ///
     /// @see #mapIfPositive(float, FloatFunction)
     /// @see #mapNonNullIfPositive(float, FloatFunction)
     /// @see #mapNonNullIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositiveOrElse(float value, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not positive, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not positive.
+    /// @param orElse The value to return if the value is not positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not positive.
+    /// @return The mapped value, or `orElse` if the value is not positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfPositive(float, FloatFunction)
     /// @see #mapNonNullIfPositive(float, FloatFunction)
     /// @see #mapIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfPositiveOrElse(float value, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not positive.
+    /// @param orElse The supplier of the value to return if the value is not positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not positive.
+    /// @return The mapped value, or the value of `orElse` if the value is not positive.
     ///
     /// @see #mapIfPositive(float, FloatFunction)
     /// @see #mapNonNullIfPositive(float, FloatFunction)
     /// @see #mapIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfPositiveOrElseGet(float value, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is positive.
-    /// If the `value` is not positive, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not positive.
+    /// @param orElse The supplier of the value to return if the value is not positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not positive.
+    /// @return The mapped value, or the value of `orElse` if the value is not positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfPositive(float, FloatFunction)
     /// @see #mapNonNullIfPositive(float, FloatFunction)
     /// @see #mapIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfPositiveOrElseGet(float value, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
+    ///
+    /// If the value is not positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not positive.
+    ///
+    /// @see #mapIfPositive(float, FloatFunction)
+    /// @see #mapNonNullIfPositive(float, FloatFunction)
+    /// @see #mapIfPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
+            float value,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value > 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is positive.
+    ///
+    /// If the value is not positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not positive.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfPositive(float, FloatFunction)
+    /// @see #mapNonNullIfPositive(float, FloatFunction)
+    /// @see #mapIfPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
+            float value,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value > 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NEGATIVE ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is negative.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not negative.
+    /// @return The mapped value, or `null` if the value is not negative.
     ///
     /// @see #mapNonNullIfNegative(float, FloatFunction)
     /// @see #mapIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegative(float value, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is negative.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not negative.
+    /// @return The mapped value, or `null` if the value is not negative.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNegative(float, FloatFunction)
     /// @see #mapIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNegative(float value, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(float value, FloatFunction<RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not negative, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not negative.
+    /// @param orElse The value to return if the value is not negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not negative.
+    /// @return The mapped value, or `orElse` if the value is not negative.
     ///
     /// @see #mapIfNegative(float, FloatFunction)
     /// @see #mapNonNullIfNegative(float, FloatFunction)
     /// @see #mapNonNullIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegativeOrElse(float value, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not negative, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not negative.
+    /// @param orElse The value to return if the value is not negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not negative.
+    /// @return The mapped value, or `orElse` if the value is not negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNegative(float, FloatFunction)
     /// @see #mapNonNullIfNegative(float, FloatFunction)
     /// @see #mapIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNegativeOrElse(float value, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not negative.
+    /// @param orElse The supplier of the value to return if the value is not negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not negative.
+    /// @return The mapped value, or the value of `orElse` if the value is not negative.
     ///
     /// @see #mapIfNegative(float, FloatFunction)
     /// @see #mapNonNullIfNegative(float, FloatFunction)
     /// @see #mapIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNegativeOrElseGet(float value, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is negative.
-    /// If the `value` is not negative, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not negative.
+    /// @param orElse The supplier of the value to return if the value is not negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not negative.
+    /// @return The mapped value, or the value of `orElse` if the value is not negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNegative(float, FloatFunction)
     /// @see #mapNonNullIfNegative(float, FloatFunction)
     /// @see #mapIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNegativeOrElseGet(float value, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
+    ///
+    /// If the value is not negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not negative.
+    ///
+    /// @see #mapIfNegative(float, FloatFunction)
+    /// @see #mapNonNullIfNegative(float, FloatFunction)
+    /// @see #mapIfNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
+            float value,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value < 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is negative.
+    ///
+    /// If the value is not negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not negative.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNegative(float, FloatFunction)
+    /// @see #mapNonNullIfNegative(float, FloatFunction)
+    /// @see #mapIfNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
+            float value,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value < 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT POSITIVE ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not positive.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is positive.
+    /// @return The mapped value, or `null` if the value is positive.
     ///
     /// @see #mapNonNullIfNotPositive(float, FloatFunction)
     /// @see #mapIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositive(float value, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not positive.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is positive.
+    /// @return The mapped value, or `null` if the value is positive.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotPositive(float, FloatFunction)
     /// @see #mapIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotPositive(float value, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(float value, FloatFunction<RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is positive, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is positive.
+    /// @param orElse The value to return if the value is positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is positive.
+    /// @return The mapped value, or `orElse` if the value is positive.
     ///
     /// @see #mapIfNotPositive(float, FloatFunction)
     /// @see #mapNonNullIfNotPositive(float, FloatFunction)
     /// @see #mapNonNullIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositiveOrElse(float value, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is positive, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is positive.
+    /// @param orElse The value to return if the value is positive.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is positive.
+    /// @return The mapped value, or `orElse` if the value is positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotPositive(float, FloatFunction)
     /// @see #mapNonNullIfNotPositive(float, FloatFunction)
     /// @see #mapIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotPositiveOrElse(float value, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is positive.
+    /// @param orElse The supplier of the value to return if the value is positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is positive.
+    /// @return The mapped value, or the value of `orElse` if the value is positive.
     ///
     /// @see #mapIfNotPositive(float, FloatFunction)
     /// @see #mapNonNullIfNotPositive(float, FloatFunction)
     /// @see #mapIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotPositiveOrElseGet(float value, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not positive.
-    /// If the `value` is positive, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is positive, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is positive.
+    /// @param orElse The supplier of the value to return if the value is positive.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is positive.
+    /// @return The mapped value, or the value of `orElse` if the value is positive.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotPositive(float, FloatFunction)
     /// @see #mapNonNullIfNotPositive(float, FloatFunction)
     /// @see #mapIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotPositiveOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotPositiveOrElseGet(float value, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
+    ///
+    /// If the value is positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is positive.
+    ///
+    /// @see #mapIfNotPositive(float, FloatFunction)
+    /// @see #mapNonNullIfNotPositive(float, FloatFunction)
+    /// @see #mapIfNotPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
+            float value,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value <= 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not positive.
+    ///
+    /// If the value is positive, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is positive.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is positive.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotPositive(float, FloatFunction)
+    /// @see #mapNonNullIfNotPositive(float, FloatFunction)
+    /// @see #mapIfNotPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotPositiveOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotPositiveOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
+            float value,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value <= 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT NEGATIVE ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not negative.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is negative.
+    /// @return The mapped value, or `null` if the value is negative.
     ///
     /// @see #mapNonNullIfNotNegative(float, FloatFunction)
     /// @see #mapIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegative(float value, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not negative.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is negative.
+    /// @return The mapped value, or `null` if the value is negative.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotNegative(float, FloatFunction)
     /// @see #mapIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotNegative(float value, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(float value, FloatFunction<RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is negative, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is negative.
+    /// @param orElse The value to return if the value is negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is negative.
+    /// @return The mapped value, or `orElse` if the value is negative.
     ///
     /// @see #mapIfNotNegative(float, FloatFunction)
     /// @see #mapNonNullIfNotNegative(float, FloatFunction)
     /// @see #mapNonNullIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegativeOrElse(float value, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is negative, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is negative.
+    /// @param orElse The value to return if the value is negative.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is negative.
+    /// @return The mapped value, or `orElse` if the value is negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotNegative(float, FloatFunction)
     /// @see #mapNonNullIfNotNegative(float, FloatFunction)
     /// @see #mapIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotNegativeOrElse(float value, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is negative.
+    /// @param orElse The supplier of the value to return if the value is negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is negative.
+    /// @return The mapped value, or the value of `orElse` if the value is negative.
     ///
     /// @see #mapIfNotNegative(float, FloatFunction)
     /// @see #mapNonNullIfNotNegative(float, FloatFunction)
     /// @see #mapIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotNegativeOrElseGet(float value, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not negative.
-    /// If the `value` is negative, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is negative, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is negative.
+    /// @param orElse The supplier of the value to return if the value is negative.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is negative.
+    /// @return The mapped value, or the value of `orElse` if the value is negative.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotNegative(float, FloatFunction)
     /// @see #mapNonNullIfNotNegative(float, FloatFunction)
     /// @see #mapIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotNegativeOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotNegativeOrElseGet(float value, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
+    ///
+    /// If the value is negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is negative.
+    ///
+    /// @see #mapIfNotNegative(float, FloatFunction)
+    /// @see #mapNonNullIfNotNegative(float, FloatFunction)
+    /// @see #mapIfNotNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
+            float value,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not negative.
+    ///
+    /// If the value is negative, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is negative.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is negative.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotNegative(float, FloatFunction)
+    /// @see #mapNonNullIfNotNegative(float, FloatFunction)
+    /// @see #mapIfNotNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotNegativeOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotNegativeOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
+            float value,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== ZERO ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is zero.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not zero.
+    /// @return The mapped value, or `null` if the value is not zero.
     ///
     /// @see #mapNonNullIfZero(float, FloatFunction)
     /// @see #mapIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZero(float value, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is zero.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is not zero.
+    /// @return The mapped value, or `null` if the value is not zero.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfZero(float, FloatFunction)
     /// @see #mapIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfZero(float value, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(float value, FloatFunction<RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is not zero, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not zero.
+    /// @param orElse The value to return if the value is not zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not zero.
+    /// @return The mapped value, or `orElse` if the value is not zero.
     ///
     /// @see #mapIfZero(float, FloatFunction)
     /// @see #mapNonNullIfZero(float, FloatFunction)
     /// @see #mapNonNullIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZeroOrElse(float value, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is not zero, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is not zero.
+    /// @param orElse The value to return if the value is not zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is not zero.
+    /// @return The mapped value, or `orElse` if the value is not zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfZero(float, FloatFunction)
     /// @see #mapNonNullIfZero(float, FloatFunction)
     /// @see #mapIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfZeroOrElse(float value, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is not zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not zero.
+    /// @param orElse The supplier of the value to return if the value is not zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not zero.
+    /// @return The mapped value, or the value of `orElse` if the value is not zero.
     ///
     /// @see #mapIfZero(float, FloatFunction)
     /// @see #mapNonNullIfZero(float, FloatFunction)
     /// @see #mapIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfZeroOrElseGet(float value, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is zero.
-    /// If the `value` is not zero, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is not zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is not zero.
+    /// @param orElse The supplier of the value to return if the value is not zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is not zero.
+    /// @return The mapped value, or the value of `orElse` if the value is not zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfZero(float, FloatFunction)
     /// @see #mapNonNullIfZero(float, FloatFunction)
     /// @see #mapIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfZeroOrElseGet(float value, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
+    ///
+    /// If the value is not zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not zero.
+    ///
+    /// @see #mapIfZero(float, FloatFunction)
+    /// @see #mapNonNullIfZero(float, FloatFunction)
+    /// @see #mapIfZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
+            float value,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value == 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is zero.
+    ///
+    /// If the value is not zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is not zero.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfZero(float, FloatFunction)
+    /// @see #mapNonNullIfZero(float, FloatFunction)
+    /// @see #mapIfZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
+            float value,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value == 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== NOT ZERO ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not zero.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is zero.
+    /// @return The mapped value, or `null` if the value is zero.
     ///
     /// @see #mapNonNullIfNotZero(float, FloatFunction)
     /// @see #mapIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZero(float value, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(float value, FloatFunction<@Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not zero.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is zero.
+    /// @return The mapped value, or `null` if the value is zero.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfNotZero(float, FloatFunction)
     /// @see #mapIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfNotZero(float value, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(float value, FloatFunction<RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is zero, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is zero.
+    /// @param orElse The value to return if the value is zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is zero.
+    /// @return The mapped value, or `orElse` if the value is zero.
     ///
     /// @see #mapIfNotZero(float, FloatFunction)
     /// @see #mapNonNullIfNotZero(float, FloatFunction)
     /// @see #mapNonNullIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZeroOrElse(float value, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is zero, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is zero.
+    /// @param orElse The value to return if the value is zero.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is zero.
+    /// @return The mapped value, or `orElse` if the value is zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfNotZero(float, FloatFunction)
     /// @see #mapNonNullIfNotZero(float, FloatFunction)
     /// @see #mapIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotZeroOrElse(float value, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is zero.
+    /// @param orElse The supplier of the value to return if the value is zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is zero.
+    /// @return The mapped value, or the value of `orElse` if the value is zero.
     ///
     /// @see #mapIfNotZero(float, FloatFunction)
     /// @see #mapNonNullIfNotZero(float, FloatFunction)
     /// @see #mapIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfNotZeroOrElseGet(float value, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is not zero.
-    /// If the `value` is zero, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is zero, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is zero.
+    /// @param orElse The supplier of the value to return if the value is zero.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is zero.
+    /// @return The mapped value, or the value of `orElse` if the value is zero.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfNotZero(float, FloatFunction)
     /// @see #mapNonNullIfNotZero(float, FloatFunction)
     /// @see #mapIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapNonNullIfNotZeroOrElse(float, FloatFunction, Object)
     /// @see #mapIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfNotZeroOrElseGet(float value, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
-    
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
+    ///
+    /// If the value is zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is zero.
+    ///
+    /// @see #mapIfNotZero(float, FloatFunction)
+    /// @see #mapNonNullIfNotZero(float, FloatFunction)
+    /// @see #mapIfNotZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
+            float value,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != 0) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is not zero.
+    ///
+    /// If the value is zero, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is zero.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is zero.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotZero(float, FloatFunction)
+    /// @see #mapNonNullIfNotZero(float, FloatFunction)
+    /// @see #mapIfNotZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotZeroOrElse(float, FloatFunction, Object)
+    /// @see #mapIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotZeroOrElseGet(float, FloatFunction, Supplier)
+    /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
+            float value,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != 0) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
+    }
+
     // ========== IN RANGE ==========
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is within the given range.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function may return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is outside the given range.
+    /// @return The mapped value, or `null` if the value is outside the given range.
     ///
     /// @see #mapNonNullIfInRange(float, float, float, FloatFunction)
     /// @see #mapIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRange(float value, float min, float max, FloatFunction<@Nullable R> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is within the given range.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function must not return `null`.
-    ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
     ///
-    /// @return The mapped value, or `null` if the `value` is outside the given range.
+    /// @return The mapped value, or `null` if the value is outside the given range.
     ///
     /// @throws NullPointerException If the mapper function returns `null`.
+    ///
     /// @see #mapIfInRange(float, float, float, FloatFunction)
     /// @see #mapIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapNonNullIfInRange(float value, float min, float max, FloatFunction<R> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(float value, float min, float max, FloatFunction<RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function and the `orElse` value may be `null`.
+    /// If the value is outside the given range, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is outside the given range.
+    /// @param orElse The value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is outside the given range.
+    /// @return The mapped value, or `orElse` if the value is outside the given range.
     ///
     /// @see #mapIfInRange(float, float, float, FloatFunction)
     /// @see #mapNonNullIfInRange(float, float, float, FloatFunction)
     /// @see #mapNonNullIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRangeOrElse(float value, float min, float max, FloatFunction<@Nullable R> mapper, @Nullable R orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// Both the mapper function and the `orElse` value must not return `null`.
+    /// If the value is outside the given range, `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The value to return if the `value` is outside the given range.
+    /// @param orElse The value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or `orElse` if the `value` is outside the given range.
+    /// @return The mapped value, or `orElse` if the value is outside the given range.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` value is `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
     /// @see #mapIfInRange(float, float, float, FloatFunction)
     /// @see #mapNonNullIfInRange(float, float, float, FloatFunction)
     /// @see #mapIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfInRangeOrElse(float value, float min, float max, FloatFunction<R> mapper, R orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(float value, float min, float max, FloatFunction<RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// The mapper function and the `orElse` supplier may be `null`.
+    /// If the value is outside the given range, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is outside the given range.
+    /// @param orElse The supplier of the value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is outside the given range.
+    /// @return The mapped value, or the value of `orElse` if the value is outside the given range.
     ///
     /// @see #mapIfInRange(float, float, float, FloatFunction)
     /// @see #mapNonNullIfInRange(float, float, float, FloatFunction)
     /// @see #mapIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapNonNullIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <R> @Nullable R mapIfInRangeOrElseGet(float value, float min, float max, FloatFunction<@Nullable R> mapper, Supplier<@Nullable R> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
-    
+
     ///
-    /// Maps the given float value to a new value using the given mapper function if the value is within the given range.
-    /// If the `value` is outside the given range, the `orElse` supplier's value is returned.
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
     ///
-    /// Both the mapper function and the `orElse` supplier must not return `null`.
+    /// If the value is outside the given range, the value of `orElse` will be returned instead.
     ///
-    /// @param value  The float value to map.
+    /// @param value  The `float` value to map.
     /// @param min    The lower bound of the range, inclusive.
     /// @param max    The upper bound of the range, inclusive.
     /// @param mapper The mapper function.
-    /// @param orElse The supplier of the value to return if the `value` is outside the given range.
+    /// @param orElse The supplier of the value to return if the value is outside the given range.
     ///
-    /// @return The mapped value, or the value returned by the `orElse` supplier if the `value` is outside the given range.
+    /// @return The mapped value, or the value of `orElse` if the value is outside the given range.
     ///
-    /// @throws NullPointerException If the mapper function or the `orElse` supplier returns `null`.
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
     /// @see #mapIfInRange(float, float, float, FloatFunction)
     /// @see #mapNonNullIfInRange(float, float, float, FloatFunction)
     /// @see #mapIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapNonNullIfInRangeOrElse(float, float, float, FloatFunction, Object)
     /// @see #mapIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <R> R mapNonNullIfInRangeOrElseGet(float value, float min, float max, FloatFunction<R> mapper, Supplier<R> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(float value, float min, float max, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
+    ///
+    /// If the value is outside the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is outside the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is outside the given range.
+    ///
+    /// @see #mapIfInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfInRange(float, float, float, FloatFunction)
+    /// @see #mapIfInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfInRangeOrThrow(
+            float value,
+            float min,
+            float max,
+            FloatFunction<@Nullable RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            return mapper.apply(value);
+        }
+
+        throw exception.get();
+    }
+
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is within the given range.
+    ///
+    /// If the value is outside the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is outside the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is outside the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfInRange(float, float, float, FloatFunction)
+    /// @see #mapIfInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfInRangeOrThrow(
+            float value,
+            float min,
+            float max,
+            FloatFunction<RESULT> mapper,
+            Supplier<EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+
+        throw exception.get();
     }
 }
