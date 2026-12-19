@@ -10,7 +10,7 @@ import java.util.function.Function;
 /// A value that is either the result of an operation that succeeded or the error of one that failed.
 ///
 /// Meant to be used for a failure the caller expects and decides on.
-/// An exhaustive `switch` over [Result.Ok] and [Result.Err] needs no `default`.
+/// An exhaustive `switch` over [Result.Ok] and [Result.Error] needs no `default`.
 ///
 /// @param <VALUE> The type of the value of a success.
 /// @param <ERROR> The type of the error of a failure.
@@ -19,7 +19,7 @@ import java.util.function.Function;
 public sealed interface Result<VALUE extends @Nullable Object, ERROR>
         permits
             Result.Ok,
-            Result.Err
+            Result.Error
 {
 // @formatter:on
     
@@ -41,8 +41,8 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     ///
     /// @return The failure.
     ///
-    static <VALUE extends @Nullable Object, ERROR> Result<VALUE, ERROR> err(ERROR error) {
-        return new Result.Err<>(error);
+    static <VALUE extends @Nullable Object, ERROR> Result<VALUE, ERROR> error(ERROR error) {
+        return new Result.Error<>(error);
     }
     
     ///
@@ -55,7 +55,7 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     default <NEXT extends @Nullable Object> Result<NEXT, ERROR> map(Function<? super VALUE, ? extends NEXT> mapper) {
         return switch (this) {
             case Result.Ok(VALUE value) -> Result.ok(mapper.apply(value));
-            case Result.Err(ERROR error) -> Result.err(error);
+            case Result.Error(ERROR error) -> Result.error(error);
         };
     }
     
@@ -66,10 +66,10 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     ///
     /// @return The failure holding the mapped error, or the success with the same value.
     ///
-    default <NEXT> Result<VALUE, NEXT> mapErr(Function<? super ERROR, ? extends NEXT> mapper) {
+    default <NEXT> Result<VALUE, NEXT> mapError(Function<? super ERROR, ? extends NEXT> mapper) {
         return switch (this) {
             case Result.Ok(VALUE value) -> Result.ok(value);
-            case Result.Err(ERROR error) -> Result.err(mapper.apply(error));
+            case Result.Error(ERROR error) -> Result.error(mapper.apply(error));
         };
     }
     
@@ -83,7 +83,7 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     default <NEXT extends @Nullable Object> Result<NEXT, ERROR> flatMap(Function<? super VALUE, ? extends Result<NEXT, ERROR>> mapper) {
         return switch (this) {
             case Result.Ok(VALUE value) -> mapper.apply(value);
-            case Result.Err(ERROR error) -> Result.err(error);
+            case Result.Error(ERROR error) -> Result.error(error);
         };
     }
     
@@ -91,14 +91,14 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     /// Maps either the value or the error into one type.
     ///
     /// @param okMapper The function to apply to the value of a success.
-    /// @param errMapper The function to apply to the error of a failure.
+    /// @param errorMapper The function to apply to the error of a failure.
     ///
     /// @return The mapped value or the mapped error.
     ///
-    default <RESULT extends @Nullable Object> RESULT fold(Function<? super VALUE, ? extends RESULT> okMapper, Function<? super ERROR, ? extends RESULT> errMapper) {
+    default <RESULT extends @Nullable Object> RESULT fold(Function<? super VALUE, ? extends RESULT> okMapper, Function<? super ERROR, ? extends RESULT> errorMapper) {
         return switch (this) {
             case Result.Ok(VALUE value) -> okMapper.apply(value);
-            case Result.Err(ERROR error) -> errMapper.apply(error);
+            case Result.Error(ERROR error) -> errorMapper.apply(error);
         };
     }
     
@@ -112,7 +112,7 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     default VALUE orElse(VALUE fallback) {
         return switch (this) {
             case Result.Ok(VALUE value) -> value;
-            case Result.Err(_) -> fallback;
+            case Result.Error(_) -> fallback;
         };
     }
     
@@ -126,7 +126,7 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     default VALUE orElseGet(Function<? super ERROR, ? extends VALUE> fallback) {
         return switch (this) {
             case Result.Ok(VALUE value) -> value;
-            case Result.Err(ERROR error) -> fallback.apply(error);
+            case Result.Error(ERROR error) -> fallback.apply(error);
         };
     }
     
@@ -142,7 +142,7 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     default <EXCEPTION extends Throwable> VALUE orElseThrow(Function<? super ERROR, ? extends EXCEPTION> exception) throws EXCEPTION {
         return switch (this) {
             case Result.Ok(VALUE value) -> value;
-            case Result.Err(ERROR error) -> throw exception.apply(error);
+            case Result.Error(ERROR error) -> throw exception.apply(error);
         };
     }
     
@@ -166,5 +166,5 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     /// @param <ERROR> The type of the error.
     ///
     @Accessors(fluent = true)
-    record Err<VALUE extends @Nullable Object, ERROR>(ERROR error) implements Result<VALUE, ERROR> { }
+    record Error<VALUE extends @Nullable Object, ERROR>(ERROR error) implements Result<VALUE, ERROR> { }
 }
