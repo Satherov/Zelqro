@@ -43,8 +43,10 @@ public class ReflectionUtils {
     /// @return The primitive type of the given class, or the given class if it doesn't have one.
     ///
     @Contract(pure = true)
-    public static Class<?> getPrimitiveType(Class<?> clazz) {
-        return ReflectionUtils.PRIMITIVE_BY_WRAPPER.getOrDefault(clazz, clazz);
+    @SuppressWarnings("unchecked")
+    public static <TYPE> Class<TYPE> getPrimitiveType(Class<TYPE> clazz) {
+        // The cast is safe, since a primitive class and its wrapper class share one type argument.
+        return (Class<TYPE>) ReflectionUtils.PRIMITIVE_BY_WRAPPER.getOrDefault(clazz, clazz);
     }
     
     ///
@@ -55,8 +57,10 @@ public class ReflectionUtils {
     /// @return The wrapper type of the given class, or the given class if it doesn't have one.
     ///
     @Contract(pure = true)
-    public static Class<?> getWrapperType(Class<?> clazz) {
-        return ReflectionUtils.WRAPPER_BY_PRIMITIVE.getOrDefault(clazz, clazz);
+    @SuppressWarnings("unchecked")
+    public static <TYPE> Class<TYPE> getWrapperType(Class<TYPE> clazz) {
+        // The cast is safe, since a primitive class and its wrapper class share one type argument.
+        return (Class<TYPE>) ReflectionUtils.WRAPPER_BY_PRIMITIVE.getOrDefault(clazz, clazz);
     }
     
     ///
