@@ -1314,4 +1314,1157 @@ public class ObjectMapping {
         
         throw exception.get();
     }
+    
+    // ========== PRIMITIVE PREDICATE ==========
+    
+    ///
+    /// Maps the given value to a `boolean` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToBooleanIfOrElseGet(Object, Predicate, ToBooleanFunction, BooleanSupplier)
+    /// @see #mapToBooleanIfOrThrow(Object, Predicate, ToBooleanFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> boolean mapToBooleanIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToBooleanFunction<? super INPUT> mapper, boolean orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsBoolean(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `boolean` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToBooleanIfOrElse(Object, Predicate, ToBooleanFunction, boolean)
+    /// @see #mapToBooleanIfOrThrow(Object, Predicate, ToBooleanFunction, Supplier)
+    ///
+    public static <INPUT> boolean mapToBooleanIfOrElseGet(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToBooleanFunction<? super INPUT> mapper,
+            BooleanSupplier orElse
+    ) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsBoolean(value) : orElse.getAsBoolean();
+    }
+    
+    ///
+    /// Maps the given value to a `boolean` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToBooleanIfOrElse(Object, Predicate, ToBooleanFunction, boolean)
+    /// @see #mapToBooleanIfOrElseGet(Object, Predicate, ToBooleanFunction, BooleanSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> boolean mapToBooleanIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToBooleanFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsBoolean(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `byte` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToByteIfOrElseGet(Object, Predicate, ToByteFunction, ByteSupplier)
+    /// @see #mapToByteIfOrThrow(Object, Predicate, ToByteFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> byte mapToByteIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToByteFunction<? super INPUT> mapper, byte orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsByte(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `byte` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToByteIfOrElse(Object, Predicate, ToByteFunction, byte)
+    /// @see #mapToByteIfOrThrow(Object, Predicate, ToByteFunction, Supplier)
+    ///
+    public static <INPUT> byte mapToByteIfOrElseGet(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToByteFunction<? super INPUT> mapper, ByteSupplier orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsByte(value) : orElse.getAsByte();
+    }
+    
+    ///
+    /// Maps the given value to a `byte` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToByteIfOrElse(Object, Predicate, ToByteFunction, byte)
+    /// @see #mapToByteIfOrElseGet(Object, Predicate, ToByteFunction, ByteSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> byte mapToByteIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToByteFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsByte(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `short` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToShortIfOrElseGet(Object, Predicate, ToShortFunction, ShortSupplier)
+    /// @see #mapToShortIfOrThrow(Object, Predicate, ToShortFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> short mapToShortIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToShortFunction<? super INPUT> mapper, short orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsShort(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `short` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToShortIfOrElse(Object, Predicate, ToShortFunction, short)
+    /// @see #mapToShortIfOrThrow(Object, Predicate, ToShortFunction, Supplier)
+    ///
+    public static <INPUT> short mapToShortIfOrElseGet(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToShortFunction<? super INPUT> mapper, ShortSupplier orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsShort(value) : orElse.getAsShort();
+    }
+    
+    ///
+    /// Maps the given value to a `short` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToShortIfOrElse(Object, Predicate, ToShortFunction, short)
+    /// @see #mapToShortIfOrElseGet(Object, Predicate, ToShortFunction, ShortSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> short mapToShortIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToShortFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsShort(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `char` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToCharIfOrElseGet(Object, Predicate, ToCharFunction, CharSupplier)
+    /// @see #mapToCharIfOrThrow(Object, Predicate, ToCharFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> char mapToCharIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToCharFunction<? super INPUT> mapper, char orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsChar(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `char` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToCharIfOrElse(Object, Predicate, ToCharFunction, char)
+    /// @see #mapToCharIfOrThrow(Object, Predicate, ToCharFunction, Supplier)
+    ///
+    public static <INPUT> char mapToCharIfOrElseGet(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToCharFunction<? super INPUT> mapper, CharSupplier orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsChar(value) : orElse.getAsChar();
+    }
+    
+    ///
+    /// Maps the given value to a `char` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToCharIfOrElse(Object, Predicate, ToCharFunction, char)
+    /// @see #mapToCharIfOrElseGet(Object, Predicate, ToCharFunction, CharSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> char mapToCharIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToCharFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsChar(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to an `int` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToIntIfOrElseGet(Object, Predicate, ToIntFunction, IntSupplier)
+    /// @see #mapToIntIfOrThrow(Object, Predicate, ToIntFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> int mapToIntIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToIntFunction<? super INPUT> mapper, int orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsInt(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to an `int` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToIntIfOrElse(Object, Predicate, ToIntFunction, int)
+    /// @see #mapToIntIfOrThrow(Object, Predicate, ToIntFunction, Supplier)
+    ///
+    public static <INPUT> int mapToIntIfOrElseGet(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToIntFunction<? super INPUT> mapper, IntSupplier orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsInt(value) : orElse.getAsInt();
+    }
+    
+    ///
+    /// Maps the given value to an `int` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToIntIfOrElse(Object, Predicate, ToIntFunction, int)
+    /// @see #mapToIntIfOrElseGet(Object, Predicate, ToIntFunction, IntSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> int mapToIntIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToIntFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsInt(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `long` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToLongIfOrElseGet(Object, Predicate, ToLongFunction, LongSupplier)
+    /// @see #mapToLongIfOrThrow(Object, Predicate, ToLongFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> long mapToLongIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToLongFunction<? super INPUT> mapper, long orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsLong(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `long` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToLongIfOrElse(Object, Predicate, ToLongFunction, long)
+    /// @see #mapToLongIfOrThrow(Object, Predicate, ToLongFunction, Supplier)
+    ///
+    public static <INPUT> long mapToLongIfOrElseGet(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToLongFunction<? super INPUT> mapper, LongSupplier orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsLong(value) : orElse.getAsLong();
+    }
+    
+    ///
+    /// Maps the given value to a `long` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToLongIfOrElse(Object, Predicate, ToLongFunction, long)
+    /// @see #mapToLongIfOrElseGet(Object, Predicate, ToLongFunction, LongSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> long mapToLongIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToLongFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsLong(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `float` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToFloatIfOrElseGet(Object, Predicate, ToFloatFunction, FloatSupplier)
+    /// @see #mapToFloatIfOrThrow(Object, Predicate, ToFloatFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> float mapToFloatIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToFloatFunction<? super INPUT> mapper, float orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsFloat(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `float` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToFloatIfOrElse(Object, Predicate, ToFloatFunction, float)
+    /// @see #mapToFloatIfOrThrow(Object, Predicate, ToFloatFunction, Supplier)
+    ///
+    public static <INPUT> float mapToFloatIfOrElseGet(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToFloatFunction<? super INPUT> mapper, FloatSupplier orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsFloat(value) : orElse.getAsFloat();
+    }
+    
+    ///
+    /// Maps the given value to a `float` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToFloatIfOrElse(Object, Predicate, ToFloatFunction, float)
+    /// @see #mapToFloatIfOrElseGet(Object, Predicate, ToFloatFunction, FloatSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> float mapToFloatIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToFloatFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsFloat(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `double` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToDoubleIfOrElseGet(Object, Predicate, ToDoubleFunction, DoubleSupplier)
+    /// @see #mapToDoubleIfOrThrow(Object, Predicate, ToDoubleFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> double mapToDoubleIfOrElse(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToDoubleFunction<? super INPUT> mapper, double orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsDouble(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `double` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the value of `orElse` will be returned instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param orElse    The supplier of the value to return if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToDoubleIfOrElse(Object, Predicate, ToDoubleFunction, double)
+    /// @see #mapToDoubleIfOrThrow(Object, Predicate, ToDoubleFunction, Supplier)
+    ///
+    public static <INPUT> double mapToDoubleIfOrElseGet(@Nullable INPUT value, Predicate<? super INPUT> predicate, ToDoubleFunction<? super INPUT> mapper, DoubleSupplier orElse) {
+        return (value != null && predicate.test(value)) ? mapper.applyAsDouble(value) : orElse.getAsDouble();
+    }
+    
+    ///
+    /// Maps the given value to a `double` using the given mapper function if the value is not `null` and the predicate returns `true`.
+    ///
+    /// If the value is `null` or the predicate returns `false`, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param predicate The predicate to check against.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is `null` or the predicate returns `false`.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is `null` or the predicate returns `false`.
+    ///
+    /// @see #mapToDoubleIfOrElse(Object, Predicate, ToDoubleFunction, double)
+    /// @see #mapToDoubleIfOrElseGet(Object, Predicate, ToDoubleFunction, DoubleSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> double mapToDoubleIfOrThrow(
+            @Nullable INPUT value,
+            Predicate<? super INPUT> predicate,
+            ToDoubleFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value != null && predicate.test(value)) {
+            return mapper.applyAsDouble(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    // ========== PRIMITIVE INSTANCE OF ==========
+    
+    ///
+    /// Maps the given value to a `boolean` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToBooleanIfInstanceOfOrElseGet(Object, Class, ToBooleanFunction, BooleanSupplier)
+    /// @see #mapToBooleanIfInstanceOfOrThrow(Object, Class, ToBooleanFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> boolean mapToBooleanIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToBooleanFunction<? super INPUT> mapper, boolean orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsBoolean(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `boolean` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToBooleanIfInstanceOfOrElse(Object, Class, ToBooleanFunction, boolean)
+    /// @see #mapToBooleanIfInstanceOfOrThrow(Object, Class, ToBooleanFunction, Supplier)
+    ///
+    public static <INPUT> boolean mapToBooleanIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToBooleanFunction<? super INPUT> mapper, BooleanSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsBoolean(wrapper.cast(value)) : orElse.getAsBoolean();
+    }
+    
+    ///
+    /// Maps the given value to a `boolean` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToBooleanIfInstanceOfOrElse(Object, Class, ToBooleanFunction, boolean)
+    /// @see #mapToBooleanIfInstanceOfOrElseGet(Object, Class, ToBooleanFunction, BooleanSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> boolean mapToBooleanIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToBooleanFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsBoolean(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `byte` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToByteIfInstanceOfOrElseGet(Object, Class, ToByteFunction, ByteSupplier)
+    /// @see #mapToByteIfInstanceOfOrThrow(Object, Class, ToByteFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> byte mapToByteIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToByteFunction<? super INPUT> mapper, byte orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsByte(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `byte` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToByteIfInstanceOfOrElse(Object, Class, ToByteFunction, byte)
+    /// @see #mapToByteIfInstanceOfOrThrow(Object, Class, ToByteFunction, Supplier)
+    ///
+    public static <INPUT> byte mapToByteIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToByteFunction<? super INPUT> mapper, ByteSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsByte(wrapper.cast(value)) : orElse.getAsByte();
+    }
+    
+    ///
+    /// Maps the given value to a `byte` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToByteIfInstanceOfOrElse(Object, Class, ToByteFunction, byte)
+    /// @see #mapToByteIfInstanceOfOrElseGet(Object, Class, ToByteFunction, ByteSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> byte mapToByteIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToByteFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsByte(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `short` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToShortIfInstanceOfOrElseGet(Object, Class, ToShortFunction, ShortSupplier)
+    /// @see #mapToShortIfInstanceOfOrThrow(Object, Class, ToShortFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> short mapToShortIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToShortFunction<? super INPUT> mapper, short orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsShort(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `short` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToShortIfInstanceOfOrElse(Object, Class, ToShortFunction, short)
+    /// @see #mapToShortIfInstanceOfOrThrow(Object, Class, ToShortFunction, Supplier)
+    ///
+    public static <INPUT> short mapToShortIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToShortFunction<? super INPUT> mapper, ShortSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsShort(wrapper.cast(value)) : orElse.getAsShort();
+    }
+    
+    ///
+    /// Maps the given value to a `short` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToShortIfInstanceOfOrElse(Object, Class, ToShortFunction, short)
+    /// @see #mapToShortIfInstanceOfOrElseGet(Object, Class, ToShortFunction, ShortSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> short mapToShortIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToShortFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsShort(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `char` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToCharIfInstanceOfOrElseGet(Object, Class, ToCharFunction, CharSupplier)
+    /// @see #mapToCharIfInstanceOfOrThrow(Object, Class, ToCharFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> char mapToCharIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToCharFunction<? super INPUT> mapper, char orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsChar(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `char` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToCharIfInstanceOfOrElse(Object, Class, ToCharFunction, char)
+    /// @see #mapToCharIfInstanceOfOrThrow(Object, Class, ToCharFunction, Supplier)
+    ///
+    public static <INPUT> char mapToCharIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToCharFunction<? super INPUT> mapper, CharSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsChar(wrapper.cast(value)) : orElse.getAsChar();
+    }
+    
+    ///
+    /// Maps the given value to a `char` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToCharIfInstanceOfOrElse(Object, Class, ToCharFunction, char)
+    /// @see #mapToCharIfInstanceOfOrElseGet(Object, Class, ToCharFunction, CharSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> char mapToCharIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToCharFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsChar(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to an `int` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToIntIfInstanceOfOrElseGet(Object, Class, ToIntFunction, IntSupplier)
+    /// @see #mapToIntIfInstanceOfOrThrow(Object, Class, ToIntFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> int mapToIntIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToIntFunction<? super INPUT> mapper, int orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsInt(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to an `int` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToIntIfInstanceOfOrElse(Object, Class, ToIntFunction, int)
+    /// @see #mapToIntIfInstanceOfOrThrow(Object, Class, ToIntFunction, Supplier)
+    ///
+    public static <INPUT> int mapToIntIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToIntFunction<? super INPUT> mapper, IntSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsInt(wrapper.cast(value)) : orElse.getAsInt();
+    }
+    
+    ///
+    /// Maps the given value to an `int` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToIntIfInstanceOfOrElse(Object, Class, ToIntFunction, int)
+    /// @see #mapToIntIfInstanceOfOrElseGet(Object, Class, ToIntFunction, IntSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> int mapToIntIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToIntFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsInt(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `long` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToLongIfInstanceOfOrElseGet(Object, Class, ToLongFunction, LongSupplier)
+    /// @see #mapToLongIfInstanceOfOrThrow(Object, Class, ToLongFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> long mapToLongIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToLongFunction<? super INPUT> mapper, long orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsLong(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `long` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToLongIfInstanceOfOrElse(Object, Class, ToLongFunction, long)
+    /// @see #mapToLongIfInstanceOfOrThrow(Object, Class, ToLongFunction, Supplier)
+    ///
+    public static <INPUT> long mapToLongIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToLongFunction<? super INPUT> mapper, LongSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsLong(wrapper.cast(value)) : orElse.getAsLong();
+    }
+    
+    ///
+    /// Maps the given value to a `long` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToLongIfInstanceOfOrElse(Object, Class, ToLongFunction, long)
+    /// @see #mapToLongIfInstanceOfOrElseGet(Object, Class, ToLongFunction, LongSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> long mapToLongIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToLongFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsLong(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `float` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToFloatIfInstanceOfOrElseGet(Object, Class, ToFloatFunction, FloatSupplier)
+    /// @see #mapToFloatIfInstanceOfOrThrow(Object, Class, ToFloatFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> float mapToFloatIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToFloatFunction<? super INPUT> mapper, float orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsFloat(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `float` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToFloatIfInstanceOfOrElse(Object, Class, ToFloatFunction, float)
+    /// @see #mapToFloatIfInstanceOfOrThrow(Object, Class, ToFloatFunction, Supplier)
+    ///
+    public static <INPUT> float mapToFloatIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToFloatFunction<? super INPUT> mapper, FloatSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsFloat(wrapper.cast(value)) : orElse.getAsFloat();
+    }
+    
+    ///
+    /// Maps the given value to a `float` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToFloatIfInstanceOfOrElse(Object, Class, ToFloatFunction, float)
+    /// @see #mapToFloatIfInstanceOfOrElseGet(Object, Class, ToFloatFunction, FloatSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> float mapToFloatIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToFloatFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsFloat(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given value to a `double` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToDoubleIfInstanceOfOrElseGet(Object, Class, ToDoubleFunction, DoubleSupplier)
+    /// @see #mapToDoubleIfInstanceOfOrThrow(Object, Class, ToDoubleFunction, Supplier)
+    ///
+    @Contract("null, _, _, _ -> param4")
+    public static <INPUT> double mapToDoubleIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, ToDoubleFunction<? super INPUT> mapper, double orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsDouble(wrapper.cast(value)) : orElse;
+    }
+    
+    ///
+    /// Maps the given value to a `double` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is not an instance of the given type.
+    ///
+    /// @see #mapToDoubleIfInstanceOfOrElse(Object, Class, ToDoubleFunction, double)
+    /// @see #mapToDoubleIfInstanceOfOrThrow(Object, Class, ToDoubleFunction, Supplier)
+    ///
+    public static <INPUT> double mapToDoubleIfInstanceOfOrElseGet(@Nullable Object value, Class<INPUT> type, ToDoubleFunction<? super INPUT> mapper, DoubleSupplier orElse) {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.applyAsDouble(wrapper.cast(value)) : orElse.getAsDouble();
+    }
+    
+    ///
+    /// Maps the given value to a `double` using the given mapper function if the value is an instance of the given type.
+    ///
+    /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The value to map.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is not an instance of the given type.
+    ///
+    /// @see #mapToDoubleIfInstanceOfOrElse(Object, Class, ToDoubleFunction, double)
+    /// @see #mapToDoubleIfInstanceOfOrElseGet(Object, Class, ToDoubleFunction, DoubleSupplier)
+    ///
+    @Contract("null, _, _, _ -> fail")
+    public static <INPUT, EXCEPTION extends Throwable> double mapToDoubleIfInstanceOfOrThrow(
+            @Nullable Object value,
+            Class<INPUT> type,
+            ToDoubleFunction<? super INPUT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.applyAsDouble(wrapper.cast(value));
+        }
+        
+        throw exception.get();
+    }
 }
