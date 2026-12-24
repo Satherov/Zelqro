@@ -74,6 +74,12 @@ public class SplittingUtilsTest {
     }
     
     @Test
+    public void onLengthKeepsEmojiWhole() {
+        String[] expected = { "ab" + SplittingUtilsTest.GRINNING_FACE, "cd" };
+        Assertions.assertArrayEquals(expected, SplittingUtils.onLength("ab" + SplittingUtilsTest.GRINNING_FACE + "cd", 3));
+    }
+    
+    @Test
     public void onLengthThrowsOnZero() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.onLength("ab", 0));
     }

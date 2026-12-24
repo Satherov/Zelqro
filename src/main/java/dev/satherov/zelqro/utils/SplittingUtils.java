@@ -246,12 +246,14 @@ public class SplittingUtils {
     ///
     /// The last chunk holds what is left over and may be shorter.
     ///
+    /// The length is counted in code points, so the two halves of a surrogate pair always stay in one chunk.
+    ///
     /// ```
     /// SplittingUtils.onLength("abcdefg", 3) -> ["abc", "def", "g"]
     /// ```
     ///
     /// @param value  The string to split.
-    /// @param length The length of every chunk but the last.
+    /// @param length The number of code points in every chunk but the last.
     ///
     /// @return The chunks of the string.
     ///
@@ -263,10 +265,11 @@ public class SplittingUtils {
             throw new IllegalArgumentException("Length '" + length + "' is below one");
         }
         
-        String[] chunks = new String[Math.ceilDiv(value.length(), length)];
+        int[] codePoints = value.codePoints().toArray();
+        String[] chunks = new String[Math.ceilDiv(codePoints.length, length)];
         for (int i = 0; i < chunks.length; i++) {
             int start = i * length;
-            chunks[i] = value.substring(start, start + Math.min(length, value.length() - start));
+            chunks[i] = new String(codePoints, start, Math.min(length, codePoints.length - start));
         }
         
         return chunks;
