@@ -41,6 +41,26 @@ public class StringUtilsTest {
     }
     
     @Test
+    public void sentenceFormsConvertBetweenCases() {
+        for (String name : new String[]{ "parseHttpResponse", "ParseHTTPResponse", "parse_http_response", "PARSE_HTTP_RESPONSE", "parse-http-response", "Parse-Http-Response", "Parse Http Response", "__parse--http _response " }) {
+            Assertions.assertEquals("parseHttpResponse", StringUtils.toCamelCase(name));
+            Assertions.assertEquals("ParseHttpResponse", StringUtils.toPascalCase(name));
+            Assertions.assertEquals("parse_http_response", StringUtils.toSnakeCase(name));
+            Assertions.assertEquals("parse-http-response", StringUtils.toKebabCase(name));
+            Assertions.assertEquals("Parse-Http-Response", StringUtils.toTrainCase(name));
+            Assertions.assertEquals("Parse Http Response", StringUtils.toTitleCase(name));
+            Assertions.assertEquals("Parse http response", StringUtils.toSentenceCase(name));
+        }
+    }
+    
+    @Test
+    public void sentenceFormsKeepDigitsAndPunctuation() {
+        Assertions.assertEquals("v2_beta", StringUtils.toSnakeCase("v2 beta"));
+        Assertions.assertEquals("Don't Panic", StringUtils.toTitleCase("don't panic"));
+        Assertions.assertEquals("minecraft:iron_ingot", StringUtils.toSnakeCase("minecraft:iron_ingot"));
+    }
+    
+    @Test
     public void wordFormsMatchDocExamples() {
         Assertions.assertEquals("thisIsASentence", StringUtils.toCamelCase("This", "is", "a", "sentence"));
         Assertions.assertEquals("ThisIsASentence", StringUtils.toPascalCase("This", "is", "a", "sentence"));
@@ -79,6 +99,7 @@ public class StringUtilsTest {
     public void wordIsNeverSplitFurther() {
         Assertions.assertEquals("Hello worldFoo", StringUtils.toPascalCase("hello world", "foo"));
         Assertions.assertEquals("hello world_foo", StringUtils.toSnakeCase("hello world", "foo"));
+        Assertions.assertEquals("helloworld_foo", StringUtils.toSnakeCase("helloWorld", "foo"));
     }
     
     @Test
@@ -106,7 +127,7 @@ public class StringUtilsTest {
     
     @Test
     public void sentenceCaseCapitalizesFirstWordAndLowercasesRest() {
-        Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("tHIS IS a Sentence"));
+        Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("THIS IS a Sentence"));
         Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("tHIS", "IS", "a", "Sentence"));
     }
     

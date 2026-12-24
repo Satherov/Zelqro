@@ -31,6 +31,15 @@ public class StringUtils {
     }
     
     ///
+    /// Splits the given sentence into its words on whitespace, underscores, hyphens and case boundaries.
+    ///
+    private static String[] words(String sentence) {
+        return Arrays.stream(SplittingUtils.on(sentence, character -> Character.isWhitespace(character) || character == '_' || character == '-'))
+                .flatMap(part -> Arrays.stream(SplittingUtils.atCaseBoundary(part)))
+                .toArray(String[]::new);
+    }
+    
+    ///
     /// Capitalizes every given word and then joins them with the given delimiter.
     ///
     private static String capitalizeAll(List<String> words, String delimiter) {
@@ -123,10 +132,12 @@ public class StringUtils {
     ///
     /// Converts the given sentence to one camel-case string.
     ///
-    /// Words are separated by any whitespace.
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
     ///
     /// ```
     /// StringUtils.toCamelCase("This is a sentence") -> "thisIsASentence"
+    /// StringUtils.toCamelCase("some_snake_case") -> "someSnakeCase"
     /// ```
     ///
     /// @param sentence The sentence to convert.
@@ -137,14 +148,14 @@ public class StringUtils {
     ///
     @Contract(pure = true)
     public static String toCamelCase(String sentence) {
-        return StringUtils.toCamelCase(SplittingUtils.onWhitespace(sentence));
+        return StringUtils.toCamelCase(StringUtils.words(sentence));
     }
     
     ///
     /// Converts the given words to one camel-case string.
     ///
     /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
-    /// Whitespace inside a word stays as it is.
+    /// A word is never split further.
     ///
     /// ```
     /// StringUtils.toCamelCase("This", "is", "a", "sentence") -> "thisIsASentence"
@@ -169,10 +180,12 @@ public class StringUtils {
     ///
     /// Converts the given sentence to one pascal-case string.
     ///
-    /// Words are separated by any whitespace.
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
     ///
     /// ```
     /// StringUtils.toPascalCase("This is a sentence") -> "ThisIsASentence"
+    /// StringUtils.toPascalCase("some_snake_case") -> "SomeSnakeCase"
     /// ```
     ///
     /// @param sentence The sentence to convert.
@@ -183,14 +196,14 @@ public class StringUtils {
     ///
     @Contract(pure = true)
     public static String toPascalCase(String sentence) {
-        return StringUtils.toPascalCase(SplittingUtils.onWhitespace(sentence));
+        return StringUtils.toPascalCase(StringUtils.words(sentence));
     }
     
     ///
     /// Converts the given words to one pascal-case string.
     ///
     /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
-    /// Whitespace inside a word stays as it is.
+    /// A word is never split further.
     ///
     /// ```
     /// StringUtils.toPascalCase("This", "is", "a", "sentence") -> "ThisIsASentence"
@@ -210,10 +223,12 @@ public class StringUtils {
     ///
     /// Converts the given sentence to one snake-case string.
     ///
-    /// Words are separated by any whitespace.
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
     ///
     /// ```
     /// StringUtils.toSnakeCase("This is a sentence") -> "this_is_a_sentence"
+    /// StringUtils.toSnakeCase("parseHTTPResponse") -> "parse_http_response"
     /// ```
     ///
     /// @param sentence The sentence to convert.
@@ -224,14 +239,14 @@ public class StringUtils {
     ///
     @Contract(pure = true)
     public static String toSnakeCase(String sentence) {
-        return StringUtils.toSnakeCase(SplittingUtils.onWhitespace(sentence));
+        return StringUtils.toSnakeCase(StringUtils.words(sentence));
     }
     
     ///
     /// Converts the given words to one snake-case string.
     ///
     /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
-    /// Whitespace inside a word stays as it is.
+    /// A word is never split further.
     ///
     /// ```
     /// StringUtils.toSnakeCase("This", "is", "a", "sentence") -> "this_is_a_sentence"
@@ -251,10 +266,12 @@ public class StringUtils {
     ///
     /// Converts the given sentence to one kebab-case string.
     ///
-    /// Words are separated by any whitespace.
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
     ///
     /// ```
     /// StringUtils.toKebabCase("This is a sentence") -> "this-is-a-sentence"
+    /// StringUtils.toKebabCase("parseHTTPResponse") -> "parse-http-response"
     /// ```
     ///
     /// @param sentence The sentence to convert.
@@ -265,14 +282,14 @@ public class StringUtils {
     ///
     @Contract(pure = true)
     public static String toKebabCase(String sentence) {
-        return StringUtils.toKebabCase(SplittingUtils.onWhitespace(sentence));
+        return StringUtils.toKebabCase(StringUtils.words(sentence));
     }
     
     ///
     /// Converts the given words to one kebab-case string.
     ///
     /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
-    /// Whitespace inside a word stays as it is.
+    /// A word is never split further.
     ///
     /// ```
     /// StringUtils.toKebabCase("This", "is", "a", "sentence") -> "this-is-a-sentence"
@@ -292,10 +309,12 @@ public class StringUtils {
     ///
     /// Converts the given sentence to one train-case string.
     ///
-    /// Words are separated by any whitespace.
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
     ///
     /// ```
     /// StringUtils.toTrainCase("This is a sentence") -> "This-Is-A-Sentence"
+    /// StringUtils.toTrainCase("parseHTTPResponse") -> "Parse-Http-Response"
     /// ```
     ///
     /// @param sentence The sentence to convert.
@@ -306,14 +325,14 @@ public class StringUtils {
     ///
     @Contract(pure = true)
     public static String toTrainCase(String sentence) {
-        return StringUtils.toTrainCase(SplittingUtils.onWhitespace(sentence));
+        return StringUtils.toTrainCase(StringUtils.words(sentence));
     }
     
     ///
     /// Converts the given words to one train-case string.
     ///
     /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
-    /// Whitespace inside a word stays as it is.
+    /// A word is never split further.
     ///
     /// ```
     /// StringUtils.toTrainCase("This", "is", "a", "sentence") -> "This-Is-A-Sentence"
@@ -333,10 +352,12 @@ public class StringUtils {
     ///
     /// Converts the given sentence to one title-case string.
     ///
-    /// Words are separated by any whitespace.
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
     ///
     /// ```
     /// StringUtils.toTitleCase("This is a sentence") -> "This Is A Sentence"
+    /// StringUtils.toTitleCase("iron_ingot") -> "Iron Ingot"
     /// ```
     ///
     /// @param sentence The sentence to convert.
@@ -347,14 +368,14 @@ public class StringUtils {
     ///
     @Contract(pure = true)
     public static String toTitleCase(String sentence) {
-        return StringUtils.toTitleCase(SplittingUtils.onWhitespace(sentence));
+        return StringUtils.toTitleCase(StringUtils.words(sentence));
     }
     
     ///
     /// Converts the given words to one title-case string.
     ///
     /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
-    /// Whitespace inside a word stays as it is.
+    /// A word is never split further.
     ///
     /// ```
     /// StringUtils.toTitleCase("This", "is", "a", "sentence") -> "This Is A Sentence"
@@ -374,10 +395,12 @@ public class StringUtils {
     ///
     /// Converts the given sentence to one sentence-case string.
     ///
-    /// Words are separated by any whitespace.
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
     ///
     /// ```
     /// StringUtils.toSentenceCase("This is a sentence") -> "This is a sentence"
+    /// StringUtils.toSentenceCase("iron_ingot") -> "Iron ingot"
     /// ```
     ///
     /// @param sentence The sentence to convert.
@@ -388,14 +411,14 @@ public class StringUtils {
     ///
     @Contract(pure = true)
     public static String toSentenceCase(String sentence) {
-        return StringUtils.toSentenceCase(SplittingUtils.onWhitespace(sentence));
+        return StringUtils.toSentenceCase(StringUtils.words(sentence));
     }
     
     ///
     /// Converts the given words to one sentence-case string.
     ///
     /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
-    /// Whitespace inside a word stays as it is.
+    /// A word is never split further.
     ///
     /// ```
     /// StringUtils.toSentenceCase("This", "is", "a", "sentence") -> "This is a sentence"
