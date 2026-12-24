@@ -1,12 +1,12 @@
 plugins {
-    java
+    `java-library`
     idea
     id("maven-publish")
     alias(libs.plugins.lombok)
 }
 
 group = "dev.satherov"
-version = "2.0.1"
+version = "3.0.0"
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -19,8 +19,8 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.jspecify)
-    implementation(libs.google.errorprone)
+    api(libs.jspecify)
+    api(libs.google.errorprone)
 
     compileOnly(libs.jetbrains.annotations)
 
