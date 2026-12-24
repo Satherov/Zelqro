@@ -7,10 +7,12 @@ import java.util.function.Function;
 ///
 /// Represents a function that accepts a `long` argument and produces a result.
 ///
+/// This is also a [java.util.function.LongFunction], so it can be passed wherever the JDK expects one.
+///
 /// @param <RESULT> The type of the result of the function.
 ///
 @FunctionalInterface
-public interface LongFunction<RESULT extends @Nullable Object> {
+public interface LongFunction<RESULT extends @Nullable Object> extends java.util.function.LongFunction<RESULT> {
     
     ///
     /// Applies this function to the given value.
@@ -19,6 +21,7 @@ public interface LongFunction<RESULT extends @Nullable Object> {
     ///
     /// @return The function result.
     ///
+    @Override
     RESULT apply(long value);
     
     ///
@@ -46,7 +49,7 @@ public interface LongFunction<RESULT extends @Nullable Object> {
     ///
     /// @return The function that applies `before` and then this function.
     ///
-    default <SOURCE extends @Nullable Object> Function<SOURCE, RESULT> compose(ToLongFunction<? super SOURCE> before) {
+    default <SOURCE extends @Nullable Object> Function<SOURCE, RESULT> compose(java.util.function.ToLongFunction<? super SOURCE> before) {
         return value -> this.apply(before.applyAsLong(value));
     }
 }

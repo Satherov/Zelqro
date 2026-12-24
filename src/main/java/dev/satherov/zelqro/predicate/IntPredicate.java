@@ -3,8 +3,10 @@ package dev.satherov.zelqro.predicate;
 ///
 /// Represents a predicate of one `int` argument.
 ///
+/// This is also a [java.util.function.IntPredicate], so it can be passed wherever the JDK expects one.
+///
 @FunctionalInterface
-public interface IntPredicate {
+public interface IntPredicate extends java.util.function.IntPredicate {
     
     ///
     /// Evaluates this predicate on the given value.
@@ -13,6 +15,7 @@ public interface IntPredicate {
     ///
     /// @return `true` if the value matches this predicate, `false` otherwise.
     ///
+    @Override
     boolean test(int value);
     
     ///
@@ -22,7 +25,8 @@ public interface IntPredicate {
     ///
     /// @return A composed predicate that matches only if both this predicate and the `other` predicate match.
     ///
-    default IntPredicate and(IntPredicate other) {
+    @Override
+    default IntPredicate and(java.util.function.IntPredicate other) {
         return value -> this.test(value) && other.test(value);
     }
     
@@ -33,13 +37,15 @@ public interface IntPredicate {
     ///
     /// @return A composed predicate that matches if either this predicate or the `other` predicate matches.
     ///
-    default IntPredicate or(IntPredicate other) {
+    @Override
+    default IntPredicate or(java.util.function.IntPredicate other) {
         return value -> this.test(value) || other.test(value);
     }
     
     ///
     /// @return A predicate that matches exactly if this predicate does not.
     ///
+    @Override
     default IntPredicate negate() {
         return value -> !this.test(value);
     }

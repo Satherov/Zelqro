@@ -7,10 +7,12 @@ import java.util.function.Function;
 ///
 /// Represents a function that accepts an `int` argument and produces a result.
 ///
+/// This is also a [java.util.function.IntFunction], so it can be passed wherever the JDK expects one.
+///
 /// @param <RESULT> The type of the result of the function.
 ///
 @FunctionalInterface
-public interface IntFunction<RESULT extends @Nullable Object> {
+public interface IntFunction<RESULT extends @Nullable Object> extends java.util.function.IntFunction<RESULT> {
     
     ///
     /// Applies this function to the given value.
@@ -19,6 +21,7 @@ public interface IntFunction<RESULT extends @Nullable Object> {
     ///
     /// @return The function result.
     ///
+    @Override
     RESULT apply(int value);
     
     ///
@@ -46,7 +49,7 @@ public interface IntFunction<RESULT extends @Nullable Object> {
     ///
     /// @return The function that applies `before` and then this function.
     ///
-    default <SOURCE extends @Nullable Object> Function<SOURCE, RESULT> compose(ToIntFunction<? super SOURCE> before) {
+    default <SOURCE extends @Nullable Object> Function<SOURCE, RESULT> compose(java.util.function.ToIntFunction<? super SOURCE> before) {
         return value -> this.apply(before.applyAsInt(value));
     }
 }

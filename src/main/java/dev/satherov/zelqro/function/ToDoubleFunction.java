@@ -7,10 +7,12 @@ import java.util.function.Function;
 ///
 /// Represents a function that accepts one argument and produces a `double` result.
 ///
+/// This is also a [java.util.function.ToDoubleFunction], so it can be passed wherever the JDK expects one.
+///
 /// @param <INPUT> The type of the input to the function.
 ///
 @FunctionalInterface
-public interface ToDoubleFunction<INPUT extends @Nullable Object> {
+public interface ToDoubleFunction<INPUT extends @Nullable Object> extends java.util.function.ToDoubleFunction<INPUT> {
     
     ///
     /// Applies this function to the given value.
@@ -19,6 +21,7 @@ public interface ToDoubleFunction<INPUT extends @Nullable Object> {
     ///
     /// @return The function result.
     ///
+    @Override
     double applyAsDouble(INPUT value);
     
     ///
@@ -39,7 +42,7 @@ public interface ToDoubleFunction<INPUT extends @Nullable Object> {
     ///
     /// @return The function that applies this function and then `after`.
     ///
-    default <NEXT extends @Nullable Object> Function<INPUT, NEXT> andThen(DoubleFunction<? extends NEXT> after) {
+    default <NEXT extends @Nullable Object> Function<INPUT, NEXT> andThen(java.util.function.DoubleFunction<? extends NEXT> after) {
         return value -> after.apply(this.applyAsDouble(value));
     }
 }

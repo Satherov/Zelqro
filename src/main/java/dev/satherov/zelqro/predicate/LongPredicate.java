@@ -3,8 +3,10 @@ package dev.satherov.zelqro.predicate;
 ///
 /// Represents a predicate of one `long` argument.
 ///
+/// This is also a [java.util.function.LongPredicate], so it can be passed wherever the JDK expects one.
+///
 @FunctionalInterface
-public interface LongPredicate {
+public interface LongPredicate extends java.util.function.LongPredicate {
     
     ///
     /// Evaluates this predicate on the given value.
@@ -13,6 +15,7 @@ public interface LongPredicate {
     ///
     /// @return `true` if the value matches this predicate, `false` otherwise.
     ///
+    @Override
     boolean test(long value);
     
     ///
@@ -22,7 +25,8 @@ public interface LongPredicate {
     ///
     /// @return A composed predicate that matches only if both this predicate and the `other` predicate match.
     ///
-    default LongPredicate and(LongPredicate other) {
+    @Override
+    default LongPredicate and(java.util.function.LongPredicate other) {
         return value -> this.test(value) && other.test(value);
     }
     
@@ -33,13 +37,15 @@ public interface LongPredicate {
     ///
     /// @return A composed predicate that matches if either this predicate or the `other` predicate matches.
     ///
-    default LongPredicate or(LongPredicate other) {
+    @Override
+    default LongPredicate or(java.util.function.LongPredicate other) {
         return value -> this.test(value) || other.test(value);
     }
     
     ///
     /// @return A predicate that matches exactly if this predicate does not.
     ///
+    @Override
     default LongPredicate negate() {
         return value -> !this.test(value);
     }
