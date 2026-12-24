@@ -34,6 +34,84 @@ public class SplittingUtilsTest {
     }
     
     @Test
+    public void onWithLimitKeepsRestUnsplit() {
+        Assertions.assertArrayEquals(new String[]{ "k", "a=b" }, SplittingUtils.on("k=a=b", '=', 2));
+        Assertions.assertArrayEquals(new String[]{ "a", "b::c" }, SplittingUtils.on("a::b::c", "::", 2));
+        Assertions.assertArrayEquals(new String[]{ "a", "b22c" }, SplittingUtils.on("a1b22c", Character::isDigit, 2));
+    }
+    
+    @Test
+    public void onWithLimitDoesNotCountEmptySegments() {
+        Assertions.assertArrayEquals(new String[]{ "a", "b,,c," }, SplittingUtils.on(",,a,,b,,c,", ',', 2));
+        Assertions.assertArrayEquals(new String[]{ "a", "b::::c" }, SplittingUtils.on("::a::::b::::c", "::", 2));
+    }
+    
+    @Test
+    public void onWithLimitGivesNoEmptyRest() {
+        Assertions.assertArrayEquals(new String[]{ "a" }, SplittingUtils.on("a,,", ',', 2));
+        Assertions.assertArrayEquals(new String[0], SplittingUtils.on(",,", ',', 1));
+        Assertions.assertArrayEquals(new String[0], SplittingUtils.on("", ',', 1));
+    }
+    
+    @Test
+    public void onWithLimitOfOneOnlySkipsLeadingDelimiters() {
+        Assertions.assertArrayEquals(new String[]{ "a,b," }, SplittingUtils.on(",a,b,", ',', 1));
+    }
+    
+    @Test
+    public void onWithLimitAboveSegmentCountSplitsEverything() {
+        Assertions.assertArrayEquals(new String[]{ "a", "b", "c" }, SplittingUtils.on("a,b,,c", ',', 4));
+    }
+    
+    @Test
+    public void onKeepEmptyKeepsEveryEmptySegment() {
+        Assertions.assertArrayEquals(new String[]{ "a", "", "c", "" }, SplittingUtils.onKeepEmpty("a,,c,", ','));
+        Assertions.assertArrayEquals(new String[]{ "", "a" }, SplittingUtils.onKeepEmpty(",a", ','));
+        Assertions.assertArrayEquals(new String[]{ "k", "" }, SplittingUtils.onKeepEmpty("k=", '='));
+        Assertions.assertArrayEquals(new String[]{ "a", "", "c" }, SplittingUtils.onKeepEmpty("a::::c", "::"));
+        Assertions.assertArrayEquals(new String[]{ "a", "b", "", "c" }, SplittingUtils.onKeepEmpty("a1b22c", Character::isDigit));
+    }
+    
+    @Test
+    public void onKeepEmptyOfEmptyStringIsOneEmptySegment() {
+        Assertions.assertArrayEquals(new String[]{ "" }, SplittingUtils.onKeepEmpty("", ','));
+        Assertions.assertArrayEquals(new String[]{ "" }, SplittingUtils.onKeepEmpty("", "::"));
+        Assertions.assertArrayEquals(new String[]{ "" }, SplittingUtils.onKeepEmpty("", Character::isDigit, 1));
+    }
+    
+    @Test
+    public void onKeepEmptyWithLimitKeepsRestUnsplit() {
+        Assertions.assertArrayEquals(new String[]{ "k", "=b" }, SplittingUtils.onKeepEmpty("k==b", '=', 2));
+        Assertions.assertArrayEquals(new String[]{ "k", "::b" }, SplittingUtils.onKeepEmpty("k::::b", "::", 2));
+        Assertions.assertArrayEquals(new String[]{ "a", "1b" }, SplittingUtils.onKeepEmpty("a11b", Character::isDigit, 2));
+    }
+    
+    @Test
+    public void onKeepEmptyCountsEmptySegmentsTowardsLimit() {
+        Assertions.assertArrayEquals(new String[]{ "", "", "a,b" }, SplittingUtils.onKeepEmpty(",,a,b", ',', 3));
+        Assertions.assertArrayEquals(new String[]{ ",,a" }, SplittingUtils.onKeepEmpty(",,a", ',', 1));
+    }
+    
+    @Test
+    public void limitBelowOneThrows() {
+        for (int limit : new int[]{ 0, -1 }) {
+            Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.on("ab", ',', limit));
+            Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.on("ab", "::", limit));
+            Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.on("ab", Character::isDigit, limit));
+            Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.onKeepEmpty("ab", ',', limit));
+            Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.onKeepEmpty("ab", "::", limit));
+            Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.onKeepEmpty("ab", Character::isDigit, limit));
+        }
+    }
+    
+    @Test
+    public void emptyDelimiterThrowsInEveryForm() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.on("abc", "", 2));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.onKeepEmpty("abc", ""));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> SplittingUtils.onKeepEmpty("abc", "", 2));
+    }
+    
+    @Test
     public void onAnySplitsOnEveryDelimiter() {
         Assertions.assertArrayEquals(new String[]{ "a", "b", "c", "d" }, SplittingUtils.onAny("a,b;c d", ',', ';', ' '));
     }
