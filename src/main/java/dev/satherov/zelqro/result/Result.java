@@ -2,9 +2,19 @@ package dev.satherov.zelqro.result;
 
 import lombok.experimental.Accessors;
 
+import org.jetbrains.annotations.Unmodifiable;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 ///
 /// A value that is either the result of an operation that succeeded or the error of one that failed.
@@ -43,6 +53,115 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     ///
     static <VALUE extends @Nullable Object, ERROR> Result<VALUE, ERROR> error(ERROR error) {
         return new Result.Error<>(error);
+    }
+    
+    ///
+    /// Creates the result of running the given operation, which is a failure if the operation throws an exception.
+    ///
+    /// A `Throwable` that is not an `Exception` is not caught.
+    ///
+    /// If the operation throws an `InterruptedException`, the interrupt flag of the current thread will be set again.
+    ///
+    /// @param operation The operation to run.
+    ///
+    /// @return The success holding the returned value, or the failure holding the thrown exception.
+    ///
+    static <VALUE extends @Nullable Object> Result<VALUE, Exception> attempt(Callable<? extends VALUE> operation) {
+        try {
+            return Result.ok(operation.call());
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            return Result.error(exception);
+        } catch (Exception exception) {
+            return Result.error(exception);
+        }
+    }
+    
+    ///
+    /// Creates a success holding the given value, or a failure if the value is `null`.
+    ///
+    /// @param value The value of the success.
+    /// @param error The supplier of the error, only called if the value is `null`.
+    ///
+    /// @return The success holding the value, or the failure holding the supplied error.
+    ///
+    static <VALUE, ERROR> Result<VALUE, ERROR> ofNullable(@Nullable VALUE value, Supplier<? extends ERROR> error) {
+        return value == null ? Result.error(error.get()) : Result.ok(value);
+    }
+    
+    ///
+    /// Creates a success holding the value of the given `Optional`, or a failure if the `Optional` is empty.
+    ///
+    /// @param value The `Optional` holding the value of the success.
+    /// @param error The supplier of the error, only called if the `Optional` is empty.
+    ///
+    /// @return The success holding the value, or the failure holding the supplied error.
+    ///
+    static <VALUE, ERROR> Result<VALUE, ERROR> ofOptional(Optional<? extends VALUE> value, Supplier<? extends ERROR> error) {
+        return Result.ofNullable(value.orElse(null), error);
+    }
+    
+    ///
+    /// Combines the given results into one result holding all of their values.
+    ///
+    /// If the collection is empty, the list will be empty as well.
+    ///
+    /// @param results The results to combine.
+    ///
+    /// @return The success holding the values in encounter order, or the failure holding the first error.
+    ///
+    static <VALUE extends @Nullable Object, ERROR> Result<@Unmodifiable List<VALUE>, ERROR> all(Collection<? extends Result<? extends VALUE, ? extends ERROR>> results) {
+        List<VALUE> values = new ArrayList<>(results.size());
+        for (Result<? extends VALUE, ? extends ERROR> result : results) {
+            switch (result) {
+                case Result.Ok(VALUE value) -> values.add(value);
+                case Result.Error(ERROR error) -> {
+                    return Result.error(error);
+                }
+            }
+        }
+        
+        return Result.ok(Collections.unmodifiableList(values));
+    }
+    
+    ///
+    /// @return `true` if this is a success.
+    ///
+    default boolean isOk() {
+        return this instanceof Result.Ok<?, ?>;
+    }
+    
+    ///
+    /// @return `true` if this is a failure.
+    ///
+    default boolean isError() {
+        return this instanceof Result.Error<?, ?>;
+    }
+    
+    ///
+    /// Runs the given action on the value of a success.
+    ///
+    /// Does nothing if this is a failure.
+    ///
+    /// @param action The action to run on the value.
+    ///
+    default void ifOk(Consumer<? super VALUE> action) {
+        if (this instanceof Result.Ok(VALUE value)) {
+            action.accept(value);
+        }
+    }
+    
+    ///
+    /// Runs the given action on the error of a failure.
+    ///
+    /// Does nothing if this is a success.
+    ///
+    /// @param action The action to run on the error.
+    ///
+    default void ifError(Consumer<? super ERROR> action) {
+        if (this instanceof Result.Error(ERROR error)) {
+            action.accept(error);
+        }
     }
     
     ///
@@ -86,6 +205,22 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
         return switch (this) {
             case Result.Ok(VALUE value) -> (Result<NEXT, ERROR>) mapper.apply(value);
             case Result.Error(ERROR error) -> Result.error(error);
+        };
+    }
+    
+    ///
+    /// Runs the next operation on the error of a failure and keeps a success as it is.
+    ///
+    /// @param mapper The operation to run on the error.
+    ///
+    /// @return The result of the operation, or the success with the same value.
+    ///
+    @SuppressWarnings("unchecked")
+    default <NEXT> Result<VALUE, NEXT> flatMapError(Function<? super ERROR, ? extends Result<? extends VALUE, ? extends NEXT>> mapper) {
+        // The cast is safe, since a result is immutable and only hands out its value or its error.
+        return switch (this) {
+            case Result.Ok(VALUE value) -> Result.ok(value);
+            case Result.Error(ERROR error) -> (Result<VALUE, NEXT>) mapper.apply(error);
         };
     }
     
@@ -145,6 +280,18 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
         return switch (this) {
             case Result.Ok(VALUE value) -> value;
             case Result.Error(ERROR error) -> throw exception.apply(error);
+        };
+    }
+    
+    ///
+    /// Gets the value of a success as an `Optional`.
+    ///
+    /// @return The `Optional` of the value, or an empty `Optional` if this is a failure or the value is `null`.
+    ///
+    default Optional<@NonNull VALUE> toOptional() {
+        return switch (this) {
+            case Result.Ok(VALUE value) -> Optional.ofNullable(value);
+            case Result.Error(_) -> Optional.empty();
         };
     }
     

@@ -33,6 +33,8 @@ String text = switch (result) {
 };
 ```
 
+`Result.attempt` runs a call that may throw and gives you the exception as the error.
+
 ## Utils
 
 - `StringUtils`: basic formatting and case conversion I keep reimplementing, so now also here.
