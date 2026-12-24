@@ -95,6 +95,8 @@ public class StringUtils {
     ///
     /// @return The capitalized string.
     ///
+    /// @see #capitalizeFirst(String)
+    ///
     @Contract(pure = true)
     public static String capitalize(String value) {
         if (value.isEmpty()) {
@@ -103,6 +105,57 @@ public class StringUtils {
         
         int first = value.codePointAt(0);
         return Character.toString(Character.toTitleCase(first)) + StringUtils.lower(value.substring(Character.charCount(first)));
+    }
+    
+    ///
+    /// Converts the first code point of the given string to title case and leaves the rest as it is.
+    ///
+    /// If the string is empty, it will be returned as is.
+    ///
+    /// ```
+    /// StringUtils.capitalizeFirst("helloWorld") -> "HelloWorld"
+    /// ```
+    ///
+    /// @param value The string to convert.
+    ///
+    /// @return The string with its first code point in title case.
+    ///
+    /// @see #capitalize(String)
+    /// @see #uncapitalize(String)
+    ///
+    @Contract(pure = true)
+    public static String capitalizeFirst(String value) {
+        if (value.isEmpty()) {
+            return value;
+        }
+        
+        int first = value.codePointAt(0);
+        return Character.toString(Character.toTitleCase(first)) + value.substring(Character.charCount(first));
+    }
+    
+    ///
+    /// Converts the first code point of the given string to lower case and leaves the rest as it is.
+    ///
+    /// If the string is empty, it will be returned as is.
+    ///
+    /// ```
+    /// StringUtils.uncapitalize("HelloWorld") -> "helloWorld"
+    /// ```
+    ///
+    /// @param value The string to convert.
+    ///
+    /// @return The string with its first code point in lower case.
+    ///
+    /// @see #capitalizeFirst(String)
+    ///
+    @Contract(pure = true)
+    public static String uncapitalize(String value) {
+        if (value.isEmpty()) {
+            return value;
+        }
+        
+        int first = value.codePointAt(0);
+        return Character.toString(Character.toLowerCase(first)) + value.substring(Character.charCount(first));
     }
     
     ///
@@ -261,6 +314,49 @@ public class StringUtils {
     @Contract(pure = true)
     public static String toSnakeCase(String... words) {
         return StringUtils.lower(String.join("_", StringUtils.strip(words)));
+    }
+    
+    ///
+    /// Converts the given sentence to one screaming-snake-case string.
+    ///
+    /// Words are separated by whitespace, underscores, hyphens and case boundaries.
+    /// Digits and any other punctuation stay part of their word.
+    ///
+    /// ```
+    /// StringUtils.toScreamingSnakeCase("This is a sentence") -> "THIS_IS_A_SENTENCE"
+    /// StringUtils.toScreamingSnakeCase("parseHTTPResponse") -> "PARSE_HTTP_RESPONSE"
+    /// ```
+    ///
+    /// @param sentence The sentence to convert.
+    ///
+    /// @return The screaming-snake-case string, or an empty string if the sentence is blank.
+    ///
+    /// @see #toScreamingSnakeCase(String...)
+    ///
+    @Contract(pure = true)
+    public static String toScreamingSnakeCase(String sentence) {
+        return StringUtils.toScreamingSnakeCase(StringUtils.words(sentence));
+    }
+    
+    ///
+    /// Converts the given words to one screaming-snake-case string.
+    ///
+    /// Every word is stripped of its leading and trailing whitespace, and blank words are left out.
+    /// A word is never split further.
+    ///
+    /// ```
+    /// StringUtils.toScreamingSnakeCase("This", "is", "a", "sentence") -> "THIS_IS_A_SENTENCE"
+    /// ```
+    ///
+    /// @param words The words to convert.
+    ///
+    /// @return The screaming-snake-case string, or an empty string if all words are blank.
+    ///
+    /// @see #toScreamingSnakeCase(String)
+    ///
+    @Contract(pure = true)
+    public static String toScreamingSnakeCase(String... words) {
+        return StringUtils.upper(String.join("_", StringUtils.strip(words)));
     }
     
     ///

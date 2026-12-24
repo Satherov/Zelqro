@@ -30,14 +30,46 @@ public class StringUtilsTest {
     }
     
     @Test
+    public void capitalizeFirstLeavesRest() {
+        Assertions.assertEquals("HelloWorld", StringUtils.capitalizeFirst("helloWorld"));
+        Assertions.assertEquals("HELLO", StringUtils.capitalizeFirst("hELLO"));
+        Assertions.assertEquals("", StringUtils.capitalizeFirst(""));
+    }
+    
+    @Test
+    public void capitalizeFirstOfSupplementaryLetterAndDigraph() {
+        Assertions.assertEquals("𐐀𐐀", StringUtils.capitalizeFirst("𐐨𐐀"));
+        Assertions.assertEquals("ǅEMAL", StringUtils.capitalizeFirst("ǆEMAL"));
+    }
+    
+    @Test
+    public void uncapitalizeLeavesRest() {
+        Assertions.assertEquals("helloWorld", StringUtils.uncapitalize("HelloWorld"));
+        Assertions.assertEquals("hELLO", StringUtils.uncapitalize("HELLO"));
+        Assertions.assertEquals("", StringUtils.uncapitalize(""));
+    }
+    
+    @Test
+    public void uncapitalizeOfSupplementaryLetterAndDigraph() {
+        Assertions.assertEquals("𐐨𐐀", StringUtils.uncapitalize("𐐀𐐀"));
+        Assertions.assertEquals("ǆemal", StringUtils.uncapitalize("ǅemal"));
+    }
+    
+    @Test
     public void sentenceFormsMatchDocExamples() {
         Assertions.assertEquals("thisIsASentence", StringUtils.toCamelCase("This is a sentence"));
         Assertions.assertEquals("ThisIsASentence", StringUtils.toPascalCase("This is a sentence"));
         Assertions.assertEquals("this_is_a_sentence", StringUtils.toSnakeCase("This is a sentence"));
+        Assertions.assertEquals("THIS_IS_A_SENTENCE", StringUtils.toScreamingSnakeCase("This is a sentence"));
         Assertions.assertEquals("this-is-a-sentence", StringUtils.toKebabCase("This is a sentence"));
         Assertions.assertEquals("This-Is-A-Sentence", StringUtils.toTrainCase("This is a sentence"));
         Assertions.assertEquals("This Is A Sentence", StringUtils.toTitleCase("This is a sentence"));
         Assertions.assertEquals("This is a sentence", StringUtils.toSentenceCase("This is a sentence"));
+    }
+    
+    @Test
+    public void screamingSnakeCaseMatchesDocExample() {
+        Assertions.assertEquals("PARSE_HTTP_RESPONSE", StringUtils.toScreamingSnakeCase("parseHTTPResponse"));
     }
     
     @Test
@@ -46,6 +78,7 @@ public class StringUtilsTest {
             Assertions.assertEquals("parseHttpResponse", StringUtils.toCamelCase(name));
             Assertions.assertEquals("ParseHttpResponse", StringUtils.toPascalCase(name));
             Assertions.assertEquals("parse_http_response", StringUtils.toSnakeCase(name));
+            Assertions.assertEquals("PARSE_HTTP_RESPONSE", StringUtils.toScreamingSnakeCase(name));
             Assertions.assertEquals("parse-http-response", StringUtils.toKebabCase(name));
             Assertions.assertEquals("Parse-Http-Response", StringUtils.toTrainCase(name));
             Assertions.assertEquals("Parse Http Response", StringUtils.toTitleCase(name));
@@ -56,8 +89,10 @@ public class StringUtilsTest {
     @Test
     public void sentenceFormsKeepDigitsAndPunctuation() {
         Assertions.assertEquals("v2_beta", StringUtils.toSnakeCase("v2 beta"));
+        Assertions.assertEquals("V2_BETA", StringUtils.toScreamingSnakeCase("v2 beta"));
         Assertions.assertEquals("Don't Panic", StringUtils.toTitleCase("don't panic"));
         Assertions.assertEquals("minecraft:iron_ingot", StringUtils.toSnakeCase("minecraft:iron_ingot"));
+        Assertions.assertEquals("MINECRAFT:IRON_INGOT", StringUtils.toScreamingSnakeCase("minecraft:iron_ingot"));
     }
     
     @Test
@@ -65,6 +100,7 @@ public class StringUtilsTest {
         Assertions.assertEquals("thisIsASentence", StringUtils.toCamelCase("This", "is", "a", "sentence"));
         Assertions.assertEquals("ThisIsASentence", StringUtils.toPascalCase("This", "is", "a", "sentence"));
         Assertions.assertEquals("this_is_a_sentence", StringUtils.toSnakeCase("This", "is", "a", "sentence"));
+        Assertions.assertEquals("THIS_IS_A_SENTENCE", StringUtils.toScreamingSnakeCase("This", "is", "a", "sentence"));
         Assertions.assertEquals("this-is-a-sentence", StringUtils.toKebabCase("This", "is", "a", "sentence"));
         Assertions.assertEquals("This-Is-A-Sentence", StringUtils.toTrainCase("This", "is", "a", "sentence"));
         Assertions.assertEquals("This Is A Sentence", StringUtils.toTitleCase("This", "is", "a", "sentence"));
@@ -76,6 +112,7 @@ public class StringUtilsTest {
         Assertions.assertEquals("", StringUtils.toCamelCase());
         Assertions.assertEquals("", StringUtils.toPascalCase());
         Assertions.assertEquals("", StringUtils.toSnakeCase());
+        Assertions.assertEquals("", StringUtils.toScreamingSnakeCase());
         Assertions.assertEquals("", StringUtils.toKebabCase());
         Assertions.assertEquals("", StringUtils.toTrainCase());
         Assertions.assertEquals("", StringUtils.toTitleCase());
@@ -89,6 +126,7 @@ public class StringUtilsTest {
         Assertions.assertEquals("thisIs", StringUtils.toCamelCase(" ", " This ", "", "\tis"));
         Assertions.assertEquals("ThisIs", StringUtils.toPascalCase(" ", " This ", "", "\tis"));
         Assertions.assertEquals("this_is", StringUtils.toSnakeCase(" ", " This ", "", "\tis"));
+        Assertions.assertEquals("THIS_IS", StringUtils.toScreamingSnakeCase(" ", " This ", "", "\tis"));
         Assertions.assertEquals("this-is", StringUtils.toKebabCase(" ", " This ", "", "\tis"));
         Assertions.assertEquals("This-Is", StringUtils.toTrainCase(" ", " This ", "", "\tis"));
         Assertions.assertEquals("This Is", StringUtils.toTitleCase(" ", " This ", "", "\tis"));
@@ -107,6 +145,7 @@ public class StringUtilsTest {
         Assertions.assertEquals("", StringUtils.toCamelCase(" \t "));
         Assertions.assertEquals("", StringUtils.toPascalCase(" \t "));
         Assertions.assertEquals("", StringUtils.toSnakeCase(" \t "));
+        Assertions.assertEquals("", StringUtils.toScreamingSnakeCase(" \t "));
         Assertions.assertEquals("", StringUtils.toKebabCase(" \t "));
         Assertions.assertEquals("", StringUtils.toTrainCase(" \t "));
         Assertions.assertEquals("", StringUtils.toTitleCase(" \t "));
@@ -119,6 +158,7 @@ public class StringUtilsTest {
         Assertions.assertEquals("thisIsASentence", StringUtils.toCamelCase(sentence));
         Assertions.assertEquals("ThisIsASentence", StringUtils.toPascalCase(sentence));
         Assertions.assertEquals("this_is_a_sentence", StringUtils.toSnakeCase(sentence));
+        Assertions.assertEquals("THIS_IS_A_SENTENCE", StringUtils.toScreamingSnakeCase(sentence));
         Assertions.assertEquals("this-is-a-sentence", StringUtils.toKebabCase(sentence));
         Assertions.assertEquals("This-Is-A-Sentence", StringUtils.toTrainCase(sentence));
         Assertions.assertEquals("This Is A Sentence", StringUtils.toTitleCase(sentence));
