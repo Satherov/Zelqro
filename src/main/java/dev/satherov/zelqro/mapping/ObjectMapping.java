@@ -7,6 +7,7 @@ import dev.satherov.zelqro.function.ToByteFunction;
 import dev.satherov.zelqro.function.ToCharFunction;
 import dev.satherov.zelqro.function.ToFloatFunction;
 import dev.satherov.zelqro.function.ToShortFunction;
+import dev.satherov.zelqro.result.Result;
 import dev.satherov.zelqro.supplier.ByteSupplier;
 import dev.satherov.zelqro.supplier.CharSupplier;
 import dev.satherov.zelqro.supplier.FloatSupplier;
@@ -266,6 +267,25 @@ public class ObjectMapping {
     ///
     public static <INPUT, RESULT> Optional<RESULT> mapToOptional(@Nullable INPUT value, Function<? super INPUT, ? extends @Nullable RESULT> mapper) {
         return value == null ? Optional.empty() : Optional.ofNullable(mapper.apply(value));
+    }
+    
+    ///
+    /// Maps the given value to a success holding a new value using the given mapper function if the value is not `null`.
+    ///
+    /// If the value is `null`, a failure holding the error of `error` will be returned instead.
+    ///
+    /// @param value  The value to map.
+    /// @param mapper The mapper function.
+    /// @param error  The supplier of the error, only called if the value is `null`.
+    ///
+    /// @return The success holding the mapped value, which is `null` if the mapper function returns `null`, or the failure if the value is `null`.
+    ///
+    public static <INPUT, RESULT extends @Nullable Object, ERROR> Result<RESULT, ERROR> mapToResult(
+            @Nullable INPUT value,
+            Function<? super INPUT, ? extends RESULT> mapper,
+            Supplier<? extends ERROR> error
+    ) {
+        return value == null ? Result.error(error.get()) : Result.ok(mapper.apply(value));
     }
     
     // ========== PREDICATE ==========
