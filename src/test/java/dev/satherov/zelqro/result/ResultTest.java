@@ -156,7 +156,7 @@ public class ResultTest {
     
     @Test
     public void flatMapSkipsFailure() {
-        Assertions.assertEquals(Result.error("bad"), Result.<Integer, String>error("bad").flatMap(_ -> Assertions.fail("must not run")));
+        Assertions.assertEquals(Result.error("bad"), Result.<Integer, String>error("bad").flatMap(value -> Assertions.fail("must not run")));
     }
     
     @Test
@@ -173,7 +173,7 @@ public class ResultTest {
     
     @Test
     public void flatMapErrorSkipsSuccess() {
-        Assertions.assertEquals(Result.ok(null), Result.<@Nullable Integer, String>ok(null).flatMapError(_ -> Assertions.fail("must not run")));
+        Assertions.assertEquals(Result.ok(null), Result.<@Nullable Integer, String>ok(null).flatMapError(error -> Assertions.fail("must not run")));
     }
     
     @Test

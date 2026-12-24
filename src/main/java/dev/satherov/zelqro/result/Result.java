@@ -249,7 +249,7 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     default VALUE orElse(VALUE fallback) {
         return switch (this) {
             case Result.Ok(VALUE value) -> value;
-            case Result.Error(_) -> fallback;
+            case Result.Error(ERROR error) -> fallback;
         };
     }
     
@@ -291,7 +291,7 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     default Optional<@NonNull VALUE> toOptional() {
         return switch (this) {
             case Result.Ok(VALUE value) -> Optional.ofNullable(value);
-            case Result.Error(_) -> Optional.empty();
+            case Result.Error(ERROR error) -> Optional.empty();
         };
     }
     

@@ -36,6 +36,10 @@ publishing {
     }
 }
 
+tasks.withType<JavaCompile>().configureEach {
+    options.release = 21
+}
+
 tasks.test {
     useJUnitPlatform()
 }
