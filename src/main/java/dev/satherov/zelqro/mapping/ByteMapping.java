@@ -35,7 +35,7 @@ public class ByteMapping {
     /// @see #mapIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIf(byte value, BytePredicate predicate, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(byte value, BytePredicate predicate, ByteFunction<? extends @Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
     
@@ -58,7 +58,7 @@ public class ByteMapping {
     /// @see #mapIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIf(byte value, BytePredicate predicate, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(byte value, BytePredicate predicate, ByteFunction<? extends RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -82,7 +82,7 @@ public class ByteMapping {
     /// @see #mapIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElse(byte value, BytePredicate predicate, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(byte value, BytePredicate predicate, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
     
@@ -108,7 +108,7 @@ public class ByteMapping {
     /// @see #mapIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElse(byte value, BytePredicate predicate, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(byte value, BytePredicate predicate, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -134,7 +134,7 @@ public class ByteMapping {
     /// @see #mapIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElseGet(byte value, BytePredicate predicate, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(byte value, BytePredicate predicate, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
     
@@ -160,7 +160,7 @@ public class ByteMapping {
     /// @see #mapIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(byte, BytePredicate, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElseGet(byte value, BytePredicate predicate, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(byte value, BytePredicate predicate, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -191,8 +191,8 @@ public class ByteMapping {
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
             byte value,
             BytePredicate predicate,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return mapper.apply(value);
@@ -227,8 +227,8 @@ public class ByteMapping {
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
             byte value,
             BytePredicate predicate,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -255,7 +255,7 @@ public class ByteMapping {
     /// @see #mapIfPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositive(byte value, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(byte value, ByteFunction<? extends @Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
     
@@ -277,7 +277,7 @@ public class ByteMapping {
     /// @see #mapIfPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(byte value, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(byte value, ByteFunction<? extends RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -300,7 +300,7 @@ public class ByteMapping {
     /// @see #mapIfPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(byte value, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(byte value, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
     
@@ -325,7 +325,7 @@ public class ByteMapping {
     /// @see #mapIfPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(byte value, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(byte value, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -350,7 +350,7 @@ public class ByteMapping {
     /// @see #mapIfPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(byte value, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(byte value, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -375,7 +375,7 @@ public class ByteMapping {
     /// @see #mapIfPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(byte value, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(byte value, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -404,8 +404,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
             byte value,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return mapper.apply(value);
@@ -438,8 +438,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
             byte value,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -466,7 +466,7 @@ public class ByteMapping {
     /// @see #mapIfNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegative(byte value, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(byte value, ByteFunction<? extends @Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
     
@@ -488,7 +488,7 @@ public class ByteMapping {
     /// @see #mapIfNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(byte value, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(byte value, ByteFunction<? extends RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -511,7 +511,7 @@ public class ByteMapping {
     /// @see #mapIfNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(byte value, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(byte value, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
     
@@ -536,7 +536,7 @@ public class ByteMapping {
     /// @see #mapIfNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(byte value, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(byte value, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -561,7 +561,7 @@ public class ByteMapping {
     /// @see #mapIfNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(byte value, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(byte value, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -586,7 +586,7 @@ public class ByteMapping {
     /// @see #mapIfNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(byte value, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(byte value, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -615,8 +615,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
             byte value,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return mapper.apply(value);
@@ -649,8 +649,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
             byte value,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -677,7 +677,7 @@ public class ByteMapping {
     /// @see #mapIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositive(byte value, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(byte value, ByteFunction<? extends @Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
     
@@ -699,7 +699,7 @@ public class ByteMapping {
     /// @see #mapIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(byte value, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(byte value, ByteFunction<? extends RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -722,7 +722,7 @@ public class ByteMapping {
     /// @see #mapIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(byte value, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(byte value, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -747,7 +747,7 @@ public class ByteMapping {
     /// @see #mapIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(byte value, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(byte value, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -772,7 +772,7 @@ public class ByteMapping {
     /// @see #mapIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(byte value, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(byte value, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -797,7 +797,7 @@ public class ByteMapping {
     /// @see #mapIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(byte value, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(byte value, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -826,8 +826,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
             byte value,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return mapper.apply(value);
@@ -860,8 +860,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
             byte value,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -888,7 +888,7 @@ public class ByteMapping {
     /// @see #mapIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegative(byte value, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(byte value, ByteFunction<? extends @Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
     
@@ -910,7 +910,7 @@ public class ByteMapping {
     /// @see #mapIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(byte value, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(byte value, ByteFunction<? extends RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -933,7 +933,7 @@ public class ByteMapping {
     /// @see #mapIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(byte value, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(byte value, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -958,7 +958,7 @@ public class ByteMapping {
     /// @see #mapIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(byte value, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(byte value, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -983,7 +983,7 @@ public class ByteMapping {
     /// @see #mapIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(byte value, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(byte value, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1008,7 +1008,7 @@ public class ByteMapping {
     /// @see #mapIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(byte value, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(byte value, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1037,8 +1037,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
             byte value,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return mapper.apply(value);
@@ -1071,8 +1071,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
             byte value,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1099,7 +1099,7 @@ public class ByteMapping {
     /// @see #mapIfZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZero(byte value, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(byte value, ByteFunction<? extends @Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
     
@@ -1121,7 +1121,7 @@ public class ByteMapping {
     /// @see #mapIfZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfZero(byte value, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(byte value, ByteFunction<? extends RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1144,7 +1144,7 @@ public class ByteMapping {
     /// @see #mapIfZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(byte value, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(byte value, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1169,7 +1169,7 @@ public class ByteMapping {
     /// @see #mapIfZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElse(byte value, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(byte value, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1194,7 +1194,7 @@ public class ByteMapping {
     /// @see #mapIfZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(byte value, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(byte value, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1219,7 +1219,7 @@ public class ByteMapping {
     /// @see #mapIfZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(byte value, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(byte value, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1248,8 +1248,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
             byte value,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return mapper.apply(value);
@@ -1282,8 +1282,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
             byte value,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1310,7 +1310,7 @@ public class ByteMapping {
     /// @see #mapIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZero(byte value, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(byte value, ByteFunction<? extends @Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
     
@@ -1332,7 +1332,7 @@ public class ByteMapping {
     /// @see #mapIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(byte value, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(byte value, ByteFunction<? extends RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1355,7 +1355,7 @@ public class ByteMapping {
     /// @see #mapIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(byte value, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(byte value, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1380,7 +1380,7 @@ public class ByteMapping {
     /// @see #mapIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(byte value, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(byte value, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1405,7 +1405,7 @@ public class ByteMapping {
     /// @see #mapIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(byte value, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(byte value, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1430,7 +1430,7 @@ public class ByteMapping {
     /// @see #mapIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(byte value, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(byte value, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1459,8 +1459,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
             byte value,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return mapper.apply(value);
@@ -1493,8 +1493,8 @@ public class ByteMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
             byte value,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1523,7 +1523,7 @@ public class ByteMapping {
     /// @see #mapIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRange(byte value, byte min, byte max, ByteFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(byte value, byte min, byte max, ByteFunction<? extends @Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
     
@@ -1547,7 +1547,7 @@ public class ByteMapping {
     /// @see #mapIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(byte value, byte min, byte max, ByteFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(byte value, byte min, byte max, ByteFunction<? extends RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1572,7 +1572,7 @@ public class ByteMapping {
     /// @see #mapIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(byte value, byte min, byte max, ByteFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(byte value, byte min, byte max, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
     
@@ -1599,7 +1599,7 @@ public class ByteMapping {
     /// @see #mapIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(byte value, byte min, byte max, ByteFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(byte value, byte min, byte max, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1626,7 +1626,7 @@ public class ByteMapping {
     /// @see #mapIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(byte value, byte min, byte max, ByteFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(byte value, byte min, byte max, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
     
@@ -1653,7 +1653,7 @@ public class ByteMapping {
     /// @see #mapIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(byte value, byte min, byte max, ByteFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(byte value, byte min, byte max, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1686,8 +1686,8 @@ public class ByteMapping {
             byte value,
             byte min,
             byte max,
-            ByteFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return mapper.apply(value);
@@ -1724,8 +1724,8 @@ public class ByteMapping {
             byte value,
             byte min,
             byte max,
-            ByteFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");

@@ -2,12 +2,11 @@ package dev.satherov.zelqro.mapping;
 
 import lombok.experimental.UtilityClass;
 
-import dev.satherov.zelqro.function.IntFunction;
-import dev.satherov.zelqro.predicate.IntPredicate;
-
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.function.IntFunction;
+import java.util.function.IntPredicate;
 import java.util.function.Supplier;
 
 ///
@@ -35,7 +34,7 @@ public class IntMapping {
     /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIf(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(int value, IntPredicate predicate, IntFunction<? extends @Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
     
@@ -58,7 +57,7 @@ public class IntMapping {
     /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIf(int value, IntPredicate predicate, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(int value, IntPredicate predicate, IntFunction<? extends RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -82,7 +81,7 @@ public class IntMapping {
     /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElse(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(int value, IntPredicate predicate, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
     
@@ -108,7 +107,7 @@ public class IntMapping {
     /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElse(int value, IntPredicate predicate, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(int value, IntPredicate predicate, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -134,7 +133,7 @@ public class IntMapping {
     /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElseGet(int value, IntPredicate predicate, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(int value, IntPredicate predicate, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
     
@@ -160,7 +159,7 @@ public class IntMapping {
     /// @see #mapIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(int, IntPredicate, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElseGet(int value, IntPredicate predicate, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(int value, IntPredicate predicate, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -191,8 +190,8 @@ public class IntMapping {
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
             int value,
             IntPredicate predicate,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return mapper.apply(value);
@@ -227,8 +226,8 @@ public class IntMapping {
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
             int value,
             IntPredicate predicate,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -255,7 +254,7 @@ public class IntMapping {
     /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositive(int value, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(int value, IntFunction<? extends @Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
     
@@ -277,7 +276,7 @@ public class IntMapping {
     /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(int value, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(int value, IntFunction<? extends RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -300,7 +299,7 @@ public class IntMapping {
     /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(int value, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
     
@@ -325,7 +324,7 @@ public class IntMapping {
     /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(int value, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -350,7 +349,7 @@ public class IntMapping {
     /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(int value, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -375,7 +374,7 @@ public class IntMapping {
     /// @see #mapIfPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(int value, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -404,8 +403,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
             int value,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return mapper.apply(value);
@@ -438,8 +437,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
             int value,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -466,7 +465,7 @@ public class IntMapping {
     /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegative(int value, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(int value, IntFunction<? extends @Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
     
@@ -488,7 +487,7 @@ public class IntMapping {
     /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(int value, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(int value, IntFunction<? extends RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -511,7 +510,7 @@ public class IntMapping {
     /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(int value, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
     
@@ -536,7 +535,7 @@ public class IntMapping {
     /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(int value, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -561,7 +560,7 @@ public class IntMapping {
     /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(int value, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -586,7 +585,7 @@ public class IntMapping {
     /// @see #mapIfNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(int value, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -615,8 +614,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
             int value,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return mapper.apply(value);
@@ -649,8 +648,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
             int value,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -677,7 +676,7 @@ public class IntMapping {
     /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositive(int value, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(int value, IntFunction<? extends @Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
     
@@ -699,7 +698,7 @@ public class IntMapping {
     /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(int value, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(int value, IntFunction<? extends RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -722,7 +721,7 @@ public class IntMapping {
     /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(int value, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -747,7 +746,7 @@ public class IntMapping {
     /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(int value, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -772,7 +771,7 @@ public class IntMapping {
     /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(int value, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -797,7 +796,7 @@ public class IntMapping {
     /// @see #mapIfNotPositiveOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(int value, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -826,8 +825,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
             int value,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return mapper.apply(value);
@@ -860,8 +859,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
             int value,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -888,7 +887,7 @@ public class IntMapping {
     /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegative(int value, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(int value, IntFunction<? extends @Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
     
@@ -910,7 +909,7 @@ public class IntMapping {
     /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(int value, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(int value, IntFunction<? extends RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -933,7 +932,7 @@ public class IntMapping {
     /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(int value, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -958,7 +957,7 @@ public class IntMapping {
     /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(int value, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -983,7 +982,7 @@ public class IntMapping {
     /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(int value, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1008,7 +1007,7 @@ public class IntMapping {
     /// @see #mapIfNotNegativeOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(int value, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1037,8 +1036,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
             int value,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return mapper.apply(value);
@@ -1071,8 +1070,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
             int value,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1099,7 +1098,7 @@ public class IntMapping {
     /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZero(int value, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(int value, IntFunction<? extends @Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
     
@@ -1121,7 +1120,7 @@ public class IntMapping {
     /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfZero(int value, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(int value, IntFunction<? extends RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1144,7 +1143,7 @@ public class IntMapping {
     /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(int value, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1169,7 +1168,7 @@ public class IntMapping {
     /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(int value, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1194,7 +1193,7 @@ public class IntMapping {
     /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(int value, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1219,7 +1218,7 @@ public class IntMapping {
     /// @see #mapIfZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(int value, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1248,8 +1247,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
             int value,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return mapper.apply(value);
@@ -1282,8 +1281,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
             int value,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1310,7 +1309,7 @@ public class IntMapping {
     /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZero(int value, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(int value, IntFunction<? extends @Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
     
@@ -1332,7 +1331,7 @@ public class IntMapping {
     /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(int value, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(int value, IntFunction<? extends RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1355,7 +1354,7 @@ public class IntMapping {
     /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(int value, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(int value, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1380,7 +1379,7 @@ public class IntMapping {
     /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(int value, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(int value, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1405,7 +1404,7 @@ public class IntMapping {
     /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(int value, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(int value, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1430,7 +1429,7 @@ public class IntMapping {
     /// @see #mapIfNotZeroOrThrow(int, IntFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(int value, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(int value, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1459,8 +1458,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
             int value,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return mapper.apply(value);
@@ -1493,8 +1492,8 @@ public class IntMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
             int value,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1523,7 +1522,7 @@ public class IntMapping {
     /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRange(int value, int min, int max, IntFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(int value, int min, int max, IntFunction<? extends @Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
     
@@ -1547,7 +1546,7 @@ public class IntMapping {
     /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(int value, int min, int max, IntFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(int value, int min, int max, IntFunction<? extends RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1572,7 +1571,7 @@ public class IntMapping {
     /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(int value, int min, int max, IntFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(int value, int min, int max, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
     
@@ -1599,7 +1598,7 @@ public class IntMapping {
     /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(int value, int min, int max, IntFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(int value, int min, int max, IntFunction<? extends RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1626,7 +1625,7 @@ public class IntMapping {
     /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(int value, int min, int max, IntFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(int value, int min, int max, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
     
@@ -1653,7 +1652,7 @@ public class IntMapping {
     /// @see #mapIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(int, int, int, IntFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(int value, int min, int max, IntFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(int value, int min, int max, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1686,8 +1685,8 @@ public class IntMapping {
             int value,
             int min,
             int max,
-            IntFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return mapper.apply(value);
@@ -1724,8 +1723,8 @@ public class IntMapping {
             int value,
             int min,
             int max,
-            IntFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");

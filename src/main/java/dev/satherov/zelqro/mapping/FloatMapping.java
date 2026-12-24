@@ -39,7 +39,7 @@ public class FloatMapping {
     /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIf(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(float value, FloatPredicate predicate, FloatFunction<? extends @Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
     
@@ -62,7 +62,7 @@ public class FloatMapping {
     /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIf(float value, FloatPredicate predicate, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(float value, FloatPredicate predicate, FloatFunction<? extends RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -86,7 +86,7 @@ public class FloatMapping {
     /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElse(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(float value, FloatPredicate predicate, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
     
@@ -112,7 +112,7 @@ public class FloatMapping {
     /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElse(float value, FloatPredicate predicate, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(float value, FloatPredicate predicate, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -138,7 +138,7 @@ public class FloatMapping {
     /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
     
@@ -164,7 +164,7 @@ public class FloatMapping {
     /// @see #mapIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(float, FloatPredicate, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(float value, FloatPredicate predicate, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -195,8 +195,8 @@ public class FloatMapping {
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
             float value,
             FloatPredicate predicate,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return mapper.apply(value);
@@ -231,8 +231,8 @@ public class FloatMapping {
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
             float value,
             FloatPredicate predicate,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -259,7 +259,7 @@ public class FloatMapping {
     /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositive(float value, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(float value, FloatFunction<? extends @Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
     
@@ -281,7 +281,7 @@ public class FloatMapping {
     /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(float value, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(float value, FloatFunction<? extends RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -304,7 +304,7 @@ public class FloatMapping {
     /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(float value, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
     
@@ -329,7 +329,7 @@ public class FloatMapping {
     /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(float value, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -354,7 +354,7 @@ public class FloatMapping {
     /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(float value, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -379,7 +379,7 @@ public class FloatMapping {
     /// @see #mapIfPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(float value, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -408,8 +408,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
             float value,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return mapper.apply(value);
@@ -442,8 +442,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
             float value,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -470,7 +470,7 @@ public class FloatMapping {
     /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegative(float value, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(float value, FloatFunction<? extends @Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
     
@@ -492,7 +492,7 @@ public class FloatMapping {
     /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(float value, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(float value, FloatFunction<? extends RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -515,7 +515,7 @@ public class FloatMapping {
     /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(float value, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
     
@@ -540,7 +540,7 @@ public class FloatMapping {
     /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(float value, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -565,7 +565,7 @@ public class FloatMapping {
     /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(float value, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -590,7 +590,7 @@ public class FloatMapping {
     /// @see #mapIfNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(float value, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -619,8 +619,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
             float value,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return mapper.apply(value);
@@ -653,8 +653,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
             float value,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -681,7 +681,7 @@ public class FloatMapping {
     /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositive(float value, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(float value, FloatFunction<? extends @Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
     
@@ -703,7 +703,7 @@ public class FloatMapping {
     /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(float value, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(float value, FloatFunction<? extends RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -726,7 +726,7 @@ public class FloatMapping {
     /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(float value, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -751,7 +751,7 @@ public class FloatMapping {
     /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(float value, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -776,7 +776,7 @@ public class FloatMapping {
     /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(float value, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -801,7 +801,7 @@ public class FloatMapping {
     /// @see #mapIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(float value, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -830,8 +830,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
             float value,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return mapper.apply(value);
@@ -864,8 +864,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
             float value,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -892,7 +892,7 @@ public class FloatMapping {
     /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegative(float value, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(float value, FloatFunction<? extends @Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
     
@@ -914,7 +914,7 @@ public class FloatMapping {
     /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(float value, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(float value, FloatFunction<? extends RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -937,7 +937,7 @@ public class FloatMapping {
     /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(float value, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -962,7 +962,7 @@ public class FloatMapping {
     /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(float value, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -987,7 +987,7 @@ public class FloatMapping {
     /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(float value, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1012,7 +1012,7 @@ public class FloatMapping {
     /// @see #mapIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(float value, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1041,8 +1041,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
             float value,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return mapper.apply(value);
@@ -1075,8 +1075,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
             float value,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1103,7 +1103,7 @@ public class FloatMapping {
     /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZero(float value, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(float value, FloatFunction<? extends @Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
     
@@ -1125,7 +1125,7 @@ public class FloatMapping {
     /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfZero(float value, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(float value, FloatFunction<? extends RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1148,7 +1148,7 @@ public class FloatMapping {
     /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(float value, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1173,7 +1173,7 @@ public class FloatMapping {
     /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(float value, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1198,7 +1198,7 @@ public class FloatMapping {
     /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(float value, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1223,7 +1223,7 @@ public class FloatMapping {
     /// @see #mapIfZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(float value, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1252,8 +1252,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
             float value,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return mapper.apply(value);
@@ -1286,8 +1286,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
             float value,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1314,7 +1314,7 @@ public class FloatMapping {
     /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZero(float value, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(float value, FloatFunction<? extends @Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
     
@@ -1336,7 +1336,7 @@ public class FloatMapping {
     /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(float value, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(float value, FloatFunction<? extends RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1359,7 +1359,7 @@ public class FloatMapping {
     /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(float value, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(float value, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1384,7 +1384,7 @@ public class FloatMapping {
     /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(float value, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(float value, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1409,7 +1409,7 @@ public class FloatMapping {
     /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(float value, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(float value, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1434,7 +1434,7 @@ public class FloatMapping {
     /// @see #mapIfNotZeroOrThrow(float, FloatFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(float value, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(float value, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1463,8 +1463,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
             float value,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return mapper.apply(value);
@@ -1497,8 +1497,8 @@ public class FloatMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
             float value,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1527,7 +1527,7 @@ public class FloatMapping {
     /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRange(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(float value, float min, float max, FloatFunction<? extends @Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
     
@@ -1551,7 +1551,7 @@ public class FloatMapping {
     /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(float value, float min, float max, FloatFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(float value, float min, float max, FloatFunction<? extends RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1576,7 +1576,7 @@ public class FloatMapping {
     /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(float value, float min, float max, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
     
@@ -1603,7 +1603,7 @@ public class FloatMapping {
     /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(float value, float min, float max, FloatFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(float value, float min, float max, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1630,7 +1630,7 @@ public class FloatMapping {
     /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(float value, float min, float max, FloatFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(float value, float min, float max, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
     
@@ -1657,7 +1657,7 @@ public class FloatMapping {
     /// @see #mapIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(float, float, float, FloatFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(float value, float min, float max, FloatFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(float value, float min, float max, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1690,8 +1690,8 @@ public class FloatMapping {
             float value,
             float min,
             float max,
-            FloatFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return mapper.apply(value);
@@ -1728,8 +1728,8 @@ public class FloatMapping {
             float value,
             float min,
             float max,
-            FloatFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");

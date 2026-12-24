@@ -35,7 +35,7 @@ public class ShortMapping {
     /// @see #mapIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIf(short value, ShortPredicate predicate, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(short value, ShortPredicate predicate, ShortFunction<? extends @Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
     
@@ -58,7 +58,7 @@ public class ShortMapping {
     /// @see #mapIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIf(short value, ShortPredicate predicate, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(short value, ShortPredicate predicate, ShortFunction<? extends RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -82,7 +82,7 @@ public class ShortMapping {
     /// @see #mapIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElse(short value, ShortPredicate predicate, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(short value, ShortPredicate predicate, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
     
@@ -108,7 +108,7 @@ public class ShortMapping {
     /// @see #mapIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElse(short value, ShortPredicate predicate, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(short value, ShortPredicate predicate, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -134,7 +134,7 @@ public class ShortMapping {
     /// @see #mapIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElseGet(short value, ShortPredicate predicate, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(short value, ShortPredicate predicate, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
     
@@ -160,7 +160,7 @@ public class ShortMapping {
     /// @see #mapIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(short, ShortPredicate, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElseGet(short value, ShortPredicate predicate, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(short value, ShortPredicate predicate, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -191,8 +191,8 @@ public class ShortMapping {
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
             short value,
             ShortPredicate predicate,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return mapper.apply(value);
@@ -227,8 +227,8 @@ public class ShortMapping {
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
             short value,
             ShortPredicate predicate,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -255,7 +255,7 @@ public class ShortMapping {
     /// @see #mapIfPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositive(short value, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(short value, ShortFunction<? extends @Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
     
@@ -277,7 +277,7 @@ public class ShortMapping {
     /// @see #mapIfPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(short value, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(short value, ShortFunction<? extends RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -300,7 +300,7 @@ public class ShortMapping {
     /// @see #mapIfPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(short value, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(short value, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
     
@@ -325,7 +325,7 @@ public class ShortMapping {
     /// @see #mapIfPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(short value, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(short value, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -350,7 +350,7 @@ public class ShortMapping {
     /// @see #mapIfPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(short value, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(short value, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -375,7 +375,7 @@ public class ShortMapping {
     /// @see #mapIfPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(short value, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(short value, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -404,8 +404,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
             short value,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return mapper.apply(value);
@@ -438,8 +438,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
             short value,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -466,7 +466,7 @@ public class ShortMapping {
     /// @see #mapIfNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegative(short value, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(short value, ShortFunction<? extends @Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
     
@@ -488,7 +488,7 @@ public class ShortMapping {
     /// @see #mapIfNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(short value, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(short value, ShortFunction<? extends RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -511,7 +511,7 @@ public class ShortMapping {
     /// @see #mapIfNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(short value, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(short value, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
     
@@ -536,7 +536,7 @@ public class ShortMapping {
     /// @see #mapIfNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(short value, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(short value, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -561,7 +561,7 @@ public class ShortMapping {
     /// @see #mapIfNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(short value, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(short value, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -586,7 +586,7 @@ public class ShortMapping {
     /// @see #mapIfNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(short value, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(short value, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -615,8 +615,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
             short value,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return mapper.apply(value);
@@ -649,8 +649,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
             short value,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -677,7 +677,7 @@ public class ShortMapping {
     /// @see #mapIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositive(short value, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(short value, ShortFunction<? extends @Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
     
@@ -699,7 +699,7 @@ public class ShortMapping {
     /// @see #mapIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(short value, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(short value, ShortFunction<? extends RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -722,7 +722,7 @@ public class ShortMapping {
     /// @see #mapIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(short value, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(short value, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -747,7 +747,7 @@ public class ShortMapping {
     /// @see #mapIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(short value, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(short value, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -772,7 +772,7 @@ public class ShortMapping {
     /// @see #mapIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(short value, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(short value, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -797,7 +797,7 @@ public class ShortMapping {
     /// @see #mapIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(short value, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(short value, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -826,8 +826,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
             short value,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return mapper.apply(value);
@@ -860,8 +860,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
             short value,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -888,7 +888,7 @@ public class ShortMapping {
     /// @see #mapIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegative(short value, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(short value, ShortFunction<? extends @Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
     
@@ -910,7 +910,7 @@ public class ShortMapping {
     /// @see #mapIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(short value, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(short value, ShortFunction<? extends RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -933,7 +933,7 @@ public class ShortMapping {
     /// @see #mapIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(short value, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(short value, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -958,7 +958,7 @@ public class ShortMapping {
     /// @see #mapIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(short value, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(short value, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -983,7 +983,7 @@ public class ShortMapping {
     /// @see #mapIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(short value, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(short value, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1008,7 +1008,7 @@ public class ShortMapping {
     /// @see #mapIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(short value, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(short value, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1037,8 +1037,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
             short value,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return mapper.apply(value);
@@ -1071,8 +1071,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
             short value,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1099,7 +1099,7 @@ public class ShortMapping {
     /// @see #mapIfZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZero(short value, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(short value, ShortFunction<? extends @Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
     
@@ -1121,7 +1121,7 @@ public class ShortMapping {
     /// @see #mapIfZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfZero(short value, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(short value, ShortFunction<? extends RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1144,7 +1144,7 @@ public class ShortMapping {
     /// @see #mapIfZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(short value, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(short value, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1169,7 +1169,7 @@ public class ShortMapping {
     /// @see #mapIfZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElse(short value, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(short value, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1194,7 +1194,7 @@ public class ShortMapping {
     /// @see #mapIfZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(short value, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(short value, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1219,7 +1219,7 @@ public class ShortMapping {
     /// @see #mapIfZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(short value, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(short value, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1248,8 +1248,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
             short value,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return mapper.apply(value);
@@ -1282,8 +1282,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
             short value,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1310,7 +1310,7 @@ public class ShortMapping {
     /// @see #mapIfNotZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZero(short value, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(short value, ShortFunction<? extends @Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
     
@@ -1332,7 +1332,7 @@ public class ShortMapping {
     /// @see #mapIfNotZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(short value, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(short value, ShortFunction<? extends RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1355,7 +1355,7 @@ public class ShortMapping {
     /// @see #mapIfNotZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(short value, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(short value, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1380,7 +1380,7 @@ public class ShortMapping {
     /// @see #mapIfNotZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(short value, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(short value, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1405,7 +1405,7 @@ public class ShortMapping {
     /// @see #mapIfNotZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(short value, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(short value, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1430,7 +1430,7 @@ public class ShortMapping {
     /// @see #mapIfNotZeroOrThrow(short, ShortFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(short value, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(short value, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1459,8 +1459,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
             short value,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return mapper.apply(value);
@@ -1493,8 +1493,8 @@ public class ShortMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
             short value,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1523,7 +1523,7 @@ public class ShortMapping {
     /// @see #mapIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRange(short value, short min, short max, ShortFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(short value, short min, short max, ShortFunction<? extends @Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
     
@@ -1547,7 +1547,7 @@ public class ShortMapping {
     /// @see #mapIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(short value, short min, short max, ShortFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(short value, short min, short max, ShortFunction<? extends RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1572,7 +1572,7 @@ public class ShortMapping {
     /// @see #mapIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(short value, short min, short max, ShortFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(short value, short min, short max, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
     
@@ -1599,7 +1599,7 @@ public class ShortMapping {
     /// @see #mapIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(short value, short min, short max, ShortFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(short value, short min, short max, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1626,7 +1626,7 @@ public class ShortMapping {
     /// @see #mapIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(short value, short min, short max, ShortFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(short value, short min, short max, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
     
@@ -1653,7 +1653,7 @@ public class ShortMapping {
     /// @see #mapIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(short, short, short, ShortFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(short value, short min, short max, ShortFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(short value, short min, short max, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1686,8 +1686,8 @@ public class ShortMapping {
             short value,
             short min,
             short max,
-            ShortFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return mapper.apply(value);
@@ -1724,8 +1724,8 @@ public class ShortMapping {
             short value,
             short min,
             short max,
-            ShortFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");

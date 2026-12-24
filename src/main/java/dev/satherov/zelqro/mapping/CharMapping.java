@@ -39,7 +39,7 @@ public class CharMapping {
     /// @see #mapIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIf(char value, CharPredicate predicate, CharFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(char value, CharPredicate predicate, CharFunction<? extends @Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
     
@@ -62,7 +62,7 @@ public class CharMapping {
     /// @see #mapIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIf(char value, CharPredicate predicate, CharFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(char value, CharPredicate predicate, CharFunction<? extends RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -86,7 +86,7 @@ public class CharMapping {
     /// @see #mapIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElse(char value, CharPredicate predicate, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(char value, CharPredicate predicate, CharFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
     
@@ -112,7 +112,7 @@ public class CharMapping {
     /// @see #mapIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElse(char value, CharPredicate predicate, CharFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(char value, CharPredicate predicate, CharFunction<? extends RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -138,7 +138,7 @@ public class CharMapping {
     /// @see #mapIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElseGet(char value, CharPredicate predicate, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(char value, CharPredicate predicate, CharFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
     
@@ -164,7 +164,7 @@ public class CharMapping {
     /// @see #mapIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(char, CharPredicate, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElseGet(char value, CharPredicate predicate, CharFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(char value, CharPredicate predicate, CharFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -195,8 +195,8 @@ public class CharMapping {
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
             char value,
             CharPredicate predicate,
-            CharFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (!predicate.test(value)) {
             throw exception.get();
@@ -231,8 +231,8 @@ public class CharMapping {
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
             char value,
             CharPredicate predicate,
-            CharFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (!predicate.test(value)) {
             throw exception.get();
@@ -259,7 +259,7 @@ public class CharMapping {
     /// @see #mapIfZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZero(char value, CharFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(char value, CharFunction<? extends @Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
     
@@ -281,7 +281,7 @@ public class CharMapping {
     /// @see #mapIfZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfZero(char value, CharFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(char value, CharFunction<? extends RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -304,7 +304,7 @@ public class CharMapping {
     /// @see #mapIfZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(char value, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(char value, CharFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
     
@@ -329,7 +329,7 @@ public class CharMapping {
     /// @see #mapIfZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElse(char value, CharFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(char value, CharFunction<? extends RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -354,7 +354,7 @@ public class CharMapping {
     /// @see #mapIfZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(char value, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(char value, CharFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -379,7 +379,7 @@ public class CharMapping {
     /// @see #mapIfZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(char value, CharFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(char value, CharFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -408,8 +408,8 @@ public class CharMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
             char value,
-            CharFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             throw exception.get();
@@ -442,8 +442,8 @@ public class CharMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
             char value,
-            CharFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             throw exception.get();
@@ -470,7 +470,7 @@ public class CharMapping {
     /// @see #mapIfNotZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZero(char value, CharFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(char value, CharFunction<? extends @Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
     
@@ -492,7 +492,7 @@ public class CharMapping {
     /// @see #mapIfNotZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(char value, CharFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(char value, CharFunction<? extends RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -515,7 +515,7 @@ public class CharMapping {
     /// @see #mapIfNotZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(char value, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(char value, CharFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
     
@@ -540,7 +540,7 @@ public class CharMapping {
     /// @see #mapIfNotZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(char value, CharFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(char value, CharFunction<? extends RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -565,7 +565,7 @@ public class CharMapping {
     /// @see #mapIfNotZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(char value, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(char value, CharFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -590,7 +590,7 @@ public class CharMapping {
     /// @see #mapIfNotZeroOrThrow(char, CharFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(char, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(char value, CharFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(char value, CharFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -619,8 +619,8 @@ public class CharMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
             char value,
-            CharFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             throw exception.get();
@@ -653,8 +653,8 @@ public class CharMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
             char value,
-            CharFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             throw exception.get();
@@ -683,7 +683,7 @@ public class CharMapping {
     /// @see #mapIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRange(char value, char min, char max, CharFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(char value, char min, char max, CharFunction<? extends @Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
     
@@ -707,7 +707,7 @@ public class CharMapping {
     /// @see #mapIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(char value, char min, char max, CharFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(char value, char min, char max, CharFunction<? extends RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -732,7 +732,7 @@ public class CharMapping {
     /// @see #mapIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(char value, char min, char max, CharFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(char value, char min, char max, CharFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
     
@@ -759,7 +759,7 @@ public class CharMapping {
     /// @see #mapIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(char value, char min, char max, CharFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(char value, char min, char max, CharFunction<? extends RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -786,7 +786,7 @@ public class CharMapping {
     /// @see #mapIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(char value, char min, char max, CharFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(char value, char min, char max, CharFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
     
@@ -813,7 +813,7 @@ public class CharMapping {
     /// @see #mapIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(char, char, char, CharFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(char value, char min, char max, CharFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(char value, char min, char max, CharFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -846,8 +846,8 @@ public class CharMapping {
             char value,
             char min,
             char max,
-            CharFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < min || value > max) {
             throw exception.get();
@@ -884,8 +884,8 @@ public class CharMapping {
             char value,
             char min,
             char max,
-            CharFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            CharFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < min || value > max) {
             throw exception.get();

@@ -2,7 +2,6 @@ package dev.satherov.zelqro.mapping;
 
 import lombok.experimental.UtilityClass;
 
-import dev.satherov.zelqro.function.IntFunction;
 import dev.satherov.zelqro.utils.StringUtils;
 
 import org.jspecify.annotations.Nullable;
@@ -11,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.function.IntFunction;
 import java.util.function.Predicate;
 
 ///

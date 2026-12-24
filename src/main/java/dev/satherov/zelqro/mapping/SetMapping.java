@@ -2,8 +2,6 @@ package dev.satherov.zelqro.mapping;
 
 import lombok.experimental.UtilityClass;
 
-import dev.satherov.zelqro.function.IntFunction;
-
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 
@@ -12,6 +10,7 @@ import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.function.IntFunction;
 import java.util.function.Predicate;
 
 ///

@@ -5,28 +5,29 @@ import lombok.experimental.UtilityClass;
 import dev.satherov.zelqro.function.ToBooleanFunction;
 import dev.satherov.zelqro.function.ToByteFunction;
 import dev.satherov.zelqro.function.ToCharFunction;
-import dev.satherov.zelqro.function.ToDoubleFunction;
 import dev.satherov.zelqro.function.ToFloatFunction;
-import dev.satherov.zelqro.function.ToIntFunction;
-import dev.satherov.zelqro.function.ToLongFunction;
 import dev.satherov.zelqro.function.ToShortFunction;
-import dev.satherov.zelqro.supplier.BooleanSupplier;
 import dev.satherov.zelqro.supplier.ByteSupplier;
 import dev.satherov.zelqro.supplier.CharSupplier;
-import dev.satherov.zelqro.supplier.DoubleSupplier;
 import dev.satherov.zelqro.supplier.FloatSupplier;
-import dev.satherov.zelqro.supplier.IntSupplier;
-import dev.satherov.zelqro.supplier.LongSupplier;
 import dev.satherov.zelqro.supplier.ShortSupplier;
+import dev.satherov.zelqro.utils.ReflectionUtils;
 
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
+import java.util.function.DoubleSupplier;
 import java.util.function.Function;
+import java.util.function.IntSupplier;
+import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.function.ToDoubleFunction;
+import java.util.function.ToIntFunction;
+import java.util.function.ToLongFunction;
 
 ///
 /// Maps values that may be `null` to new values.
@@ -154,7 +155,7 @@ public class ObjectMapping {
     public static <INPUT, RESULT> @Nullable RESULT mapOrElseGet(
             @Nullable INPUT value,
             Function<? super INPUT, ? extends @Nullable RESULT> mapper,
-            Supplier<@Nullable RESULT> orElse
+            Supplier<? extends @Nullable RESULT> orElse
     ) {
         return value == null ? orElse.get() : mapper.apply(value);
     }
@@ -180,7 +181,7 @@ public class ObjectMapping {
     /// @see #mapOrThrow(Object, Function, Supplier)
     /// @see #mapNonNullOrThrow(Object, Function, Supplier)
     ///
-    public static <INPUT, RESULT> RESULT mapNonNullOrElseGet(@Nullable INPUT value, Function<? super INPUT, ? extends RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <INPUT, RESULT> RESULT mapNonNullOrElseGet(@Nullable INPUT value, Function<? super INPUT, ? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == null ?
                 Objects.requireNonNull(orElse.get()) :
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -211,7 +212,7 @@ public class ObjectMapping {
     public static <INPUT, RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapOrThrow(
             @Nullable INPUT value,
             Function<? super INPUT, ? extends @Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.apply(value);
@@ -246,7 +247,7 @@ public class ObjectMapping {
     public static <INPUT, RESULT, EXCEPTION extends Throwable> RESULT mapNonNullOrThrow(
             @Nullable INPUT value,
             Function<? super INPUT, ? extends RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -403,7 +404,7 @@ public class ObjectMapping {
             @Nullable INPUT value,
             Predicate<? super INPUT> predicate,
             Function<? super INPUT, ? extends @Nullable RESULT> mapper,
-            Supplier<@Nullable RESULT> orElse
+            Supplier<? extends @Nullable RESULT> orElse
     ) {
         return (value != null && predicate.test(value)) ? mapper.apply(value) : orElse.get();
     }
@@ -434,7 +435,7 @@ public class ObjectMapping {
             @Nullable INPUT value,
             Predicate<? super INPUT> predicate,
             Function<? super INPUT, ? extends RESULT> mapper,
-            Supplier<RESULT> orElse
+            Supplier<? extends RESULT> orElse
     ) {
         return (value != null && predicate.test(value)) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
@@ -468,7 +469,7 @@ public class ObjectMapping {
             @Nullable INPUT value,
             Predicate<? super INPUT> predicate,
             Function<? super INPUT, ? extends @Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null && predicate.test(value)) {
             return mapper.apply(value);
@@ -505,7 +506,7 @@ public class ObjectMapping {
             @Nullable INPUT value,
             Predicate<? super INPUT> predicate,
             Function<? super INPUT, ? extends RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null && predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -520,7 +521,7 @@ public class ObjectMapping {
     /// Maps the given value to a new value using the given mapper function if the value is an instance of the given type.
     ///
     /// @param value  The value to map.
-    /// @param type   The type to check against.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper The mapper function.
     ///
     /// @return The mapped value, or `null` if the value is not an instance of the given type.
@@ -535,14 +536,15 @@ public class ObjectMapping {
     ///
     @Contract("null, _, _ -> null")
     public static <INPUT, RESULT> @Nullable RESULT mapIfInstanceOf(@Nullable Object value, Class<INPUT> type, Function<? super INPUT, ? extends @Nullable RESULT> mapper) {
-        return type.isInstance(value) ? mapper.apply(type.cast(value)) : null;
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.apply(wrapper.cast(value)) : null;
     }
     
     ///
     /// Maps the given value to a new value using the given mapper function if the value is an instance of the given type.
     ///
     /// @param value  The value to map.
-    /// @param type   The type to check against.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper The mapper function.
     ///
     /// @return The mapped value, or `null` if the value is not an instance of the given type.
@@ -559,7 +561,8 @@ public class ObjectMapping {
     ///
     @Contract("null, _, _ -> null")
     public static <INPUT, RESULT> @Nullable RESULT mapNonNullIfInstanceOf(@Nullable Object value, Class<INPUT> type, Function<? super INPUT, ? extends RESULT> mapper) {
-        return type.isInstance(value) ? Objects.requireNonNull(mapper.apply(type.cast(value)), "Mapper function must not return null") : null;
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? Objects.requireNonNull(mapper.apply(wrapper.cast(value)), "Mapper function must not return null") : null;
     }
     
     ///
@@ -568,7 +571,7 @@ public class ObjectMapping {
     /// If the value is not an instance of the given type, `orElse` will be returned instead.
     ///
     /// @param value  The value to map.
-    /// @param type   The type to check against.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper The mapper function.
     /// @param orElse The value to return if the value is not an instance of the given type.
     ///
@@ -589,7 +592,8 @@ public class ObjectMapping {
             Function<? super INPUT, ? extends @Nullable RESULT> mapper,
             @Nullable RESULT orElse
     ) {
-        return type.isInstance(value) ? mapper.apply(type.cast(value)) : orElse;
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.apply(wrapper.cast(value)) : orElse;
     }
     
     ///
@@ -598,7 +602,7 @@ public class ObjectMapping {
     /// If the value is not an instance of the given type, `orElse` will be returned instead.
     ///
     /// @param value  The value to map.
-    /// @param type   The type to check against.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper The mapper function.
     /// @param orElse The value to return if the value is not an instance of the given type.
     ///
@@ -616,8 +620,9 @@ public class ObjectMapping {
     ///
     @Contract("null, _, _, _ -> param4")
     public static <INPUT, RESULT> RESULT mapNonNullIfInstanceOfOrElse(@Nullable Object value, Class<INPUT> type, Function<? super INPUT, ? extends RESULT> mapper, RESULT orElse) {
-        return type.isInstance(value) ?
-                Objects.requireNonNull(mapper.apply(type.cast(value)), "Mapper function must not return null") :
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ?
+                Objects.requireNonNull(mapper.apply(wrapper.cast(value)), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
     }
     
@@ -627,7 +632,7 @@ public class ObjectMapping {
     /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
     ///
     /// @param value  The value to map.
-    /// @param type   The type to check against.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper The mapper function.
     /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
     ///
@@ -645,9 +650,10 @@ public class ObjectMapping {
             @Nullable Object value,
             Class<INPUT> type,
             Function<? super INPUT, ? extends @Nullable RESULT> mapper,
-            Supplier<@Nullable RESULT> orElse
+            Supplier<? extends @Nullable RESULT> orElse
     ) {
-        return type.isInstance(value) ? mapper.apply(type.cast(value)) : orElse.get();
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ? mapper.apply(wrapper.cast(value)) : orElse.get();
     }
     
     ///
@@ -656,7 +662,7 @@ public class ObjectMapping {
     /// If the value is not an instance of the given type, the value of `orElse` will be returned instead.
     ///
     /// @param value  The value to map.
-    /// @param type   The type to check against.
+    /// @param type   The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper The mapper function.
     /// @param orElse The supplier of the value to return if the value is not an instance of the given type.
     ///
@@ -676,10 +682,11 @@ public class ObjectMapping {
             @Nullable Object value,
             Class<INPUT> type,
             Function<? super INPUT, ? extends RESULT> mapper,
-            Supplier<RESULT> orElse
+            Supplier<? extends RESULT> orElse
     ) {
-        return type.isInstance(value) ?
-                Objects.requireNonNull(mapper.apply(type.cast(value)), "Mapper function must not return null") :
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        return wrapper.isInstance(value) ?
+                Objects.requireNonNull(mapper.apply(wrapper.cast(value)), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
     }
     
@@ -689,7 +696,7 @@ public class ObjectMapping {
     /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
     ///
     /// @param value     The value to map.
-    /// @param type      The type to check against.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper    The mapper function.
     /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
     ///
@@ -710,10 +717,11 @@ public class ObjectMapping {
             @Nullable Object value,
             Class<INPUT> type,
             Function<? super INPUT, ? extends @Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
-        if (type.isInstance(value)) {
-            return mapper.apply(type.cast(value));
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return mapper.apply(wrapper.cast(value));
         }
         
         throw exception.get();
@@ -725,7 +733,7 @@ public class ObjectMapping {
     /// If the value is not an instance of the given type, the exception of `exception` will be thrown instead.
     ///
     /// @param value     The value to map.
-    /// @param type      The type to check against.
+    /// @param type      The type to check against, where a primitive type stands for its wrapper type.
     /// @param mapper    The mapper function.
     /// @param exception The supplier of the exception to throw if the value is not an instance of the given type.
     ///
@@ -747,10 +755,11 @@ public class ObjectMapping {
             @Nullable Object value,
             Class<INPUT> type,
             Function<? super INPUT, ? extends RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
-        if (type.isInstance(value)) {
-            return Objects.requireNonNull(mapper.apply(type.cast(value)), "Mapper function must not return null");
+        Class<INPUT> wrapper = ReflectionUtils.getWrapperType(type);
+        if (wrapper.isInstance(value)) {
+            return Objects.requireNonNull(mapper.apply(wrapper.cast(value)), "Mapper function must not return null");
         }
         
         throw exception.get();
@@ -815,7 +824,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> boolean mapToBooleanOrThrow(
             @Nullable INPUT value,
             ToBooleanFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsBoolean(value);
@@ -881,7 +890,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> byte mapToByteOrThrow(
             @Nullable INPUT value,
             ToByteFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsByte(value);
@@ -947,7 +956,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> short mapToShortOrThrow(
             @Nullable INPUT value,
             ToShortFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsShort(value);
@@ -1013,7 +1022,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> char mapToCharOrThrow(
             @Nullable INPUT value,
             ToCharFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsChar(value);
@@ -1079,7 +1088,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> int mapToIntOrThrow(
             @Nullable INPUT value,
             ToIntFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsInt(value);
@@ -1145,7 +1154,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> long mapToLongOrThrow(
             @Nullable INPUT value,
             ToLongFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsLong(value);
@@ -1211,7 +1220,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> float mapToFloatOrThrow(
             @Nullable INPUT value,
             ToFloatFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsFloat(value);
@@ -1277,7 +1286,7 @@ public class ObjectMapping {
     public static <INPUT, EXCEPTION extends Throwable> double mapToDoubleOrThrow(
             @Nullable INPUT value,
             ToDoubleFunction<? super INPUT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != null) {
             return mapper.applyAsDouble(value);

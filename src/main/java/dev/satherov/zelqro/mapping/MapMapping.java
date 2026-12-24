@@ -2,8 +2,6 @@ package dev.satherov.zelqro.mapping;
 
 import lombok.experimental.UtilityClass;
 
-import dev.satherov.zelqro.function.IntFunction;
-
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 
@@ -16,6 +14,7 @@ import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
+import java.util.function.IntFunction;
 
 ///
 /// Maps the keys, values, or entries of a map to new values.

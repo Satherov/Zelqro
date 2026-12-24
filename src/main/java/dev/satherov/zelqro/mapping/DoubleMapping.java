@@ -2,12 +2,11 @@ package dev.satherov.zelqro.mapping;
 
 import lombok.experimental.UtilityClass;
 
-import dev.satherov.zelqro.function.DoubleFunction;
-import dev.satherov.zelqro.predicate.DoublePredicate;
-
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.function.DoubleFunction;
+import java.util.function.DoublePredicate;
 import java.util.function.Supplier;
 
 ///
@@ -39,7 +38,7 @@ public class DoubleMapping {
     /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIf(double value, DoublePredicate predicate, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(double value, DoublePredicate predicate, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
     
@@ -62,7 +61,7 @@ public class DoubleMapping {
     /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIf(double value, DoublePredicate predicate, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(double value, DoublePredicate predicate, DoubleFunction<? extends RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -86,7 +85,7 @@ public class DoubleMapping {
     /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElse(double value, DoublePredicate predicate, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(double value, DoublePredicate predicate, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
     
@@ -112,7 +111,7 @@ public class DoubleMapping {
     /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElse(double value, DoublePredicate predicate, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(double value, DoublePredicate predicate, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -138,7 +137,7 @@ public class DoubleMapping {
     /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
     
@@ -164,7 +163,7 @@ public class DoubleMapping {
     /// @see #mapIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(double, DoublePredicate, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(double value, DoublePredicate predicate, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -195,8 +194,8 @@ public class DoubleMapping {
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
             double value,
             DoublePredicate predicate,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return mapper.apply(value);
@@ -231,8 +230,8 @@ public class DoubleMapping {
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
             double value,
             DoublePredicate predicate,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -259,7 +258,7 @@ public class DoubleMapping {
     /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositive(double value, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(double value, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
     
@@ -281,7 +280,7 @@ public class DoubleMapping {
     /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(double value, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(double value, DoubleFunction<? extends RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -304,7 +303,7 @@ public class DoubleMapping {
     /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(double value, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
     
@@ -329,7 +328,7 @@ public class DoubleMapping {
     /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(double value, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -354,7 +353,7 @@ public class DoubleMapping {
     /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(double value, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -379,7 +378,7 @@ public class DoubleMapping {
     /// @see #mapIfPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(double value, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -408,8 +407,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
             double value,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return mapper.apply(value);
@@ -442,8 +441,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
             double value,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -470,7 +469,7 @@ public class DoubleMapping {
     /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegative(double value, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(double value, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
     
@@ -492,7 +491,7 @@ public class DoubleMapping {
     /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(double value, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(double value, DoubleFunction<? extends RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -515,7 +514,7 @@ public class DoubleMapping {
     /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(double value, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
     
@@ -540,7 +539,7 @@ public class DoubleMapping {
     /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(double value, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -565,7 +564,7 @@ public class DoubleMapping {
     /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(double value, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -590,7 +589,7 @@ public class DoubleMapping {
     /// @see #mapIfNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(double value, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -619,8 +618,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
             double value,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return mapper.apply(value);
@@ -653,8 +652,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
             double value,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -681,7 +680,7 @@ public class DoubleMapping {
     /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositive(double value, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(double value, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
     
@@ -703,7 +702,7 @@ public class DoubleMapping {
     /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(double value, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(double value, DoubleFunction<? extends RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -726,7 +725,7 @@ public class DoubleMapping {
     /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(double value, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -751,7 +750,7 @@ public class DoubleMapping {
     /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(double value, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -776,7 +775,7 @@ public class DoubleMapping {
     /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(double value, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -801,7 +800,7 @@ public class DoubleMapping {
     /// @see #mapIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(double value, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -830,8 +829,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
             double value,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return mapper.apply(value);
@@ -864,8 +863,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
             double value,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -892,7 +891,7 @@ public class DoubleMapping {
     /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegative(double value, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(double value, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
     
@@ -914,7 +913,7 @@ public class DoubleMapping {
     /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(double value, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(double value, DoubleFunction<? extends RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -937,7 +936,7 @@ public class DoubleMapping {
     /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(double value, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -962,7 +961,7 @@ public class DoubleMapping {
     /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(double value, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -987,7 +986,7 @@ public class DoubleMapping {
     /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(double value, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1012,7 +1011,7 @@ public class DoubleMapping {
     /// @see #mapIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(double value, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1041,8 +1040,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
             double value,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return mapper.apply(value);
@@ -1075,8 +1074,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
             double value,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1103,7 +1102,7 @@ public class DoubleMapping {
     /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZero(double value, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(double value, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
     
@@ -1125,7 +1124,7 @@ public class DoubleMapping {
     /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfZero(double value, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(double value, DoubleFunction<? extends RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1148,7 +1147,7 @@ public class DoubleMapping {
     /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(double value, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1173,7 +1172,7 @@ public class DoubleMapping {
     /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(double value, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1198,7 +1197,7 @@ public class DoubleMapping {
     /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(double value, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1223,7 +1222,7 @@ public class DoubleMapping {
     /// @see #mapIfZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(double value, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1252,8 +1251,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
             double value,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return mapper.apply(value);
@@ -1286,8 +1285,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
             double value,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1314,7 +1313,7 @@ public class DoubleMapping {
     /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZero(double value, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(double value, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
     
@@ -1336,7 +1335,7 @@ public class DoubleMapping {
     /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(double value, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(double value, DoubleFunction<? extends RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1359,7 +1358,7 @@ public class DoubleMapping {
     /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(double value, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(double value, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1384,7 +1383,7 @@ public class DoubleMapping {
     /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(double value, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(double value, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1409,7 +1408,7 @@ public class DoubleMapping {
     /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(double value, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(double value, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1434,7 +1433,7 @@ public class DoubleMapping {
     /// @see #mapIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(double value, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(double value, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1463,8 +1462,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
             double value,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return mapper.apply(value);
@@ -1497,8 +1496,8 @@ public class DoubleMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
             double value,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1527,7 +1526,7 @@ public class DoubleMapping {
     /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRange(double value, double min, double max, DoubleFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(double value, double min, double max, DoubleFunction<? extends @Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
     
@@ -1551,7 +1550,7 @@ public class DoubleMapping {
     /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(double value, double min, double max, DoubleFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(double value, double min, double max, DoubleFunction<? extends RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1576,7 +1575,7 @@ public class DoubleMapping {
     /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(double value, double min, double max, DoubleFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(double value, double min, double max, DoubleFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
     
@@ -1603,7 +1602,7 @@ public class DoubleMapping {
     /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(double value, double min, double max, DoubleFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(double value, double min, double max, DoubleFunction<? extends RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1630,7 +1629,7 @@ public class DoubleMapping {
     /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
     
@@ -1657,7 +1656,7 @@ public class DoubleMapping {
     /// @see #mapIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(double, double, double, DoubleFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(double value, double min, double max, DoubleFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1690,8 +1689,8 @@ public class DoubleMapping {
             double value,
             double min,
             double max,
-            DoubleFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return mapper.apply(value);
@@ -1728,8 +1727,8 @@ public class DoubleMapping {
             double value,
             double min,
             double max,
-            DoubleFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            DoubleFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");

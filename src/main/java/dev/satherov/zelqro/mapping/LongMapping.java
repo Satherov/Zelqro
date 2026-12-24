@@ -2,12 +2,11 @@ package dev.satherov.zelqro.mapping;
 
 import lombok.experimental.UtilityClass;
 
-import dev.satherov.zelqro.function.LongFunction;
-import dev.satherov.zelqro.predicate.LongPredicate;
-
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.function.LongFunction;
+import java.util.function.LongPredicate;
 import java.util.function.Supplier;
 
 ///
@@ -35,7 +34,7 @@ public class LongMapping {
     /// @see #mapIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIf(long value, LongPredicate predicate, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIf(long value, LongPredicate predicate, LongFunction<? extends @Nullable RESULT> mapper) {
         return predicate.test(value) ? mapper.apply(value) : null;
     }
     
@@ -58,7 +57,7 @@ public class LongMapping {
     /// @see #mapIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIf(long value, LongPredicate predicate, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIf(long value, LongPredicate predicate, LongFunction<? extends RESULT> mapper) {
         return predicate.test(value) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -82,7 +81,7 @@ public class LongMapping {
     /// @see #mapIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElse(long value, LongPredicate predicate, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElse(long value, LongPredicate predicate, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse;
     }
     
@@ -108,7 +107,7 @@ public class LongMapping {
     /// @see #mapIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElse(long value, LongPredicate predicate, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElse(long value, LongPredicate predicate, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -134,7 +133,7 @@ public class LongMapping {
     /// @see #mapIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfOrElseGet(long value, LongPredicate predicate, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfOrElseGet(long value, LongPredicate predicate, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return predicate.test(value) ? mapper.apply(value) : orElse.get();
     }
     
@@ -160,7 +159,7 @@ public class LongMapping {
     /// @see #mapIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     /// @see #mapNonNullIfOrThrow(long, LongPredicate, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfOrElseGet(long value, LongPredicate predicate, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfOrElseGet(long value, LongPredicate predicate, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return predicate.test(value) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -191,8 +190,8 @@ public class LongMapping {
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfOrThrow(
             long value,
             LongPredicate predicate,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return mapper.apply(value);
@@ -227,8 +226,8 @@ public class LongMapping {
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfOrThrow(
             long value,
             LongPredicate predicate,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (predicate.test(value)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -255,7 +254,7 @@ public class LongMapping {
     /// @see #mapIfPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositive(long value, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfPositive(long value, LongFunction<? extends @Nullable RESULT> mapper) {
         return value > 0 ? mapper.apply(value) : null;
     }
     
@@ -277,7 +276,7 @@ public class LongMapping {
     /// @see #mapIfPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(long value, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfPositive(long value, LongFunction<? extends RESULT> mapper) {
         return value > 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -300,7 +299,7 @@ public class LongMapping {
     /// @see #mapIfPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(long value, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElse(long value, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value > 0 ? mapper.apply(value) : orElse;
     }
     
@@ -325,7 +324,7 @@ public class LongMapping {
     /// @see #mapIfPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(long value, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElse(long value, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -350,7 +349,7 @@ public class LongMapping {
     /// @see #mapIfPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(long value, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfPositiveOrElseGet(long value, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value > 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -375,7 +374,7 @@ public class LongMapping {
     /// @see #mapIfPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(long value, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfPositiveOrElseGet(long value, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value > 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -404,8 +403,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfPositiveOrThrow(
             long value,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return mapper.apply(value);
@@ -438,8 +437,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfPositiveOrThrow(
             long value,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value > 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -466,7 +465,7 @@ public class LongMapping {
     /// @see #mapIfNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegative(long value, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNegative(long value, LongFunction<? extends @Nullable RESULT> mapper) {
         return value < 0 ? mapper.apply(value) : null;
     }
     
@@ -488,7 +487,7 @@ public class LongMapping {
     /// @see #mapIfNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(long value, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNegative(long value, LongFunction<? extends RESULT> mapper) {
         return value < 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -511,7 +510,7 @@ public class LongMapping {
     /// @see #mapIfNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(long value, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElse(long value, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value < 0 ? mapper.apply(value) : orElse;
     }
     
@@ -536,7 +535,7 @@ public class LongMapping {
     /// @see #mapIfNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(long value, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElse(long value, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -561,7 +560,7 @@ public class LongMapping {
     /// @see #mapIfNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(long value, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNegativeOrElseGet(long value, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value < 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -586,7 +585,7 @@ public class LongMapping {
     /// @see #mapIfNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(long value, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNegativeOrElseGet(long value, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value < 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -615,8 +614,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNegativeOrThrow(
             long value,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return mapper.apply(value);
@@ -649,8 +648,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNegativeOrThrow(
             long value,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value < 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -677,7 +676,7 @@ public class LongMapping {
     /// @see #mapIfNotPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositive(long value, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositive(long value, LongFunction<? extends @Nullable RESULT> mapper) {
         return value <= 0 ? mapper.apply(value) : null;
     }
     
@@ -699,7 +698,7 @@ public class LongMapping {
     /// @see #mapIfNotPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(long value, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotPositive(long value, LongFunction<? extends RESULT> mapper) {
         return value <= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -722,7 +721,7 @@ public class LongMapping {
     /// @see #mapIfNotPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(long value, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElse(long value, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value <= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -747,7 +746,7 @@ public class LongMapping {
     /// @see #mapIfNotPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(long value, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElse(long value, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -772,7 +771,7 @@ public class LongMapping {
     /// @see #mapIfNotPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(long value, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotPositiveOrElseGet(long value, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value <= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -797,7 +796,7 @@ public class LongMapping {
     /// @see #mapIfNotPositiveOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotPositiveOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(long value, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotPositiveOrElseGet(long value, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value <= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -826,8 +825,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotPositiveOrThrow(
             long value,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return mapper.apply(value);
@@ -860,8 +859,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotPositiveOrThrow(
             long value,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value <= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -888,7 +887,7 @@ public class LongMapping {
     /// @see #mapIfNotNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegative(long value, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegative(long value, LongFunction<? extends @Nullable RESULT> mapper) {
         return value >= 0 ? mapper.apply(value) : null;
     }
     
@@ -910,7 +909,7 @@ public class LongMapping {
     /// @see #mapIfNotNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(long value, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotNegative(long value, LongFunction<? extends RESULT> mapper) {
         return value >= 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -933,7 +932,7 @@ public class LongMapping {
     /// @see #mapIfNotNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(long value, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElse(long value, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value >= 0 ? mapper.apply(value) : orElse;
     }
     
@@ -958,7 +957,7 @@ public class LongMapping {
     /// @see #mapIfNotNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(long value, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElse(long value, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -983,7 +982,7 @@ public class LongMapping {
     /// @see #mapIfNotNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(long value, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotNegativeOrElseGet(long value, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value >= 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1008,7 +1007,7 @@ public class LongMapping {
     /// @see #mapIfNotNegativeOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotNegativeOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(long value, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotNegativeOrElseGet(long value, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value >= 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1037,8 +1036,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotNegativeOrThrow(
             long value,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return mapper.apply(value);
@@ -1071,8 +1070,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotNegativeOrThrow(
             long value,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1099,7 +1098,7 @@ public class LongMapping {
     /// @see #mapIfZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZero(long value, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfZero(long value, LongFunction<? extends @Nullable RESULT> mapper) {
         return value == 0 ? mapper.apply(value) : null;
     }
     
@@ -1121,7 +1120,7 @@ public class LongMapping {
     /// @see #mapIfZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfZero(long value, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfZero(long value, LongFunction<? extends RESULT> mapper) {
         return value == 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1144,7 +1143,7 @@ public class LongMapping {
     /// @see #mapIfZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(long value, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElse(long value, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value == 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1169,7 +1168,7 @@ public class LongMapping {
     /// @see #mapIfZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElse(long value, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElse(long value, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1194,7 +1193,7 @@ public class LongMapping {
     /// @see #mapIfZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(long value, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfZeroOrElseGet(long value, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value == 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1219,7 +1218,7 @@ public class LongMapping {
     /// @see #mapIfZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(long value, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfZeroOrElseGet(long value, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value == 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1248,8 +1247,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfZeroOrThrow(
             long value,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return mapper.apply(value);
@@ -1282,8 +1281,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfZeroOrThrow(
             long value,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value == 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1310,7 +1309,7 @@ public class LongMapping {
     /// @see #mapIfNotZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZero(long value, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfNotZero(long value, LongFunction<? extends @Nullable RESULT> mapper) {
         return value != 0 ? mapper.apply(value) : null;
     }
     
@@ -1332,7 +1331,7 @@ public class LongMapping {
     /// @see #mapIfNotZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(long value, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotZero(long value, LongFunction<? extends RESULT> mapper) {
         return value != 0 ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1355,7 +1354,7 @@ public class LongMapping {
     /// @see #mapIfNotZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(long value, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElse(long value, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value != 0 ? mapper.apply(value) : orElse;
     }
     
@@ -1380,7 +1379,7 @@ public class LongMapping {
     /// @see #mapIfNotZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(long value, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElse(long value, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1405,7 +1404,7 @@ public class LongMapping {
     /// @see #mapIfNotZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(long value, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfNotZeroOrElseGet(long value, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value != 0 ? mapper.apply(value) : orElse.get();
     }
     
@@ -1430,7 +1429,7 @@ public class LongMapping {
     /// @see #mapIfNotZeroOrThrow(long, LongFunction, Supplier)
     /// @see #mapNonNullIfNotZeroOrThrow(long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(long value, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfNotZeroOrElseGet(long value, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value != 0 ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1459,8 +1458,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotZeroOrThrow(
             long value,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return mapper.apply(value);
@@ -1493,8 +1492,8 @@ public class LongMapping {
     ///
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotZeroOrThrow(
             long value,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value != 0) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
@@ -1523,7 +1522,7 @@ public class LongMapping {
     /// @see #mapIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRange(long value, long min, long max, LongFunction<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfInRange(long value, long min, long max, LongFunction<? extends @Nullable RESULT> mapper) {
         return (value >= min && value <= max) ? mapper.apply(value) : null;
     }
     
@@ -1547,7 +1546,7 @@ public class LongMapping {
     /// @see #mapIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(long value, long min, long max, LongFunction<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfInRange(long value, long min, long max, LongFunction<? extends RESULT> mapper) {
         return (value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
     }
     
@@ -1572,7 +1571,7 @@ public class LongMapping {
     /// @see #mapIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(long value, long min, long max, LongFunction<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElse(long value, long min, long max, LongFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse;
     }
     
@@ -1599,7 +1598,7 @@ public class LongMapping {
     /// @see #mapIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(long value, long min, long max, LongFunction<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElse(long value, long min, long max, LongFunction<? extends RESULT> mapper, RESULT orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -1626,7 +1625,7 @@ public class LongMapping {
     /// @see #mapIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(long value, long min, long max, LongFunction<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfInRangeOrElseGet(long value, long min, long max, LongFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return (value >= min && value <= max) ? mapper.apply(value) : orElse.get();
     }
     
@@ -1653,7 +1652,7 @@ public class LongMapping {
     /// @see #mapIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     /// @see #mapNonNullIfInRangeOrThrow(long, long, long, LongFunction, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(long value, long min, long max, LongFunction<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfInRangeOrElseGet(long value, long min, long max, LongFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return (value >= min && value <= max) ?
                 Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -1686,8 +1685,8 @@ public class LongMapping {
             long value,
             long min,
             long max,
-            LongFunction<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return mapper.apply(value);
@@ -1724,8 +1723,8 @@ public class LongMapping {
             long value,
             long min,
             long max,
-            LongFunction<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            LongFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");

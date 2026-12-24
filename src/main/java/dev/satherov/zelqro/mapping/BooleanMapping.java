@@ -65,7 +65,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfTrueOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("false, _ -> null")
-    public static <RESULT> @Nullable RESULT mapIfTrue(boolean value, Supplier<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfTrue(boolean value, Supplier<? extends @Nullable RESULT> mapper) {
         return value ? mapper.get() : null;
     }
     
@@ -90,7 +90,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfTrueOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("false, _ -> null; true, _ -> !null")
-    public static <RESULT> @Nullable RESULT mapNonNullIfTrue(boolean value, Supplier<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfTrue(boolean value, Supplier<? extends RESULT> mapper) {
         return value ? Objects.requireNonNull(mapper.get(), "Mapper function must not return null") : null;
     }
     
@@ -116,7 +116,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfTrueOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("false, _, _ -> param3")
-    public static <RESULT> @Nullable RESULT mapIfTrueOrElse(boolean value, Supplier<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfTrueOrElse(boolean value, Supplier<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return value ? mapper.get() : orElse;
     }
     
@@ -144,7 +144,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfTrueOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("false, _, _ -> param3")
-    public static <RESULT> RESULT mapNonNullIfTrueOrElse(boolean value, Supplier<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfTrueOrElse(boolean value, Supplier<? extends RESULT> mapper, RESULT orElse) {
         return value ?
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -171,7 +171,7 @@ public class BooleanMapping {
     /// @see #mapIfTrueOrThrow(boolean, Supplier, Supplier)
     /// @see #mapNonNullIfTrueOrThrow(boolean, Supplier, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfTrueOrElseGet(boolean value, Supplier<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfTrueOrElseGet(boolean value, Supplier<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return value ? mapper.get() : orElse.get();
     }
     
@@ -198,7 +198,7 @@ public class BooleanMapping {
     /// @see #mapIfTrueOrThrow(boolean, Supplier, Supplier)
     /// @see #mapNonNullIfTrueOrThrow(boolean, Supplier, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfTrueOrElseGet(boolean value, Supplier<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfTrueOrElseGet(boolean value, Supplier<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return value ?
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -230,8 +230,8 @@ public class BooleanMapping {
     @Contract("false, _, _ -> fail")
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfTrueOrThrow(
             boolean value,
-            Supplier<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (!value) {
             throw exception.get();
@@ -267,8 +267,8 @@ public class BooleanMapping {
     @Contract("false, _, _ -> fail")
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfTrueOrThrow(
             boolean value,
-            Supplier<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (!value) {
             throw exception.get();
@@ -298,7 +298,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfFalseOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("true, _ -> null")
-    public static <RESULT> @Nullable RESULT mapIfFalse(boolean value, Supplier<@Nullable RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapIfFalse(boolean value, Supplier<? extends @Nullable RESULT> mapper) {
         return !value ? mapper.get() : null;
     }
     
@@ -323,7 +323,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfFalseOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("true, _ -> null; false, _ -> !null")
-    public static <RESULT> @Nullable RESULT mapNonNullIfFalse(boolean value, Supplier<RESULT> mapper) {
+    public static <RESULT> @Nullable RESULT mapNonNullIfFalse(boolean value, Supplier<? extends RESULT> mapper) {
         return !value ? Objects.requireNonNull(mapper.get(), "Mapper function must not return null") : null;
     }
     
@@ -349,7 +349,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfFalseOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("true, _, _ -> param3")
-    public static <RESULT> @Nullable RESULT mapIfFalseOrElse(boolean value, Supplier<@Nullable RESULT> mapper, @Nullable RESULT orElse) {
+    public static <RESULT> @Nullable RESULT mapIfFalseOrElse(boolean value, Supplier<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
         return !value ? mapper.get() : orElse;
     }
     
@@ -377,7 +377,7 @@ public class BooleanMapping {
     /// @see #mapNonNullIfFalseOrThrow(boolean, Supplier, Supplier)
     ///
     @Contract("true, _, _ -> param3")
-    public static <RESULT> RESULT mapNonNullIfFalseOrElse(boolean value, Supplier<RESULT> mapper, RESULT orElse) {
+    public static <RESULT> RESULT mapNonNullIfFalseOrElse(boolean value, Supplier<? extends RESULT> mapper, RESULT orElse) {
         return !value ?
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse);
@@ -404,7 +404,7 @@ public class BooleanMapping {
     /// @see #mapIfFalseOrThrow(boolean, Supplier, Supplier)
     /// @see #mapNonNullIfFalseOrThrow(boolean, Supplier, Supplier)
     ///
-    public static <RESULT> @Nullable RESULT mapIfFalseOrElseGet(boolean value, Supplier<@Nullable RESULT> mapper, Supplier<@Nullable RESULT> orElse) {
+    public static <RESULT> @Nullable RESULT mapIfFalseOrElseGet(boolean value, Supplier<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
         return !value ? mapper.get() : orElse.get();
     }
     
@@ -431,7 +431,7 @@ public class BooleanMapping {
     /// @see #mapIfFalseOrThrow(boolean, Supplier, Supplier)
     /// @see #mapNonNullIfFalseOrThrow(boolean, Supplier, Supplier)
     ///
-    public static <RESULT> RESULT mapNonNullIfFalseOrElseGet(boolean value, Supplier<RESULT> mapper, Supplier<RESULT> orElse) {
+    public static <RESULT> RESULT mapNonNullIfFalseOrElseGet(boolean value, Supplier<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
         return !value ?
                 Objects.requireNonNull(mapper.get(), "Mapper function must not return null") :
                 Objects.requireNonNull(orElse.get());
@@ -463,8 +463,8 @@ public class BooleanMapping {
     @Contract("true, _, _ -> fail")
     public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfFalseOrThrow(
             boolean value,
-            Supplier<@Nullable RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value) {
             throw exception.get();
@@ -500,8 +500,8 @@ public class BooleanMapping {
     @Contract("true, _, _ -> fail")
     public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfFalseOrThrow(
             boolean value,
-            Supplier<RESULT> mapper,
-            Supplier<EXCEPTION> exception
+            Supplier<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value) {
             throw exception.get();
