@@ -4,6 +4,8 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.util.function.Function;
+
 ///
 /// Checks the factories, the mappings and the fallbacks of [Result].
 ///
@@ -47,6 +49,13 @@ public class ResultTest {
     @Test
     public void flatMapChainsSuccess() {
         Assertions.assertEquals(Result.error("odd"), Result.<Integer, String>ok(1).flatMap(value -> value % 2 == 0 ? Result.ok(value) : Result.error("odd")));
+    }
+    
+    @Test
+    public void flatMapAcceptsNarrowerResult() {
+        Function<Integer, Result<Integer, String>> narrow = Result::ok;
+        Result<Number, CharSequence> result = Result.<Integer, CharSequence>ok(1).flatMap(narrow);
+        Assertions.assertEquals(Result.ok(1), result);
     }
     
     @Test

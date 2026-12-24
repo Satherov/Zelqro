@@ -80,9 +80,11 @@ public sealed interface Result<VALUE extends @Nullable Object, ERROR>
     ///
     /// @return The result of the operation, or the failure with the same error.
     ///
-    default <NEXT extends @Nullable Object> Result<NEXT, ERROR> flatMap(Function<? super VALUE, ? extends Result<NEXT, ERROR>> mapper) {
+    @SuppressWarnings("unchecked")
+    default <NEXT extends @Nullable Object> Result<NEXT, ERROR> flatMap(Function<? super VALUE, ? extends Result<? extends NEXT, ? extends ERROR>> mapper) {
+        // The cast is safe, since a result is immutable and only hands out its value or its error.
         return switch (this) {
-            case Result.Ok(VALUE value) -> mapper.apply(value);
+            case Result.Ok(VALUE value) -> (Result<NEXT, ERROR>) mapper.apply(value);
             case Result.Error(ERROR error) -> Result.error(error);
         };
     }
