@@ -1733,4 +1733,235 @@ public class ByteMapping {
         
         throw exception.get();
     }
+    
+    // ========== NOT IN RANGE ==========
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `byte` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @see #mapNonNullIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRange(byte value, byte min, byte max, ByteFunction<? extends @Nullable RESULT> mapper) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : null;
+    }
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `byte` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotInRange(byte value, byte min, byte max, ByteFunction<? extends RESULT> mapper) {
+        return !(value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
+    }
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `byte` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapNonNullIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapNonNullIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElse(byte value, byte min, byte max, ByteFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `byte` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
+    /// @see #mapIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapNonNullIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElse(byte value, byte min, byte max, ByteFunction<? extends RESULT> mapper, RESULT orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse);
+    }
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `byte` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapNonNullIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElseGet(byte value, byte min, byte max, ByteFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse.get();
+    }
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `byte` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
+    /// @see #mapIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapNonNullIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElseGet(byte value, byte min, byte max, ByteFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse.get());
+    }
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `byte` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapNonNullIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotInRangeOrThrow(
+            byte value,
+            byte min,
+            byte max,
+            ByteFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
+            return mapper.apply(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given `byte` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `byte` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is within the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapNonNullIfNotInRange(byte, byte, byte, ByteFunction)
+    /// @see #mapIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(byte, byte, byte, ByteFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(byte, byte, byte, ByteFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(byte, byte, byte, ByteFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotInRangeOrThrow(
+            byte value,
+            byte min,
+            byte max,
+            ByteFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+        
+        throw exception.get();
+    }
 }

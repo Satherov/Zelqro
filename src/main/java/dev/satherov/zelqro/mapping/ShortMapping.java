@@ -1733,4 +1733,235 @@ public class ShortMapping {
         
         throw exception.get();
     }
+    
+    // ========== NOT IN RANGE ==========
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `short` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @see #mapNonNullIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRange(short value, short min, short max, ShortFunction<? extends @Nullable RESULT> mapper) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : null;
+    }
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `short` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotInRange(short value, short min, short max, ShortFunction<? extends RESULT> mapper) {
+        return !(value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
+    }
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `short` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapNonNullIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapNonNullIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElse(short value, short min, short max, ShortFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `short` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
+    /// @see #mapIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapNonNullIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElse(short value, short min, short max, ShortFunction<? extends RESULT> mapper, RESULT orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse);
+    }
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `short` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapNonNullIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElseGet(short value, short min, short max, ShortFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse.get();
+    }
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `short` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
+    /// @see #mapIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapNonNullIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElseGet(short value, short min, short max, ShortFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse.get());
+    }
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `short` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapNonNullIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotInRangeOrThrow(
+            short value,
+            short min,
+            short max,
+            ShortFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
+            return mapper.apply(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given `short` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `short` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is within the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapNonNullIfNotInRange(short, short, short, ShortFunction)
+    /// @see #mapIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(short, short, short, ShortFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(short, short, short, ShortFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(short, short, short, ShortFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotInRangeOrThrow(
+            short value,
+            short min,
+            short max,
+            ShortFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+        
+        throw exception.get();
+    }
 }

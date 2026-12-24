@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 ///
 /// Maps `float` values to new values if a condition on the value holds.
 ///
-/// A `NaN` value fails every sign, zero, and range condition except not zero.
+/// A `NaN` value fails every sign, zero, and range condition except not zero and not in range.
 ///
 /// Both `0.0F` and `-0.0F` count as zero.
 ///
@@ -1732,6 +1732,237 @@ public class FloatMapping {
             Supplier<? extends EXCEPTION> exception
     ) throws EXCEPTION {
         if (value >= min && value <= max) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+        
+        throw exception.get();
+    }
+    
+    // ========== NOT IN RANGE ==========
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `float` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @see #mapNonNullIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRange(float value, float min, float max, FloatFunction<? extends @Nullable RESULT> mapper) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : null;
+    }
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `float` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotInRange(float value, float min, float max, FloatFunction<? extends RESULT> mapper) {
+        return !(value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
+    }
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `float` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElse(float value, float min, float max, FloatFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `float` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
+    /// @see #mapIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElse(float value, float min, float max, FloatFunction<? extends RESULT> mapper, RESULT orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse);
+    }
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `float` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElseGet(float value, float min, float max, FloatFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse.get();
+    }
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `float` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
+    /// @see #mapIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElseGet(float value, float min, float max, FloatFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse.get());
+    }
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotInRangeOrThrow(
+            float value,
+            float min,
+            float max,
+            FloatFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
+            return mapper.apply(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given `float` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `float` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is within the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapNonNullIfNotInRange(float, float, float, FloatFunction)
+    /// @see #mapIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(float, float, float, FloatFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(float, float, float, FloatFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(float, float, float, FloatFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotInRangeOrThrow(
+            float value,
+            float min,
+            float max,
+            FloatFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
             return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
         }
         

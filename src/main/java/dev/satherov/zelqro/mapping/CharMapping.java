@@ -893,4 +893,235 @@ public class CharMapping {
         
         return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
     }
+    
+    // ========== NOT IN RANGE ==========
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `char` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @see #mapNonNullIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRange(char value, char min, char max, CharFunction<? extends @Nullable RESULT> mapper) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : null;
+    }
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `char` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotInRange(char value, char min, char max, CharFunction<? extends RESULT> mapper) {
+        return !(value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
+    }
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `char` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapNonNullIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapNonNullIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElse(char value, char min, char max, CharFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `char` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
+    /// @see #mapIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapNonNullIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElse(char value, char min, char max, CharFunction<? extends RESULT> mapper, RESULT orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse);
+    }
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `char` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapNonNullIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElseGet(char value, char min, char max, CharFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse.get();
+    }
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `char` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
+    /// @see #mapIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapNonNullIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElseGet(char value, char min, char max, CharFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse.get());
+    }
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `char` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapNonNullIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotInRangeOrThrow(
+            char value,
+            char min,
+            char max,
+            CharFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            throw exception.get();
+        }
+        
+        return mapper.apply(value);
+    }
+    
+    ///
+    /// Maps the given `char` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `char` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is within the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapNonNullIfNotInRange(char, char, char, CharFunction)
+    /// @see #mapIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(char, char, char, CharFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(char, char, char, CharFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(char, char, char, CharFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotInRangeOrThrow(
+            char value,
+            char min,
+            char max,
+            CharFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (value >= min && value <= max) {
+            throw exception.get();
+        }
+        
+        return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+    }
 }

@@ -1732,4 +1732,235 @@ public class IntMapping {
         
         throw exception.get();
     }
+    
+    // ========== NOT IN RANGE ==========
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `int` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @see #mapNonNullIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRange(int value, int min, int max, IntFunction<? extends @Nullable RESULT> mapper) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : null;
+    }
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// @param value  The `int` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    ///
+    /// @return The mapped value, or `null` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapNonNullIfNotInRange(int value, int min, int max, IntFunction<? extends RESULT> mapper) {
+        return !(value >= min && value <= max) ? Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") : null;
+    }
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `int` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElse(int value, int min, int max, IntFunction<? extends @Nullable RESULT> mapper, @Nullable RESULT orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse;
+    }
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, `orElse` will be returned instead.
+    ///
+    /// @param value  The `int` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` is `null`.
+    ///
+    /// @see #mapIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElse(int value, int min, int max, IntFunction<? extends RESULT> mapper, RESULT orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse);
+    }
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `int` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT> @Nullable RESULT mapIfNotInRangeOrElseGet(int value, int min, int max, IntFunction<? extends @Nullable RESULT> mapper, Supplier<? extends @Nullable RESULT> orElse) {
+        return !(value >= min && value <= max) ? mapper.apply(value) : orElse.get();
+    }
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the value of `orElse` will be returned instead.
+    ///
+    /// @param value  The `int` value to map.
+    /// @param min    The lower bound of the range, inclusive.
+    /// @param max    The upper bound of the range, inclusive.
+    /// @param mapper The mapper function.
+    /// @param orElse The supplier of the value to return if the value is within the given range.
+    ///
+    /// @return The mapped value, or the value of `orElse` if the value is within the given range.
+    ///
+    /// @throws NullPointerException If the mapper function returns `null`, or if `orElse` returns `null`.
+    ///
+    /// @see #mapIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT> RESULT mapNonNullIfNotInRangeOrElseGet(int value, int min, int max, IntFunction<? extends RESULT> mapper, Supplier<? extends RESULT> orElse) {
+        return !(value >= min && value <= max) ?
+                Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null") :
+                Objects.requireNonNull(orElse.get());
+    }
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION If the value is within the given range.
+    ///
+    /// @see #mapIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> @Nullable RESULT mapIfNotInRangeOrThrow(
+            int value,
+            int min,
+            int max,
+            IntFunction<? extends @Nullable RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
+            return mapper.apply(value);
+        }
+        
+        throw exception.get();
+    }
+    
+    ///
+    /// Maps the given `int` value to a new value using the given mapper function if the value is outside the given range.
+    ///
+    /// If the value is within the given range, the exception of `exception` will be thrown instead.
+    ///
+    /// @param value     The `int` value to map.
+    /// @param min       The lower bound of the range, inclusive.
+    /// @param max       The upper bound of the range, inclusive.
+    /// @param mapper    The mapper function.
+    /// @param exception The supplier of the exception to throw if the value is within the given range.
+    ///
+    /// @return The mapped value.
+    ///
+    /// @throws EXCEPTION            If the value is within the given range.
+    /// @throws NullPointerException If the mapper function returns `null`.
+    ///
+    /// @see #mapIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapNonNullIfNotInRange(int, int, int, IntFunction)
+    /// @see #mapIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapNonNullIfNotInRangeOrElse(int, int, int, IntFunction, Object)
+    /// @see #mapIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapNonNullIfNotInRangeOrElseGet(int, int, int, IntFunction, Supplier)
+    /// @see #mapIfNotInRangeOrThrow(int, int, int, IntFunction, Supplier)
+    ///
+    public static <RESULT, EXCEPTION extends Throwable> RESULT mapNonNullIfNotInRangeOrThrow(
+            int value,
+            int min,
+            int max,
+            IntFunction<? extends RESULT> mapper,
+            Supplier<? extends EXCEPTION> exception
+    ) throws EXCEPTION {
+        if (!(value >= min && value <= max)) {
+            return Objects.requireNonNull(mapper.apply(value), "Mapper function must not return null");
+        }
+        
+        throw exception.get();
+    }
 }
